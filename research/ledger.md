@@ -42,13 +42,35 @@ The five later drafts merged after separate reviews and protected checks on
 successive merge candidates. Their sources, provenance and distinct theorem
 statements remain in their historical PRs. [#114 verification](https://github.com/aliromman/math/actions/runs/46180155240/job/141087669559) · [#115](https://github.com/aliromman/math/actions/runs/46180383128/job/141088369677) · [#116](https://github.com/aliromman/math/actions/runs/46180529531/job/141088826340) · [#117](https://github.com/aliromman/math/actions/runs/46180774365/job/141089573234) · [#118](https://github.com/aliromman/math/actions/runs/46181001092/job/141090279079)
 
-PR 120 is an open draft independent of these 104 entries. It proves the sharp
+PR 120 is an open draft independent of these 104 entries. Its first verified revision proves the sharp
 asymptotic upper bound for Erdős Problem 708. A separate review branch formalizes
 the matching historical lower bound and the limit for the least universal budget.
-The pointwise bound remains open. Its original recorded session ran for
+The original asymptotic research session ran for
 3 h 48 min, with 3,900,000 uncached input tokens, 305,730,000 cached input
 tokens and 1,720,000 output tokens including reasoning. The present review of
-the lower bound belongs to publication maintenance. [Original PR and accounting](https://github.com/aliromman/math/pull/120) · [Historical construction and limit](https://github.com/aliromman/math/blob/24ab10088d0166c28e6729969e383c4e52dd61fb/conjectures/ErdosSuranyi708/README.md)
+the lower bound belongs to publication maintenance. [Original asymptotic check](https://github.com/aliromman/math/actions/runs/46065363469/job/140729250564) · [Asymptotic research accounting](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/research/ledger.md#numbered-erd%C5%91s-problem-27-november-2026) · [Historical construction and limit](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/conjectures/ErdosSuranyi708/README.md)
+
+The later pointwise draft claims the bound for every positive input size. Its final hosted check passed at 22:17 UTC on 28 November. It remains open for a separate maintainer review and contributes no entry to the 104 merged notes. [Checked pointwise argument](https://github.com/aliromman/math/blob/9ec7fe9391540c1053b5bc7b29a27b1e6fd99616/conjectures/ErdosSuranyi708/PointwiseArgument.md) · [Hosted check](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633) · [PR and final research accounting](https://github.com/aliromman/math/pull/120)
+
+### Final verification and cumulative measured work
+
+The final mathematical revision is [commit 9278a806b3](https://github.com/aliromman/math/commit/9278a806b3dbd5e04b99cd003252d515b506a7af). GitHub Actions built this commit from a clean checkout. A separate clean local build used [the identical Lean sources and verifier](https://github.com/aliromman/math/tree/d53df9f03b480b7c543e33337f47080985468048). Both sites replayed all **686 research modules** and checked **15,307 local declarations**. The 104 contract files specify **289 exact transitive axiom lists**. The toolchain was Lean 4.36.0 at both sites. The cutoff is the completed hosted audit on 28 November 2026 at 23:01 UTC. [Full verification log](https://github.com/aliromman/math/actions/runs/46194258212/job/141131792097)
+
+| Recorded work | Working wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four research campaigns and earlier repository maintenance | 21 h 32 min | 23,380,000 | 2,134,440,000 | 7,390,000 | 30,770,000 | 2,165,210,000 |
+| Separate Erdős–Surányi asymptotic research | 3 h 48 min | 3,900,000 | 305,730,000 | 1,720,000 | 5,630,000 | 311,360,000 |
+| Publication review and verification | 3 h 51 min | 2,390,000 | 154,830,000 | 480,000 | 2,870,000 | 157,700,000 |
+| Automated approval checks for the three rows above | Included above | 10,960,000 | 106,260,000 | 110,000 | 11,060,000 | 117,320,000 |
+| **Subtotal through the collection audit** | 29 h 10 min | 40,630,000 | 2,701,260,000 | 9,700,000 | 50,330,000 | 2,751,590,000 |
+| Pointwise work reported in open PR 120 | 4 h 37 min | 3,530,000 | 341,100,000 | 1,710,000 | 5,240,000 | 346,340,000 |
+| **All recorded work, including the open draft** | 30 h 41 min | 44,160,000 | 3,042,360,000 | 11,400,000 | 55,570,000 | 3,097,930,000 |
+
+Working time is the union of the recorded intervals. The final row counts the 3 h 07 min shared by the pointwise research and the collection review once. The publication review includes the maintainer and three reviewers, the historical lower-bound formalization, and waits for protected checks.
+
+The first three rows count the researchers and mathematical reviewers. The fourth row adds 1,182 separately metered automated approval calls from the same periods, including 189 during this review. We matched each call to its participant and time interval. The historical tables below retain the original research-team figures.
+
+The separate asymptotic research ends at its hosted check on 27 November. The pointwise row uses that team's two reported periods through 22:17 UTC on 28 November and includes its three metered approval reviewers. Output includes reasoning. Each total is rounded from unrounded values. Early work on PRs 1–9 has no comparable usage record. [Pointwise accounting](https://github.com/aliromman/math/pull/120)
 
 ## Research after v1.0.0
 
