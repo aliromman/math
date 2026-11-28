@@ -171,7 +171,7 @@ Each row links to the research note, its proof or search code, and the pull requ
 | [Solution to Larson’s Question 2 on optimal power maps of symmetric groups][note-45] | Every power map maximizing the number of weak components on $S_n$ acts nontrivially on cycles of just one length. A finite rule lists every maximizing exponent. | [Lean][proof-45] · [#45][pr-45] |
 | [Disproof of Presutti and Stromquist’s Conjecture 10.1 on the proposed packing-density optimizer for 2413][note-84] | A weighted permutation gives density at least $0.1047363701829$, above the proposed $0.1047360252660$. A corner argument rules out every choice of the two bubble sizes. | [Lean][proof-84] · [#84][pr-84] |
 
-The separate [PR #120 (open draft)](https://github.com/aliromman/math/pull/120) gives the sharp asymptotic upper bound for Erdős Problem 708. The pointwise question remains open. [Reviewed upper bound, historical lower bound and limit](https://github.com/aliromman/math/blob/24ab10088d0166c28e6729969e383c4e52dd61fb/conjectures/ErdosSuranyi708/README.md)
+The open draft for Erdős Problem 708 now claims the pointwise bound of two selections per input. Its hosted check passed. This collection’s independent audit covers the earlier asymptotic upper bound, the exact 1959 lower bound and their limiting ratio. [PR #120 (open draft)](https://github.com/aliromman/math/pull/120) · [Reviewed asymptotic result](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/conjectures/ErdosSuranyi708/README.md) · [Pointwise draft check](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633)
 
 ## Verification
 
