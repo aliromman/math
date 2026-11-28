@@ -31,4 +31,14 @@ def Erdos1992 : Prop :=
     N < A.card → (∀ a ∈ A, 2 ≤ a) → ∀ x : ℕ,
       ∃ B ⊆ window x (A.max' hA), (B.card : ℝ) < (2 + ε) * A.card ∧ Covers A B
 
+/-- A set of distinct inputs with maximum M can be covered in every run of M
+consecutive integers with at most twice as many selections. -/
+def PointwiseIntervalBound (lower : ℕ) : Prop :=
+  ∀ (A : Finset ℕ) (hA : A.Nonempty), (∀ a ∈ A, lower ≤ a) → ∀ x : ℤ,
+    ∃ B ⊆ Finset.Ioc x (x + (A.max' hA : ℤ)), B.card ≤ 2 * A.card ∧
+      (∏ a ∈ A, (a : ℤ)) ∣ ∏ b ∈ B, b
+
+/-- The pointwise question in Erdős Problem 708. -/
+def PointwiseConjecture : Prop := PointwiseIntervalBound 2
+
 end ErdosSuranyi708
