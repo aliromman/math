@@ -127,7 +127,7 @@ to the nearest 10,000. [Accounting record in PR #102](https://github.com/aliromm
 
 ## Numbered Erdős problem, 27 November 2026
 
-The new upper bound for Erdős Problem 708 is uniform over signed intervals. The formalization also proves Erdős and Surányi’s exact 1959 lower bound on triangular input sizes, an arbitrary-cardinality variant and the sharp limit for the least sufficient budget. The pointwise bound remains open. Problems 273 and 881 produced partial constructions. [Original lower bound, §9](https://users.renyi.hu/~p_erdos/1959-07.pdf#page=6) · [Lower-bound proofs](../conjectures/ErdosSuranyi708/HistoricalLower.lean) · [Limit](../conjectures/ErdosSuranyi708/Limit.lean) · [Draft PR 120](https://github.com/aliromman/math/pull/120)
+The new upper bound for Erdős Problem 708 is uniform over signed intervals. The formalization also proves Erdős and Surányi’s exact 1959 lower bound on triangular input sizes, an arbitrary-cardinality variant and the sharp limit for the least sufficient budget. The subsequent pointwise claim appears in the open draft. Its separate research accounting and hosted verification are recorded in that PR. Problems 273 and 881 produced partial constructions. [Original lower bound, §9](https://users.renyi.hu/~p_erdos/1959-07.pdf#page=6) · [Lower-bound proofs](../conjectures/ErdosSuranyi708/HistoricalLower.lean) · [Limit](../conjectures/ErdosSuranyi708/Limit.lean) · [Draft PR 120](https://github.com/aliromman/math/pull/120)
 
 | Investigation | Wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

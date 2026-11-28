@@ -2,7 +2,7 @@
 
 Let $A$ consist of $n$ distinct integers at least 2, and let $M=\max A$. From **any** run of $M$ consecutive integers, one can choose at most $(2+o(1))n$ numbers whose product is divisible by the product of $A$. The error is uniform in $A$, $M$, and the starting point of the run.
 
-Erdős and Surányi constructed examples requiring $(2-o(1))n$ choices. Together the bounds determine the limiting worst-case ratio, $\lim_{n\to\infty}g(n)/n=2$. The new theorem supplies the upper bound. The stronger question $g(n)\le 2n$ for **every** $n$ remains open. [1959 construction, §9](https://users.renyi.hu/~p_erdos/1959-07.pdf) · [Erdős’s 1992 question, pp. 34–35](https://hrj.episciences.org/125/pdf) · [Problem 708](https://www.erdosproblems.com/708)
+Erdős and Surányi constructed examples requiring $(2-o(1))n$ choices. Together the bounds determine the limiting worst-case ratio, $\lim_{n\to\infty}g(n)/n=2$. The new theorem supplies the upper bound. A later revision of PR 120 presents a separate proof of the pointwise bound $g(n)\le 2n$ for every $n$. Its hosted check passed. This branch records the independent review of the earlier asymptotic proof and the historical lower bound. [Pointwise draft at its checked revision](https://github.com/aliromman/math/blob/9ec7fe9391540c1053b5bc7b29a27b1e6fd99616/conjectures/ErdosSuranyi708/PointwiseArgument.md) · [Pointwise verification](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633) · [1959 construction, §9](https://users.renyi.hu/~p_erdos/1959-07.pdf) · [Erdős’s 1992 question, pp. 34–35](https://hrj.episciences.org/125/pdf) · [Problem 708](https://www.erdosproblems.com/708)
 
 ## A three-number example
 
