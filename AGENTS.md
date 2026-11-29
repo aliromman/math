@@ -98,8 +98,10 @@ Prefer short arguments that explain why a conjecture holds or fails.
   work, and credit, and does not repeat the result. Verification names the
   main theorem and its axioms, links the Lean files and any manuscript at
   the merge commit, and gives
-  `python3 scripts/verify.py --base <merge-sha>^ --fetch-cache`. If that
-  comparison has no proof files, say so and give only the replay command.
+  `python3 scripts/verify.py --base <merge-sha>^ --fetch-cache`. Results
+  merged before `--base` existed use plain `python3 scripts/verify.py`.
+  If that comparison has no proof files, say so and give only the replay
+  command.
   Keep an independent-review section only when it adds a check not already
   in the description.
 - Math: use GitHub-compatible LaTeX (`$...$` inline, `$$...$$` display) and

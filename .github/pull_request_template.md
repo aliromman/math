@@ -14,6 +14,8 @@ The main Lean theorem, the axioms used, links to the Lean files and any manuscri
 python3 scripts/verify.py --base <merge-sha>^ --fetch-cache
 ```
 
+Results merged before `--base` existed use plain `python3 scripts/verify.py`.
+
 If that comparison has no proof files, say so and give only the replay command.
 
 Discovered using GPT-6.2 Astra. [Builds on ..., if any.]
