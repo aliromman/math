@@ -78,14 +78,19 @@ Prefer short arguments that explain why a conjecture holds or fails.
 
 ## Writing and formatting
 
-- Titles: "Proof of / Disproof of / Solution to" followed by the problem's
-  established name (e.g. "Proof of Erdős Problem 708", "Disproof of the Straus
-  conjecture"). If it has no standard name, use "[Author]'s [year] [topic]
-  conjecture" (e.g. "Disproof of Hwang's 2001 permanent conjecture"). Put scope
-  in the title only when the narrowing is the result itself (e.g. "quadrilateral
-  case").
+- Titles start with "Proof of", "Disproof of", or "Solution to", followed by
+  the problem's established name. If it has no standard name, use "[Author]'s
+  [year] [topic] conjecture" (e.g. "Disproof of Hwang's 2001 permanent
+  conjecture"). Use different wording only when that default would be false
+  or misleading. A special case or extension names the case, as in "Proof of
+  the odd-index case of X's conjecture". A pure formalization is "Formalization
+  of X's theorem". A correction is "Proof of a corrected form of X's
+  conjecture".
+- The result type (Proved, Disproved, Answered, Extension, Formalization,
+  Correction, or Partial) goes in the README status column and the Scope
+  section, not in the title.
 - PR descriptions are short overviews of what was done and, at a high level,
-  how. They are not full papers.
+  how. They are not full papers. Follow `.github/pull_request_template.md`.
 - Math: use GitHub-compatible LaTeX (`$...$` inline, `$$...$$` display) and
   check that it renders on GitHub. Keep notation consistent between the note,
   the description, and the Lean statement.

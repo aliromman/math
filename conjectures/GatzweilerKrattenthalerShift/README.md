@@ -1,4 +1,4 @@
-# Four-factor counterexamples to Gatzweiler and Krattenthaler’s Conjecture 4
+# Proof of a four-factor family for Gatzweiler and Krattenthaler’s Conjecture 4
 
 The polynomial
 

@@ -1,6 +1,6 @@
-# Proof of the Jacob–Beer–Henze–Hartenstein positive-recurrence conjecture for Matrix event graph width when k > d > 1
+# Proof of the stationary upper-tail exponent for Matrix event-graph width
 
-Suppose $k$ participants each add one vertex in a round. Each independently picks $d$ distinct parents uniformly from the current $u$ tips. The selected parents cease to be tips, and the $k$ new vertices become tips. For $k>d>1$, the chain has a stationary distribution, and every width $u\ge k$ has finite mean return time. This proves the conjecture of Jacob, Beer, Henze and Hartenstein. [Original paper, §§VIII.A–C](https://publikationen.bibliothek.kit.edu/1000129939/103560274#page=14)
+Suppose $k$ participants each add one vertex in a round. Each independently picks $d$ distinct parents uniformly from the current $u$ tips. The selected parents cease to be tips, and the $k$ new vertices become tips. For $k>d>1$, the stationary width has exact upper-tail exponent $d(k-1)/(k-d)$. The authors’ Theorem 4(a) already gives a mean drift which, with the closed class and bounded jumps, yields positive recurrence by Foster’s criterion. The new result is the exponent. [Original paper, §§VIII.A–C](https://publikationen.bibliothek.kit.edu/1000129939/103560274#page=14)
 
 The stationary width $U$ has an exact tail exponent:
 

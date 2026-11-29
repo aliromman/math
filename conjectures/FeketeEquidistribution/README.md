@@ -1,6 +1,6 @@
-# Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11 on Fekete polynomials
+# Proof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11
 
-The cyclotomic factor predicted by Chidambaram, Mináč, Nguyen and Tân can occur even when the exponents have unequal residue counts. An odd-index example is
+The authors’ Example 2.5 is already a counterexample. The new witness is odd and squarefree: the cyclotomic factor can occur even when the exponents have unequal residue counts. An odd-index example is
 
 $$
 n=3\cdot37\cdot67\cdot151=1{,}122{,}987,\qquad d=63,

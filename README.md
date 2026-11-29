@@ -31,17 +31,17 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | Title | PR | Status |
 | --- | --- | --- |
 | [Proof of Bagchi and Zhou-Zheng’s Conjecture 12 on sporadic shifts without triangular Diophantine pairs](conjectures/TriangularSporadic/README.md) | [#23](https://github.com/aliromman/math/pull/23) | Proved |
-| [Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11 on Fekete polynomials](conjectures/FeketeEquidistribution/README.md) | [#88](https://github.com/aliromman/math/pull/88) | Extension |
+| [Proof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11](conjectures/FeketeEquidistribution/README.md) | [#88](https://github.com/aliromman/math/pull/88) | Extension |
 | [Proof of the Evans–Veselov–Winn Factor 4 Conjecture for Markov polynomials](conjectures/MarkovFactorFour/README.md) | [#85](https://github.com/aliromman/math/pull/85) | Proved |
 | [Proof of the Evans–Veselov–Winn Location of 4 conjecture for Markov polynomials](conjectures/MarkovNearestFour/README.md) | [#86](https://github.com/aliromman/math/pull/86) | Proved |
-| [Four-factor counterexamples to Gatzweiler and Krattenthaler’s Conjecture 4](conjectures/GatzweilerKrattenthalerShift/README.md) | [#36](https://github.com/aliromman/math/pull/36) | Extension |
+| [Proof of a four-factor family for Gatzweiler and Krattenthaler’s Conjecture 4](conjectures/GatzweilerKrattenthalerShift/README.md) | [#36](https://github.com/aliromman/math/pull/36) | Extension |
 | [Proof of Karlovsky’s Conjecture 2 on the sum bound for distinct positive factors](conjectures/KarlovskySumBound/README.md) | [#77](https://github.com/aliromman/math/pull/77) | Proved |
 | [Proof of Karlovsky’s Conjecture 3 on attainment of the distinct-factor sum bound](conjectures/KarlovskySumAttainment/README.md) | [#78](https://github.com/aliromman/math/pull/78) | Proved |
 | [Disproof of the Lucas-sequence assertion in Sun’s Conjecture 3.1 on successive root ratios](conjectures/SunLucasRatios/README.md) | [#11](https://github.com/aliromman/math/pull/11) | Disproved |
 | [Proof of Mabilat’s conjecture on irreducible golden-ratio quiddities](conjectures/MabilatGoldenQuiddities/README.md) | [#38](https://github.com/aliromman/math/pull/38) | Proved |
 | [Disproof of Mascia, Rinaldo and Romeo’s Conjecture 1.2 on prime polyomino ideals under the printed zig-zag condition (Z3)](conjectures/PolyominoPrimality/README.md) | [#64](https://github.com/aliromman/math/pull/64) | Disproved |
 | [Proof of Somu and Tran’s Conjecture 14 on sums of a practical number and two polygonal numbers](conjectures/PracticalPolygons/README.md) | [#73](https://github.com/aliromman/math/pull/73) | Proved |
-| [Disproof of Sun’s Conjecture 2.1 on a real-power extension of Mandl’s inequality using Panaitopol’s nine-prime example](conjectures/SunPrimePowers/README.md) | [#16](https://github.com/aliromman/math/pull/16) | Extension |
+| [Proof of the exponent-1/2000 case of Sun’s Conjecture 2.1](conjectures/SunPrimePowers/README.md) | [#16](https://github.com/aliromman/math/pull/16) | Extension |
 | [Solution to Tan, Wu and Hon’s Problem 1 on the periodicity threshold for partitions avoiding a prescribed sum](conjectures/TanWuHon/README.md) | [#71](https://github.com/aliromman/math/pull/71) | Answered |
 | [Proof of Tengely and Ulas’s Conjecture 4.6 on equal values of restricted partition functions](conjectures/TengelyPartition/README.md) | [#97](https://github.com/aliromman/math/pull/97) | Proved |
 | [Proof of Ulas’s Conjecture 4.4 on real zeros of Stern polynomials](conjectures/UlasStern/README.md) | [#70](https://github.com/aliromman/math/pull/70) | Proved |
@@ -66,16 +66,16 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Disproof of Aichholzer et al.’s wheel-set conjecture for perfect matchings with prescribed crossings](conjectures/WheelMatchings/README.md) | [#68](https://github.com/aliromman/math/pull/68) | Disproved |
 | [Solution to the Barequet–Madras–Peters problem on nonsquare minimum-area totally concave polyominoes](conjectures/BarequetRectangularPolyomino/README.md) | [#47](https://github.com/aliromman/math/pull/47) | Answered |
 | [Proof of Edelsbrunner, Garber and Saghafian’s Conjecture C on maximal planar hypertriangulations](conjectures/Hypertriangulations/README.md) | [#87](https://github.com/aliromman/math/pull/87) | Proved |
-| [Solution to Erdős–Purdy–Straus Problem 3.4 on the sharp area ratio for a largest inscribed triangle with a boundary side.](conjectures/ErdosPurdyStraus/README.md) | [#81](https://github.com/aliromman/math/pull/81) | Answered |
+| [Solution to Erdős–Purdy–Straus Problem 3.4 on the sharp area ratio for a largest inscribed triangle with a boundary side](conjectures/ErdosPurdyStraus/README.md) | [#81](https://github.com/aliromman/math/pull/81) | Answered |
 | [Disproof of Liu’s Conjecture 1 on the median refinement of the Erdős–Mordell inequality](conjectures/LiuMedianRatio/README.md) | [#15](https://github.com/aliromman/math/pull/15) | Disproved |
 | [Proof of Liu’s Conjecture 1 on Walker’s inequality with side-power weights](conjectures/LiuWalkerOne/README.md) | [#2](https://github.com/aliromman/math/pull/2) | Proved |
 | [Proof of Liu’s Conjecture 2 on Walker’s inequality with side-sum weights](conjectures/LiuWalkerTwo/README.md) | [#3](https://github.com/aliromman/math/pull/3) | Proved |
 | [Proof of Liu’s Conjecture 3 on Walker’s inequality with triangle-excess weights](conjectures/LiuWalkerThree/README.md) | [#4](https://github.com/aliromman/math/pull/4) | Proved |
 | [Disproof of Liu’s Conjecture 6.4 on weighted Erdős–Mordell bounds for an interior point](conjectures/LiuWeightedRadicals/README.md) | [#14](https://github.com/aliromman/math/pull/14) | Disproved |
 | [Proof of Palsson and Yu’s Conjecture 10 on planar point sets with four triangle congruence classes](conjectures/PalssonYuTriangles/README.md) | [#41](https://github.com/aliromman/math/pull/41) | Proved |
-| [Partial result on Erdős Problem 107 for 33-point extensions of specified 27- and 30-point order types](conjectures/ErdosSzekeres/README.md) | [#9](https://github.com/aliromman/math/pull/9) | Partial |
-| [The sharp lattice-square bound in Bárány and Füredi’s covering-radius conjecture](conjectures/BaranyFurediCover/README.md) | [#48](https://github.com/aliromman/math/pull/48) | Extension |
-| [Disproof of the quadrilateral case of Straus’s Conjecture 1 on largest inscribed polygons with a boundary side](conjectures/StrausBoundaryPolygon/README.md) | [#75](https://github.com/aliromman/math/pull/75) | Extension |
+| [Obstructions to 33-point extensions of specified order types in Erdős Problem 107](conjectures/ErdosSzekeres/README.md) | [#9](https://github.com/aliromman/math/pull/9) | Partial |
+| [Proof of the lattice-square case of Bárány and Füredi’s covering-radius conjecture](conjectures/BaranyFurediCover/README.md) | [#48](https://github.com/aliromman/math/pull/48) | Extension |
+| [Disproof of the quadrilateral case of Straus’s Conjecture 1](conjectures/StrausBoundaryPolygon/README.md) | [#75](https://github.com/aliromman/math/pull/75) | Extension |
 
 ### Extremal set theory
 
@@ -111,17 +111,17 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Solution to Ferroni and Schröter’s Problem 3.5 on the initial entries of matroid base polytope f-vectors](conjectures/FerroniFacePrefix/README.md) | [#30](https://github.com/aliromman/math/pull/30) | Answered |
 | [Solution to the generalized-permutohedron part of Defant’s Question 6.1 on real-rooted Narayana sums](conjectures/DefantNarayana/README.md) | [#22](https://github.com/aliromman/math/pull/22) | Answered |
 | [Proof of Kölbl’s Conjecture 3 on canonical-line Ehrhart roots of reflexive polytopes with unimodal numerators](conjectures/KolblSimplexRoots/README.md) | [#21](https://github.com/aliromman/math/pull/21) | Proved |
-| [Lean formalization of the Open Problems Catalog and Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4](conjectures/PolygonEhrhart/README.md) | [#93](https://github.com/aliromman/math/pull/93) | Formalization |
+| [Formalization of Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4](conjectures/PolygonEhrhart/README.md) | [#93](https://github.com/aliromman/math/pull/93) | Formalization |
 | [Disproof of Olarte, Santos, Spreer and Stump’s Conjecture 3.5 on dual pairs in flag complexes](conjectures/OlarteSantosSpreerStump/README.md) | [#114](https://github.com/aliromman/math/pull/114) | Disproved |
 
 ### Probability and stochastic processes
 
 | Title | PR | Status |
 | --- | --- | --- |
-| [Disproof of Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.2 as stated and proof of the corrected interior interval tiling](conjectures/BekkOrder/README.md) | [#96](https://github.com/aliromman/math/pull/96) | Disproved |
+| [Disproof of Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.2](conjectures/BekkOrder/README.md) | [#96](https://github.com/aliromman/math/pull/96) | Disproved |
 | [Disproof of Campbell’s coupon-collection conjecture in “Games of chance with multiple objectives”](conjectures/CampbellCoupons/README.md) | [#82](https://github.com/aliromman/math/pull/82) | Disproved |
-| [Correction to the Aldous–Fill hitting-time heuristic for random cyclic adjacent transpositions (Example 7.22)](conjectures/AldousFillAdjacent/README.md) | [#102](https://github.com/aliromman/math/pull/102) | Proved |
-| [Proof of the Jacob–Beer–Henze–Hartenstein positive-recurrence conjecture for Matrix event graph width when k > d > 1](conjectures/MatrixWidth/README.md) | [#99](https://github.com/aliromman/math/pull/99) | Proved |
+| [Proof of a corrected form of Aldous and Fill’s Example 7.22](conjectures/AldousFillAdjacent/README.md) | [#102](https://github.com/aliromman/math/pull/102) | Correction |
+| [Proof of the stationary upper-tail exponent for Matrix event-graph width](conjectures/MatrixWidth/README.md) | [#99](https://github.com/aliromman/math/pull/99) | Proved |
 | [Proof of Khovanova and Wang’s Conjecture 7.1 on uniform final shadows in two-sided chip dispersion](conjectures/ChipShadow/README.md) | [#100](https://github.com/aliromman/math/pull/100) | Proved |
 | [Proof of the Nagaev–Chebotarev conjecture on the exact binomial–Poisson distance at mean one](conjectures/PoissonApproximation/README.md) | [#79](https://github.com/aliromman/math/pull/79) | Proved |
 | [Disproof of Weinberger and Shayevitz’s Conjecture 1 on greedy dictatorship for the binary erasure channel](conjectures/WeinbergerShayevitz/README.md) | [#98](https://github.com/aliromman/math/pull/98) | Disproved |
@@ -134,12 +134,12 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Disproof of the Brosch–Puges double-caterpillar conjecture on tree profiles (Conjecture 1)](conjectures/BroschPugesTreeProfile/README.md) | [#34](https://github.com/aliromman/math/pull/34) | Disproved |
 | [Proof of Brown and Cameron’s Conjecture 4.4 on the maximum modulus of independence roots of even-order trees](conjectures/BrownCameronEvenTrees/README.md) | [#25](https://github.com/aliromman/math/pull/25) | Proved |
 | [Proof of Chauve, Ponty and Wallner’s Conjecture 4.5 on extremal duplication–loss histories](conjectures/ChauveHistoryGrowth/README.md) | [#43](https://github.com/aliromman/math/pull/43) | Proved |
-| [Disproof of Clow and van Bommel’s Conjecture 8.2 on eternal distance domination in trees](conjectures/EternalTreeDomination/README.md) | [#83](https://github.com/aliromman/math/pull/83) | Extension |
+| [Proof of an arbitrary eternal-domination gap for Clow and van Bommel’s Conjecture 8.2](conjectures/EternalTreeDomination/README.md) | [#83](https://github.com/aliromman/math/pull/83) | Extension |
 | [Disproof of Dossou-Olory and Wagner’s conjecture on four-branch extremizers for the inducibility of the five-leaf tree A₅](conjectures/WagnerTreeInducibility/README.md) | [#31](https://github.com/aliromman/math/pull/31) | Disproved |
 | [Disproof of the Engbers–Erey conjecture on maximum average maximal-matching size in trees of fixed order and diameter](conjectures/EngbersErey/README.md) | [#1](https://github.com/aliromman/math/pull/1) | Disproved |
 | [Proof of George’s Conjecture 1 on nonreal degree roots of trees in the unit disk](conjectures/GeorgeTreeDegreeRoots/README.md) | [#10](https://github.com/aliromman/math/pull/10) | Proved |
 | [Two-site branch exchanges and a finite three-site search in Stanley’s tree isomorphism question](conjectures/StanleyTreeCSF/README.md) | [#6](https://github.com/aliromman/math/pull/6) | Partial |
-| [Disproof of the universal reading of Wang’s Conjecture 20 on leaves in local-density maximizers](conjectures/WangLocalDensity/README.md) | [#76](https://github.com/aliromman/math/pull/76) | Extension |
+| [Proof of the leaf-extension theorem for Wang’s local-density maximizers](conjectures/WangLocalDensity/README.md) | [#76](https://github.com/aliromman/math/pull/76) | Proved |
 
 ### Voting and apportionment
 
@@ -165,7 +165,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Disproof of Fang’s Conjecture 5.7 on the length of a most frequent subsequence](conjectures/FangSubwordLength/README.md) | [#42](https://github.com/aliromman/math/pull/42) | Disproved |
 | [Disproof of the finite layered-maximizer assertion in Burstein, Hästö and Mansour’s Conjecture 2.8](conjectures/LayeredWordPacking/README.md) | [#17](https://github.com/aliromman/math/pull/17) | Disproved |
 | [Disproof of Hwang’s conjecture on adding cells to a triangular permutation board](conjectures/HwangPermanent/README.md) | [#44](https://github.com/aliromman/math/pull/44) | Disproved |
-| [Infinite four-letter counterexamples to Brauner et al.’s Conjecture 4.1 on balanced words](conjectures/BraunerBalancedWords/README.md) | [#49](https://github.com/aliromman/math/pull/49) | Extension |
+| [Proof of an infinite four-letter family for Brauner et al.’s Conjecture 4.1](conjectures/BraunerBalancedWords/README.md) | [#49](https://github.com/aliromman/math/pull/49) | Extension |
 | [Solution to Larson’s Question 2 on optimal power maps of symmetric groups](conjectures/LarsonPowerMap/README.md) | [#45](https://github.com/aliromman/math/pull/45) | Answered |
 | [Disproof of Presutti and Stromquist’s Conjecture 10.1 on the proposed packing-density optimizer for 2413](conjectures/PresuttiStromquist/README.md) | [#84](https://github.com/aliromman/math/pull/84) | Disproved |
 

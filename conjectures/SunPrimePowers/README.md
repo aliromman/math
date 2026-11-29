@@ -1,6 +1,6 @@
-# Disproof of Sun’s Conjecture 2.1 on a real-power extension of Mandl’s inequality using Panaitopol’s nine-prime example
+# Proof of the exponent-1/2000 case of Sun’s Conjecture 2.1
 
-Take the first nine primes and raise each to the power $1/2000$. Even their geometric mean exceeds the upper bound that Sun proposed for their arithmetic mean.
+Panaitopol’s nine-prime example already implies that Sun’s real-power bound fails for all sufficiently small positive exponents. This note gives the explicit exponent $1/2000$: the first nine primes, raised to that power, have geometric mean above the proposed arithmetic-mean bound.
 
 Let $p_n$ be the $`n`$th prime. Sun conjectured that for every real $\alpha>0$ and every $n\ge 2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$,
 

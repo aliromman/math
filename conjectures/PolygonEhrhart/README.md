@@ -1,6 +1,6 @@
-# Lean formalization of the Open Problems Catalog and Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4
+# Formalization of Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4
 
-Let $L(t)$ count the lattice points in the $t$-th dilate of the order polytope of the face lattice of a 13-gon. Its linear coefficient is
+This formalizes the October 2026 counterexample of the Open Problems Catalog and Mantra Patel. Let $L(t)$ count the lattice points in the $t$-th dilate of the order polytope of the face lattice of a 13-gon. Its linear coefficient is
 
 $$
 [t]L(t)=-\frac{298495711}{35302608}.

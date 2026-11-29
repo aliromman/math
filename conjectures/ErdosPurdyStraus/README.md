@@ -1,4 +1,4 @@
-# Solution to Erdős–Purdy–Straus Problem 3.4 on the sharp area ratio for a largest inscribed triangle with a boundary side.
+# Solution to Erdős–Purdy–Straus Problem 3.4 on the sharp area ratio for a largest inscribed triangle with a boundary side
 
 A largest triangle in a convex body shares one side with the boundary. How much larger can the body be than the triangle? The exact maximum is
 

@@ -1,4 +1,4 @@
-# The sharp lattice-square bound in Bárány and Füredi’s covering-radius conjecture
+# Proof of the lattice-square case of Bárány and Füredi’s covering-radius conjecture
 
 The square with vertices $(0,0),(2,1),(1,3),(-1,2)$ has area 5 and lattice covering radius $3/5$. Its longest line of lattice points contains three points, so its lattice diameter is 2. Thus
 

@@ -1,6 +1,6 @@
-# Disproof of Clow and van Bommel’s Conjecture 8.2 on eternal distance domination in trees
+# Proof of an arbitrary eternal-domination gap for Clow and van Bommel’s Conjecture 8.2
 
-For every positive integer $t$, there is a tree that $t$ mobile guards can defend at range three, even though it requires $2t$ stationary guards at range one. The tree also needs $t$ stationary guards at range three. This disproves Conjecture 8.2 of Clow and van Bommel with every positive integer as the gap.
+Cox, Meger and Messinger’s path formulas already give a counterexample to Conjecture 8.2 of Clow and van Bommel. The new result is an arbitrarily large gap: for every positive integer $t$, some tree needs $t$ mobile guards at range three and $2t$ stationary guards at range one. The same tree needs $t$ stationary guards at range three.
 
 The four-vertex path is already a counterexample. One mobile guard can cross the whole path in one move. A stationary guard at range one cannot cover both ends.
 

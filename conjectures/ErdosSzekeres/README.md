@@ -1,4 +1,4 @@
-# Partial result on Erdős Problem 107 for 33-point extensions of specified 27- and 30-point order types
+# Obstructions to 33-point extensions of specified order types in Erdős Problem 107
 
 In the classical 32-point example, erase any two points. Keep only the clockwise
 or counterclockwise orientation of every triple of the remaining 30. A finite
