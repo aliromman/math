@@ -9,6 +9,37 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = "https://github.com/aliromman/math"
+SOURCE_TYPES = {"paper", "book", "web discussion", "folklore", "original-proof", "other"}
+SOURCE_TYPE_ALIASES = {"article": "paper", "preprint": "paper"}
+SUBSTANTIVE = {"formalizes", "adapts", "independently-proves"}
+
+
+def result_sources(entry, note):
+    """Literature is background for an original result, and a published conjecture is proved independently."""
+    if "original_proof" not in entry:
+        raise SystemExit(f"{entry['group']}: set original_proof")
+    sources = []
+    for item in entry["sources"]:
+        kind = SOURCE_TYPE_ALIASES.get(item.get("type", ""), item.get("type", ""))
+        if kind not in SOURCE_TYPES:
+            raise SystemExit(f"{entry['group']}: unrecognised source type {item.get('type')!r}")
+        source = {key: value for key, value in item.items() if key != "relationship"}
+        source["type"] = kind
+        if entry["original_proof"]:
+            if item.get("relationship") not in (None, "background"):
+                raise SystemExit(f"{entry['group']}: literature for an original result is background")
+            source["relationship"] = "background"
+        else:
+            relationship = item.get("relationship")
+            if relationship not in SUBSTANTIVE | {"background", "other"} or kind == "original-proof":
+                raise SystemExit(f"{entry['group']}: a source-based result needs an explicit non-original relationship")
+            source["relationship"] = relationship
+        sources.append(source)
+    if entry["original_proof"]:
+        sources.insert(0, {"title": entry["title"], "type": "original-proof", "relationship": "other", "location": note})
+    elif not any(source["relationship"] in SUBSTANTIVE for source in sources):
+        raise SystemExit(f"{entry['group']}: name the paper this result proves")
+    return sources
 
 
 def git(*args):
@@ -76,16 +107,15 @@ def main():
                         "license": "Apache-2.0", "responsible_maintainers": ["Ali Romman"]},
             "repository": {"substantive_formalization": {"id": "aliromman/math", "revision": revision}},
             "classification": {"arxiv": entry["arxiv"], "msc2020": entry["msc"]},
-            "sources": [{"title": entry["title"], "type": "original-proof", "relationship": "other", "location": note},
-                       *[{**item, "relationship": "background"} for item in entry["sources"]]],
+            "sources": result_sources(entry, note),
             "status": {"scope": entry["scope"], "sorry_count": 0, "sorry_in_definitions": 0, "axioms": axioms},
-            "automation": {"methods": [{"method": "agent", "models": [], "framework": "OpenAI Codex",
+            "automation": {"methods": [{"method": "agent", "models": ["GPT-6.2 Astra"], "framework": "OpenAI Codex",
                 "tool_setup": "Mathematical reasoning, Lean 4, Mathlib, and exact checks as described in the research note.",
-                "cost": {"wall_time": "See the research ledger for measured campaign totals.", "spend_usd": "not tracked", "hardware": "not tracked per result"},
+                "cost": {"wall_time": "not tracked", "spend_usd": "not tracked", "hardware": "not tracked per result"},
                 "prompting_notes": "Find a proof or counterexample, match its statement to the source, and verify it independently."}],
-                "spend_usd": "not tracked", "notes": "Ali Romman maintains the collection. Codex developed the argument and formalization. The research record does not identify a model for each proof. The linked note credits prior work."},
+                "spend_usd": "not tracked", "notes": "Ali Romman maintains the collection. Codex developed the argument and formalization. The linked note credits prior work."},
             "fidelity": {"divergences": entry["fidelity"]},
-            "review": {"status": "repository audit", "reviewers": [], "notes": entry["review"]},
+            "review": {"status": "repository audit", "reviewers": entry.get("reviewers", []), "notes": entry["review"]},
             "alignment": {"namespace": group, "statements": [{"source": entry["locator"], "lean": target,
                 "module": f"conjectures.{group}.Solution", "status": "proved", "note": entry["scope"]}]},
             "acknowledgements": "Lean, Mathlib, the problem's authors, and the sources credited in the research note.",

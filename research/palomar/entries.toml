@@ -1,5 +1,6 @@
 [[entry]]
 pr = 40
+original_proof = true
 group = "SplitMatroidFlags"
 theorem = "resolution"
 type = "¬ Conjecture"
@@ -11,11 +12,13 @@ review = "Repository reviewers checked both witnesses and the face counts. Aleja
 locator = "Faustini and Vargas, Problem 6.7 (v2), Problem 6.5 (v1)"
 arxiv = ["math.CO"]
 msc = ["05B35", "52B05"]
-sources = [{title="Almost-valuative invariants of connected split matroids: The cd-index", authors=["Tommaso Faustini", "Alejandro Vargas"], type="preprint", location="https://arxiv.org/abs/2512.05250v2"}]
+sources = [{title="Almost-valuative invariants of connected split matroids: The cd-index", authors=["Tommaso Faustini", "Alejandro Vargas"], type="paper", location="https://arxiv.org/abs/2512.05250v2"}]
 
 [[entry]]
 pr = 81
+original_proof = true
 group = "ErdosPurdyStraus"
+reviewers = ["Edgardo Roldán-Pensado"]
 theorem = "resolution"
 type = "∃! t : ℝ, Parameter t ∧ IsAnswer (Real.pi - 4 * Real.arctan t - t^2)"
 title = "The sharp area ratio for a largest inscribed triangle with a boundary side"
@@ -26,10 +29,11 @@ review = "The repository audit checked the normalization, section-width bound, e
 locator = "Erdős, Purdy and Straus (1982), Problem 3.4"
 arxiv = ["math.MG"]
 msc = ["52A40", "52A10"]
-sources = [{title="On a problem in combinatorial geometry", authors=["Paul Erdős", "George Purdy", "Ernst G. Straus"], type="article", location="https://users.renyi.hu/~p_erdos/1982-09.pdf"}, {title="Simultaneous inner and outer approximation of shapes", authors=["Rudolf Fleischer", "Kurt Mehlhorn", "Günter Rote", "Emo Welzl", "Chee Yap"], type="article", location="https://doi.org/10.1007/BF01758852", note="The appendix establishes the polygon bounds, including the hexagon attaining 9/4."}]
+sources = [{title="On a problem in combinatorial geometry", authors=["Paul Erdős", "George Purdy", "Ernst G. Straus"], type="paper", location="https://users.renyi.hu/~p_erdos/1982-09.pdf"}, {title="Simultaneous inner and outer approximation of shapes", authors=["Rudolf Fleischer", "Kurt Mehlhorn", "Günter Rote", "Emo Welzl", "Chee Yap"], type="paper", location="https://doi.org/10.1007/BF01758852", note="The appendix establishes the polygon bounds, including the hexagon attaining 9/4."}]
 
 [[entry]]
 pr = 59
+original_proof = false
 group = "CFPLogDensity"
 theorem = "resolution"
 type = "Conjecture"
@@ -41,10 +45,11 @@ review = "A repository audit compared the exact root, density convention, interv
 locator = "Conlon, Fox and Pham, Conjecture 10"
 arxiv = ["math.CO", "math.NT"]
 msc = ["11B75", "05D10"]
-sources = [{title="The upper logarithmic density of monochromatic subset sums", authors=["David Conlon", "Jacob Fox", "Huy Tuan Pham"], type="article", location="https://arxiv.org/abs/2105.15195v3", note="The authors gave the upper colouring, proved the two-colour case and proposed the general equality."}]
+sources = [{title="The upper logarithmic density of monochromatic subset sums", authors=["David Conlon", "Jacob Fox", "Huy Tuan Pham"], type="paper", relationship="independently-proves", location="https://arxiv.org/abs/2105.15195v3", note="The authors gave the upper colouring, proved the two-colour case and proposed the general equality."}]
 
 [[entry]]
 pr = 114
+original_proof = true
 group = "OlarteSantosSpreerStump"
 theorem = "not_conjecture"
 type = "¬ Conjecture"
@@ -56,10 +61,11 @@ review = "The independent repository audit enumerated all faces of the witness, 
 locator = "Olarte, Santos, Spreer and Stump, Conjecture 3.5 in the journal, 3.8 in the preprint"
 arxiv = ["math.CO"]
 msc = ["05E45", "05D05"]
-sources = [{title="The EKR property for flag pure simplicial complexes without boundary", authors=["Jorge Olarte", "Francisco Santos", "Jonathan Spreer", "Christian Stump"], type="article", location="https://doi.org/10.1016/j.jcta.2019.105205"}]
+sources = [{title="The EKR property for flag pure simplicial complexes without boundary", authors=["Jorge Olarte", "Francisco Santos", "Jonathan Spreer", "Christian Stump"], type="paper", location="https://doi.org/10.1016/j.jcta.2019.105205"}]
 
 [[entry]]
 pr = 64
+original_proof = true
 group = "PolyominoPrimality"
 theorem = "resolution"
 type = "∀ (K : Type*) [Field K], ¬ Conjecture K"
@@ -71,10 +77,11 @@ review = "Two repository calculations checked the 33 inner rectangles and the ze
 locator = "Mascia, Rinaldo and Romeo (2020), Definition 3.2 and Conjectures 1.2 and 4.6"
 arxiv = ["math.AC", "math.CO"]
 msc = ["13F65", "05B50"]
-sources = [{title="Primality of multiply connected polyominoes", authors=["Carla Mascia", "Giancarlo Rinaldo", "Francesco Romeo"], type="article", location="https://doi.org/10.1215/00192082-8591560"}]
+sources = [{title="Primality of multiply connected polyominoes", authors=["Carla Mascia", "Giancarlo Rinaldo", "Francesco Romeo"], type="paper", location="https://doi.org/10.1215/00192082-8591560"}]
 
 [[entry]]
 pr = 116
+original_proof = false
 group = "BorgSignedSets"
 theorem = "signed_sets"
 type = "Conjecture"
@@ -86,4 +93,4 @@ review = "A repository audit compared both clauses to Borg's statement, checked 
 locator = "Borg, Intersecting systems of signed sets (2007), Conjecture 1.4"
 arxiv = ["math.CO"]
 msc = ["05D05"]
-sources = [{title="Intersecting systems of signed sets", authors=["Peter Borg"], type="article", location="https://www.um.edu.mt/library/oar/handle/123456789/75618"}, {title="A proof of Chvátal's conjecture via a sharp correlation inequality", authors=["Fan Chang", "Hong Liu", "Miao Liu"], type="preprint", location="https://arxiv.org/abs/2609.19123v1", note="Proposition 5.3 and Borg's weighted reduction imply the size bound."}]
+sources = [{title="Intersecting systems of signed sets", authors=["Peter Borg"], type="paper", relationship="independently-proves", location="https://www.um.edu.mt/library/oar/handle/123456789/75618"}, {title="A proof of Chvátal's conjecture via a sharp correlation inequality", authors=["Fan Chang", "Hong Liu", "Miao Liu"], type="paper", relationship="background", location="https://arxiv.org/abs/2609.19123v1", note="Proposition 5.3 and Borg's weighted reduction imply the size bound."}]
