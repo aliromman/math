@@ -1,13 +1,21 @@
 ## Result
-What was proved or disproved, in one or two sentences, with a link to the source.
+The problem and the result, in the first two or three lines, including the key number or object, with a link to the source.
 
 ## Idea
-A brief, intuitive explanation of how: the counterexample, the key construction, or the main idea of the proof. Use whatever form fits best.
+The construction, formulas, tables, figures, and proof outline. Use `###` for sub-sections. Copy formulas unchanged.
 
 ## Scope
-What was already known, what is new, and what remains open.
+Limits, prior work, and credit. Do not repeat the result.
 
 ## Verification
-The main Lean theorem, the axioms used, and how to reproduce the check.
+The main Lean theorem, the axioms used, links to the Lean files and any manuscript at the merge commit, and:
+
+```sh
+python3 scripts/verify.py --base <merge-sha>^ --fetch-cache
+```
+
+Results merged before `--base` existed use plain `python3 scripts/verify.py`.
+
+If that comparison has no proof files, say so and give only the replay command.
 
 Discovered using GPT-6.2 Astra. [Builds on ..., if any.]

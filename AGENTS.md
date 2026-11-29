@@ -89,8 +89,21 @@ Prefer short arguments that explain why a conjecture holds or fails.
 - The result type (Proved, Disproved, Answered, Extension, Formalization,
   Correction, or Partial) goes in the README status column and the Scope
   section, not in the title.
-- PR descriptions are short overviews of what was done and, at a high level,
-  how. They are not full papers. Follow `.github/pull_request_template.md`.
+- PR descriptions fully explain the result to someone who opens the pull
+  request. Follow the headings in `.github/pull_request_template.md`. There
+  is no length limit. Result states the problem and the result in the first
+  two or three lines, including the key number or object. Idea keeps the
+  construction, formulas, tables, figures, and proof outline. Sub-sections
+  under Idea use `###`. Copy formulas unchanged. Scope covers limits, prior
+  work, and credit, and does not repeat the result. Verification names the
+  main theorem and its axioms, links the Lean files and any manuscript at
+  the merge commit, and gives
+  `python3 scripts/verify.py --base <merge-sha>^ --fetch-cache`. Results
+  merged before `--base` existed use plain `python3 scripts/verify.py`.
+  If that comparison has no proof files, say so and give only the replay
+  command.
+  Keep an independent-review section only when it adds a check not already
+  in the description.
 - Math: use GitHub-compatible LaTeX (`$...$` inline, `$$...$$` display) and
   check that it renders on GitHub. Keep notation consistent between the note,
   the description, and the Lean statement.
