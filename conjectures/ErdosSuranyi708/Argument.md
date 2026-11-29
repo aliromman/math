@@ -6,7 +6,7 @@ $$
 |B|\le 2n,\qquad \prod_{a\in A}a\mid\prod_{b\in B}b.
 $$
 
-Erdős asked whether $g(n)<(2+\varepsilon)n$ for all large $n$, and whether perhaps $g(n)\le 2n$. The bound above is the second statement, for every $n$. It implies the first: $2n<(2+\varepsilon)n$ as soon as $n\ge 1$. Erdős and Surányi had shown $g(n)>(2-\varepsilon)n$. The coefficient 2 is therefore sharp. [1959 paper, §9](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [1992 questions, pp. 34–35](https://hrj.episciences.org/125/pdf)
+Erdős asked whether $g(n)<(2+\varepsilon)n$ for all large $n$, and whether perhaps $g(n)\le 2n$. The bound above is the second statement, for every $n$. It implies the first: $2n<(2+\varepsilon)n$ as soon as $n\ge 1$. The 1959 construction, formalized in `HistoricalLower.lean`, shows that for every $\varepsilon>0$ and all large $n$ some input forces more than $(2-\varepsilon)n$ selections. With $g(n)$ the least budget that always suffices, `Limit.lean` concludes $g(n)=(2+o(1))n$. [1959 paper, §9](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [1992 questions, pp. 34–35](https://hrj.episciences.org/125/pdf)
 
 Here $g(n)$ is the worst-case minimum number of selections. The inequality is $|B|\le g(n)$, not a requirement that every covering set have size exactly $g(n)$. The inputs $2,\ldots,n+1$ sit in an interval of length $n+1$, so a reading that demanded $|B|=g(n)$ together with the 1959 lower bound would be impossible. The 1992 formulation takes the inputs to be at least 2 and the window to start at a nonnegative integer. The argument also allows the input 1, as in the 1959 problem, and an arbitrary integer starting point. A window that contains 0 is covered by $\{0\}$, since every integer divides 0. A wholly negative window reflects to a positive one.
 

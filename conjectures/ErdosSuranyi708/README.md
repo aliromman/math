@@ -6,7 +6,7 @@ $$
 |B|\le 2n,\qquad \prod_{a\in A}a\mid\prod_{b\in B}b.
 $$
 
-Thus $g(n)\le 2n$ for every $n\ge 1$. Erdős and Surányi constructed examples that require $(2-o(1))n$ selections, so the coefficient 2 is sharp. The same bound implies the 1992 question $g(n)<(2+\varepsilon)n$ for every $\varepsilon>0$ and every large $n$. [Erdős and Surányi, 1959, §9](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [Erdős, 1992, pp. 34–35](https://hrj.episciences.org/125/pdf) · [Problem 708](https://www.erdosproblems.com/708)
+Thus $g(n)\le 2n$ for every $n\ge 1$. For every $\varepsilon>0$ and all large $n$, the 1959 construction gives an input of size $n$ on which every valid selection has more than $(2-\varepsilon)n$ elements. The least universal budget therefore satisfies $g(n)=(2+o(1))n$. The same upper bound implies the 1992 question $g(n)<(2+\varepsilon)n$ for every $\varepsilon>0$ and every large $n$. [Erdős and Surányi, 1959, §9](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [Erdős, 1992, pp. 34–35](https://hrj.episciences.org/125/pdf) · [Problem 708](https://www.erdosproblems.com/708)
 
 ## Why two selections suffice
 
@@ -20,7 +20,7 @@ Erdős and Surányi used the inputs $77=7\cdot 11$, $91=7\cdot 13$, and $143=11\
 
 ## Statement
 
-The function $g(n)$ is a worst-case minimum. An instance may use fewer selections: the inputs $2,\ldots,n+1$ occupy an interval of length only $n+1$. The 1992 formulation asks for inputs at least 2 and for a window of $\max A$ consecutive integers starting at a nonnegative shift. The Lean theorem also allows the input 1, as in the 1959 problem, and an arbitrary integer starting point. A window containing zero is covered by its singleton. The 1992 strict inequality on nonnegative shifts is derived from the exact bound in a few lines. [Statement](Statement.lean) · [Theorems](Proof.lean)
+The function $g(n)$ is the least budget that works for every input of size $n$ and every integer interval. An instance may use fewer selections: the inputs $2,\ldots,n+1$ occupy an interval of length only $n+1$. The 1992 formulation asks for inputs at least 2 and for a window of $\max A$ consecutive integers starting at a nonnegative shift. The exact Lean theorem also allows the input 1, as in the 1959 problem, and an arbitrary integer starting point. A window containing zero is covered by its singleton. The 1992 strict inequality on nonnegative shifts, and the limit $g(n)/n\to 2$, are derived from the exact bound and the 1959 examples. [Statement](Statement.lean) · [Upper bound](Proof.lean) · [Lower bound](HistoricalLower.lean) · [Limit](Limit.lean)
 
 ## The finite part of the sieve
 
@@ -46,7 +46,7 @@ The pins are Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 ## Prior work
 
-- **Erdős and Surányi** published the selection problem in 1959 and credited Tibor Gallai with posing it in 1948. In 1992 Erdős separated the asymptotic question $g(n)<(2+\varepsilon)n$ from the stronger question $g(n)\le 2n$. [1959 paper](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [1992 restatement](https://hrj.episciences.org/125/pdf)
+- **Erdős and Surányi** published the selection problem in 1959 and credited Tibor Gallai with posing it in 1948. Their §9 construction shows that more than $(2-\varepsilon)n$ selections can be necessary; that argument is formalized here. In 1992 Erdős separated the asymptotic question $g(n)<(2+\varepsilon)n$ from the stronger question $g(n)\le 2n$. [1959 paper](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [1992 restatement](https://hrj.episciences.org/125/pdf)
 - **Haoyu Chen** proved a $2n$ bound when the maximum input has cubic height, and a formal $12n$ bound for every $n$. The finite linear separation and rounding lemmas adapt Chen’s CC0 Lean code. [Paper](https://doi.org/10.5281/zenodo.22660853) · [Exact source revision](https://github.com/chy4pro/erdos-708-explicit-upper-bounds/tree/dc150fd723184cc4e6f367aac6e7a8c9c7890f34)
 - **Ziming Wang** combined a transfer theorem with Chen’s atom inequality to obtain $10n$ and the coefficient $56501/6400$, and proved $2n$ for $M\ge 16n^2$. **C. Bergström** used whole-cofactor peeling, rank rounding, and weighted valuations to obtain $(56501/6400+o(1))n$. A second preprint studied telescoping and restricted prime weights. [Wang’s manuscript](https://github.com/science-prince/erdos-708-interval-divisor-covers/blob/main/papers/main-paper/main.tex) · [Bergström’s linear bound](https://doi.org/10.5281/zenodo.24342718) · [Bergström’s telescoping estimates](https://doi.org/10.5281/zenodo.24366998)
 - Later notes give exact values for small sets and extend the $2n$ bound in several height ranges. A preprint of 27 November 2026 obtains it for large $n$ when $M\le 2.0001n$ or $M\ge(n+3)^2$, among other partial results. [Finite cases $n=4,5$](https://hexagonmath.org/pdf/2611.00694v1) · [The case $n=7$](https://aixiv.science/abs/aixiv.261126.000004) · [November 27 preprint](https://aixiv.science/abs/aixiv.261127.000002)
