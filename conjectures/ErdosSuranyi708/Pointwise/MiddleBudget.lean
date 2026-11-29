@@ -3,6 +3,9 @@ module
 public import conjectures.ErdosSuranyi708.Pointwise.PrimeMoment
 public import conjectures.ErdosSuranyi708.Pointwise.LargeEndpoint
 
+
+/-! Explicit prime-power budgets on the middle range of lengths. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve
@@ -42,24 +45,6 @@ private theorem calibrated (f : ℕ → ℕ) : (∑p∈(4096:ℕ).primesLE, f p)
     rintro rfl
     exact (by decide : (2:ℕ)≠4096) ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp (by decide))
   exact mem_filter.mpr ⟨mem_range.mpr (by omega),candidate_prime hp⟩
-
-/-- The same prime sieve bounds any nonnegative sum over a shorter prefix. -/
-theorem odd_calibration (f : ℕ → ℕ) {m j : ℕ} (hm : m<2^j) :
-    ∑ p∈m.primesLE.erase 2, f p ≤ calibrationBlock
-      (fun p ↦ if 2<p ∧ p≤m then f p else 0) 0 j := by
-  rw [block_eq]
-  simp only [Nat.zero_add]
-  let P := m.primesLE.erase 2
-  have hs : P ⊆ range (2^j) := fun p hp ↦ mem_range.mpr
-    ((Nat.le_of_mem_primesLE (mem_of_mem_erase hp)).trans_lt hm)
-  calc
-    _ = ∑ p∈P, (if calibrationCandidate p then (if 2<p ∧ p≤m then f p else 0) else 0) := by
-      apply sum_congr rfl
-      intro p hp
-      obtain ⟨hn,hq⟩ := mem_erase.mp hp
-      obtain ⟨hl,pp⟩ := Nat.mem_primesLE.mp hq
-      simp only [candidate_prime pp,ite_true,and_self,show 2<p ∧ p≤m from ⟨by have := pp.two_le; omega,hl⟩]
-    _ ≤ _ := sum_le_sum_of_subset hs
 
 private theorem calibration :
     (∑ p ∈ (4096:ℕ).primesLE, gapUnits p) ≤ 31104 ∧

@@ -8,34 +8,16 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! The primes and twice-primes that survive a cutoff, and the valuations they carry. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve
 open Finset
 
-def profileSum (N L d : ℕ) : ℕ :=
-  ∑ j ∈ Icc 1 (Nat.log 2 L),
-    min N (L / 2 ^ j) * 2 ^ (Nat.log 2 L - (j - (d+1)))
-
-def inactiveBound (N Q a b d : ℕ) : Prop :=
-  Q + (a+b) * 2^(d+1) ≤ (d+2)*N
-
-def activeBound (N L Q a b d : ℕ) : Prop :=
-  let B := Nat.log 2 L
-  2^(B+1)*Q + 2^B*(2*a+b)*2^(d+1) + 2 * profileSum N L d ≤ 2^(B+1)*(d+2)*N
-
-/-- The two integer inequalities distinguish whether the prime 2 is active. -/
-def BinaryBounds (N L Q a b : ℕ) : Prop :=
-  (∃ d, inactiveBound N Q a b d) ∧ (∃ d, activeBound N L Q a b d)
-
 def oddUnits (L y : ℕ) : ℕ :=
   ∑ p ∈ y.primesLE.erase 2, L.factorial.factorization p
-
-/-- Each bound holds on the full range of lengths and prime cutoffs that it covers. -/
-def TerminalBounds (L y : ℕ) : Prop :=
-  ∃ N V Q a b : ℕ, N ≤ L - y.primeCounting ∧ L ≤ V ∧ oddUnits L y ≤ Q ∧
-    L.primeCounting - y.primeCounting ≤ a ∧ (L/2).primeCounting - y.primeCounting ≤ b ∧
-    BinaryBounds N V Q a b
 
 end ErdosSuranyi708.GeometricSieve
 
@@ -241,176 +223,5 @@ theorem rough_sum (S : Finset ℕ) (y L : ℕ) (hy : 2 ≤ y) (hL : L < 3*y)
   change ((primesAfter y L).card : ℝ) + ((primesAfter y (L/2)).card : ℝ) * _ = _
   rw [count_after,count_after]
   split <;> ring
-
-end ErdosSuranyi708.GeometricSieve
-
-namespace ErdosSuranyi708.GeometricSieve
-open Finset
-
-private theorem two_pow_add_mul_half (m k : ℕ) :
-    (2:ℝ)^(m+k) * (1/2:ℝ)^m = 2^k := by
-  rw [pow_add,mul_comm ((2:ℝ)^m),mul_assoc, ←mul_pow]
-  norm_num
-
-private theorem tangent (d e : ℕ) :
-    (d:ℝ)+2 ≤ (2:ℝ)^(d+1) * (1/2:ℝ)^e + e := by
-  by_cases he : e≤d+1
-  · obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le he
-    have hn (k : ℕ) : k+1 ≤ (2:ℕ)^k := by
-      induction k with
-      | zero => decide
-      | succ k ih => rw [pow_succ]; omega
-    rw [hk,two_pow_add_mul_half]
-    have hh : (k:ℝ)+1 ≤ (2:ℝ)^k := by exact_mod_cast hn k
-    have hk' : (d:ℝ)+1=e+k := by exact_mod_cast hk
-    linarith
-  · have h : (d:ℝ)+2 ≤ e := by exact_mod_cast (show d+2≤e by omega)
-    have hnon : 0 ≤ (2:ℝ)^(d+1) * (1/2:ℝ)^e := by positivity
-    linarith
-
-private noncomputable def levelCost (d j : ℕ) : ℝ := (1/2:ℝ)^(j-(d+1))
-private noncomputable def binaryCost (d u : ℕ) : ℝ := ∑ j ∈ Icc 1 u, levelCost d j
-
-private lemma binaryCost_low {d u : ℕ} (hu : u≤d+1) : binaryCost d u = u := by
-  have he : ∀ j ∈ Icc 1 u, levelCost d j = 1 := by
-    intro j h
-    simp [levelCost,Nat.sub_eq_zero_of_le ((mem_Icc.mp h).2.trans hu)]
-  simp [binaryCost,sum_congr rfl he, Nat.card_Icc]
-
-private lemma binaryCost_high (d k : ℕ) :
-    binaryCost d (d+1+k) = (d:ℝ)+2 - (1/2:ℝ)^k := by
-  induction k with
-  | zero => rw [Nat.add_zero,binaryCost_low (le_refl _)]; push_cast; ring
-  | succ k ih =>
-    have he : binaryCost d (d+1+(k+1)) = binaryCost d (d+1+k)+levelCost d (d+1+(k+1)) := by
-      unfold binaryCost
-      rw [← Nat.add_assoc, sum_Icc_succ_top (by omega : 1≤d+1+k+1)]
-    rw [he, ih, levelCost, Nat.add_sub_cancel_left, pow_succ]
-    ring
-
-private theorem binary_tangent (d u v : ℕ) :
-    (d:ℝ)+2 ≤ (2:ℝ)^(d+1)*(1/2:ℝ)^(u+v) + v + binaryCost d u := by
-  by_cases hu : u≤d+1
-  · rw [binaryCost_low hu]
-    have he := tangent d (u+v)
-    push_cast at he
-    linarith
-  · obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le (show d+1≤u by omega)
-    rw [binaryCost_high]
-    by_cases hv : v=0
-    · subst v
-      simp only [Nat.cast_zero, add_zero, pow_add (1/2:ℝ) (d+1) k, ←mul_assoc, ←mul_pow]
-      norm_num
-    · have hv' : (1:ℝ)≤v := by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr hv)
-      have hk : (1/2:ℝ)^k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-      have hpos : 0 ≤ (2:ℝ)^(d+1) * (1/2:ℝ)^(d+1+k+v) := by positivity
-      linarith
-
-private lemma scaled_cost {B j d : ℕ} (h : j≤B) :
-    (2:ℝ)^B * levelCost d j = 2^(B-(j-(d+1))) := by
-  have he : j-(d+1)≤B := (Nat.sub_le ..).trans h
-  have hh := two_pow_add_mul_half (j-(d+1)) (B-(j-(d+1)))
-  rw [Nat.add_sub_of_le he] at hh
-  exact hh
-
-private lemma sum_binaryCost {T : Finset ℕ} {V d : ℕ} (hpos : ∀ t ∈ T, t ≠ 0)
-    (hc : ∀ j, (T.filter (2^j ∣ ·)).card ≤ V/2^j) :
-    (2:ℝ)^(Nat.log 2 V) * (∑ t ∈ T, binaryCost d (t.factorization 2)) ≤ profileSum T.card V d := by
-  let B := Nat.log 2 V
-  have he := sum_levels (levelCost d) T Nat.prime_two hpos
-    (fun t ht ↦ valuation_le_log Nat.prime_two ht (hpos t ht) hc)
-  unfold binaryCost
-  rw [he,mul_sum,profileSum,Nat.cast_sum]
-  apply sum_le_sum
-  intro j hj
-  have hj' := (mem_Icc.mp hj).2
-  have hk : (T.filter (2^j ∣ ·)).card ≤ min T.card (V/2^j) :=
-    le_min (card_le_card (filter_subset ..)) (hc j)
-  have hh : 0 ≤ (2:ℝ)^(Nat.log 2 V -(j-(d+1))) := by positivity
-  rw [nsmul_eq_mul, mul_left_comm, scaled_cost hj',Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hk) hh
-
-private theorem inactive_estimate {T : Finset ℕ} {v : ℕ → ℕ} {Q a b d : ℕ}
-    (hQ : ∑ t∈T, v t ≤ Q) (hb : inactiveBound T.card Q a b d) :
-    (a:ℝ)+b ≤ ∑ t∈T, (1/2:ℝ)^(v t) := by
-  have ht := sum_le_sum (s:=T) (fun t _ ↦ tangent d (v t))
-  rw [sum_const,nsmul_eq_mul,sum_add_distrib,←mul_sum,←Nat.cast_sum] at ht
-  have hQ' : (∑ t∈T, v t : ℕ) ≤ (Q:ℝ) := by exact_mod_cast hQ
-  have hh : (Q:ℝ) + (a+b)*(2:ℝ)^(d+1) ≤ (d+2)*T.card := by
-    exact_mod_cast hb
-  apply le_of_mul_le_mul_right (a:=((2:ℝ)^(d+1))) _ (by positivity)
-  linarith only [ht,hQ',hh]
-
-private theorem active_estimate {T : Finset ℕ} {v : ℕ → ℕ} {V Q a b d : ℕ}
-    (hpos : ∀t∈T, t≠0) (hc : ∀j, (T.filter (2^j ∣ ·)).card ≤ V/2^j)
-    (hQ : ∑ t∈T, v t ≤ Q) (hb : activeBound T.card V Q a b d) :
-    (a:ℝ)+b/2 ≤ ∑ t∈T, (1/2:ℝ)^(t.factorization 2+v t) := by
-  let r := (2:ℝ)^(Nat.log 2 V)
-  let s := (2:ℝ)^(d+1)
-  have hr : 0<r := by dsimp [r]; positivity
-  have hs : 0<s := by dsimp [s]; positivity
-  have ht := sum_le_sum (s:=T) (fun t _ ↦ binary_tangent d (t.factorization 2) (v t))
-  rw [sum_const, nsmul_eq_mul, sum_add_distrib, sum_add_distrib, ←mul_sum,←Nat.cast_sum] at ht
-  change T.card * ((d:ℝ)+2) ≤ s * _ + _ + _ at ht
-  have hQ' : (∑ t∈T, v t : ℕ) ≤ (Q:ℝ) := by exact_mod_cast hQ
-  have hC := sum_binaryCost (d:=d) hpos hc
-  change r * _ ≤ _ at hC
-  have hh : (2:ℝ)^(Nat.log 2 V+1)*(Q:ℝ) + r*(2*(a:ℝ)+b)*s +
-      2*(profileSum T.card V d:ℝ) ≤ (2:ℝ)^(Nat.log 2 V+1)*(d+2)*T.card := by
-    dsimp only [r,s]
-    exact_mod_cast hb
-  rw [pow_succ] at hh
-  change r*2*(Q:ℝ) + r*(2*(a:ℝ)+b)*s+2*(profileSum T.card V d:ℝ) ≤ r*2*(d+2)*T.card at hh
-  apply le_of_mul_le_mul_right (a:=(2*r*s)) _ (by positivity)
-  have ht' := mul_le_mul_of_nonneg_left ht (by positivity:0≤2*r)
-  have hQ'' := mul_le_mul_of_nonneg_left hQ' (by positivity:0≤2*r)
-  linarith only [ht',hQ'',hh,hC]
-
-/-- Integer valuation budgets give an explicit lower bound on the translated mass. -/
-theorem mass_of_terminalBounds (S : Finset ℕ) (y x L : ℕ) (hS : ∀p∈S, p.Prime ∧ p≤y)
-    (hy : 2≤y) (hL : 0<L) (bound : TerminalBounds L y) :
-    ((L.primeCounting-y.primeCounting:ℕ):ℝ) +
-      (if 2∈S then (((L/2).primeCounting-y.primeCounting:ℕ):ℝ)/2
-       else (((L/2).primeCounting-y.primeCounting:ℕ):ℝ)) ≤ mass (weight S) x L := by
-  classical
-  obtain ⟨N,V,Q,a,b,hN,hV,hQ,ha,hb,⟨di,hi⟩,⟨da,hd⟩⟩ := bound
-  obtain ⟨U,hUI,hNU,hc⟩ := exists_bounded_levels y.primesLE
-    (fun p hp ↦ (Nat.mem_primesLE.mp hp).2) x L hL
-  rw [Nat.primesLE_card_eq_primeCounting] at hNU
-  obtain ⟨T,hTU,hT⟩ := exists_subset_card_eq (hN.trans hNU)
-  have hTI := hTU.trans hUI
-  have hpos (t : ℕ) (ht : t∈T) : t≠0 := by have := (mem_Ioc.mp (hTI ht)).1; omega
-  have hc' (p : ℕ) (hp : p∈y.primesLE) (j : ℕ) : (T.filter (p^j ∣ ·)).card ≤ L/p^j :=
-    (card_le_card (filter_subset_filter _ hTU)).trans (hc p hp j)
-  let O := S.erase 2
-  let v := fun t : ℕ ↦ ∑ p∈O, t.factorization p
-  have hsO : O ⊆ y.primesLE.erase 2 := by
-    intro p hp
-    obtain ⟨hne,hm⟩ := mem_erase.mp hp
-    exact mem_erase.mpr ⟨hne,Nat.mem_primesLE.mpr ⟨(hS p hm).2,(hS p hm).1⟩⟩
-  have hsum : ∑t∈T, v t ≤ Q := by
-    unfold v
-    rw [sum_comm]
-    refine (sum_le_sum (fun p hp ↦ valuation_sum_le_factorial
-      (hS p (mem_of_mem_erase hp)).1 hpos (hc' p (mem_of_mem_erase (hsO hp))))).trans ?_
-    exact (sum_le_sum_of_subset hsO).trans hQ
-  have htarget : (∑t∈T, weight S t) ≤ mass (weight S) x L :=
-    sum_le_sum_of_subset_of_nonneg hTI (fun t _ _ ↦ weight_nonneg S t)
-  have ha' : ((L.primeCounting-y.primeCounting:ℕ):ℝ) ≤ a := by exact_mod_cast ha
-  have hb' : (((L/2).primeCounting-y.primeCounting:ℕ):ℝ) ≤ b := by exact_mod_cast hb
-  by_cases hmem : 2∈S
-  · rw [ite_eq_left hmem]
-    have h2 : 2∈y.primesLE := Nat.mem_primesLE.mpr ⟨hy,Nat.prime_two⟩
-    have hav := active_estimate (V:=V) (v:=v) hpos (fun j ↦ (hc' 2 h2 j).trans
-      (Nat.div_le_div_right hV)) hsum (by simpa [hT] using hd)
-    have he (t : ℕ) : (1/2:ℝ)^(t.factorization 2+v t) = weight S t := by
-      rw [weight, ← sum_erase_add S (fun p ↦ t.factorization p) hmem, Nat.add_comm]
-    simp_rw [he] at hav
-    linarith
-  · rw [ite_eq_right hmem]
-    have hav := inactive_estimate (v:=v) hsum (by simpa [hT] using hi)
-    have he (t : ℕ) : (1/2:ℝ)^(v t) = weight S t := by simp [weight,v,O,erase_eq_of_notMem hmem]
-    simp_rw [he] at hav
-    linarith
 
 end ErdosSuranyi708.GeometricSieve

@@ -8,6 +8,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! Comparing a translated interval with the initial segment. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.ValuationEnvelope

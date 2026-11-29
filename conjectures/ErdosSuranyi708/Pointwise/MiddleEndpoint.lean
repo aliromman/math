@@ -3,6 +3,9 @@ module
 public import conjectures.ErdosSuranyi708.Pointwise.MiddleBudget
 public import conjectures.ErdosSuranyi708.Pointwise.Parity
 
+
+/-! The last cofactor comparison for lengths from 9216 up to 9,000,000. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve

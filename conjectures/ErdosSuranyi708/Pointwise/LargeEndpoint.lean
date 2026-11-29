@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.PrimeCounting
 public import conjectures.ErdosSuranyi708.Pointwise.Profiles
 import Mathlib.Tactic.NormNum
 
+
+/-! The last cofactor comparison for lengths at least 9,000,000. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve

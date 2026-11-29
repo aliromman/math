@@ -4,6 +4,9 @@ public import conjectures.ErdosSuranyi708.Reduction
 public import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Tactic.Linarith
 
+
+/-! Valuation scores, and the transport of the excess of a score above one. -/
+
 @[expose] public section
 namespace ErdosSuranyi708
 open Finset

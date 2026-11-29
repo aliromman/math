@@ -41,32 +41,8 @@ private theorem lower_for_budget {n k : ℕ} (hk : Sufficient n k)
     {A : Finset ℕ} (hA : A.Nonempty) (hn : A.card = n) (ha : ∀ a ∈ A, 2 ≤ a)
     (x : ℕ) : ∃ B ⊆ window x (A.max' hA), Covers A B ∧ B.card ≤ k := by
   obtain ⟨S, hS, hc, hd⟩ := hk A hA hn ha (x : ℤ)
-  have hs (z : ℤ) (hz : z ∈ S) : 0 ≤ z := by
-    have := (mem_Ioc.mp (hS hz)).1
-    omega
-  have hinj : Set.InjOn Int.toNat (S : Set ℤ) := by
-    intro z hz w hw he
-    have hz0 := hs z hz
-    have hw0 := hs w hw
-    have hcast := congrArg (fun n : ℕ => (n : ℤ)) he
-    simpa [Int.toNat_of_nonneg hz0, Int.toNat_of_nonneg hw0] using hcast
-  refine ⟨S.image Int.toNat, ?_, ?_, Finset.card_image_le.trans hc⟩
-  · intro t ht
-    obtain ⟨z, hz, rfl⟩ := mem_image.mp ht
-    obtain ⟨hl, hr⟩ := mem_Ioc.mp (hS hz)
-    have hzn : ((Int.toNat z : ℕ) : ℤ) = z := Int.toNat_of_nonneg (hs z hz)
-    simp only [window, mem_Ioc] at hl hr ⊢
-    omega
-  · have himg : (∏ t ∈ S.image Int.toNat, (t : ℤ)) = ∏ z ∈ S, (Int.toNat z : ℤ) :=
-      prod_image (f := fun t : ℕ => (t : ℤ)) (g := Int.toNat) hinj
-    have hnn : (∏ z ∈ S, (Int.toNat z : ℤ)) = ∏ z ∈ S, z :=
-      prod_congr rfl fun z hz => Int.toNat_of_nonneg (hs z hz)
-    have hdivZ : (∏ a ∈ A, (a : ℤ)) ∣ ∏ t ∈ S.image Int.toNat, (t : ℤ) := by
-      rw [himg, hnn]
-      exact hd
-    apply Int.natCast_dvd_natCast.mp
-    rw [Nat.cast_prod, Nat.cast_prod]
-    exact hdivZ
+  obtain ⟨T, hT, hcard, hcov⟩ := nat_of_nonneg_selection (M := A.max' hA) hS hd
+  exact ⟨T, hT, hcov, by simpa [hcard] using hc⟩
 
 /-- The 1959 examples and the bound of two selections per input give the sharp limit. -/
 public theorem asymptotic_ratio :

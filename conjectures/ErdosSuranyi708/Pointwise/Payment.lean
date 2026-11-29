@@ -7,6 +7,9 @@ public import Mathlib.Tactic.Ring
 public import conjectures.ErdosSuranyi708.Pointwise.Matching
 import Mathlib.Tactic.Linarith
 
+
+/-! Turning anchors and repairs into a budget of 2n + 1/2. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.PointwiseCharge

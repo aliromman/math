@@ -9,6 +9,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+
+/-! Rounding the fractional selection down to an integer of size at most 2n. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.PointwiseCharge

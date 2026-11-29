@@ -2,6 +2,9 @@ module
 
 public import conjectures.ErdosSuranyi708.FiniteLP
 
+
+/-! A selection of sites from a boxed dual bound, after clipping weights and rounding. -/
+
 @[expose] public section
 namespace ErdosSuranyi708
 open Finset

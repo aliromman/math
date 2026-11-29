@@ -12,6 +12,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+
+/-! An explicit bound on the sum of reciprocal primes. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve
@@ -280,11 +283,6 @@ private lemma sift_eq (ps : List ℕ) (h : admissible ps) (n : ℕ) :
     obtain ⟨⟨hp,hc⟩,ht⟩ := (by simpa only [admissible,Bool.and_eq_true,decide_eq_true_eq] using h :
       (p.Prime ∧ p.Coprime ps.prod) ∧ admissible ps)
     simp only [sift_cons,List.prod_cons,roughSet_step hp hc,ih ht]
-
-theorem sift_mono {ps : List ℕ} (h : admissible ps) : Monotone (sift ps) := by
-  intro a b hab
-  rw [sift_eq _ h,sift_eq _ h]
-  exact card_le_card (roughSet_mono _ hab)
 
 /-- Every prime above the sieve divisors survives in the interval count. -/
 theorem prime_diff_le_sift {ps : List ℕ} (h : admissible ps) {a b : ℕ}

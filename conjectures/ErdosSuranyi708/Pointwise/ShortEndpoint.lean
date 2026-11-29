@@ -99,9 +99,6 @@ private theorem divAll_mul {n p fuel : ℕ} (hp : 1 < p) (hn : 0 < n) (hf : n < 
     · have hd : ¬p ∣ n := fun hd => hcond ⟨by omega, (dvd_iff_mod_eq_zero).mp hd⟩
       exact ⟨0, by omega, by simp, hd⟩
 
-private theorem square_le {m n : ℕ} (hm : 1 ≤ m) (hs : m * m ≤ n) : m ≤ n := by
-  simpa using (Nat.mul_le_mul_left m hm).trans hs
-
 /-- The odd primes through 97. Every composite below `97²` has a factor in this list. -/
 private def odds : List ℕ :=
   [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
@@ -493,7 +490,7 @@ private theorem oddTrial_iff {n p fuel : ℕ}
     have hn : n < p := by simpa using hfuel
     constructor
     · intro _ m hm hs hd
-      have hmp : m < p := (square_le (by omega) hs).trans_lt hn
+      have hmp : m < p := ((Nat.le_mul_self m).trans hs).trans_lt hn
       by_cases he : m % 2 = 0
       · exact h2 (dvd_trans (dvd_of_mod_eq_zero he) hd)
       · exact hclear m hm hmp (by omega) hd

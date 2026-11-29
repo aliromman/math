@@ -2,6 +2,9 @@ module
 
 public import conjectures.ErdosSuranyi708.Pointwise.Parity
 
+
+/-! The 2-adic mass of an initial segment, and the price of a short interval. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve.Short
@@ -118,34 +121,6 @@ private theorem digit_bounds (h n : ℕ) :
     push_cast
     rw [pow_succ]
     constructor <;> linarith only [hl,hu]
-
-theorem lower_mean (h n : ℕ) : 2*2^h*n ≤ lower h n := by
-  induction h generalizing n with
-  | zero => simp [lower,digits]
-  | succ h ih =>
-    have hb := ih (n/2)
-    have hn : n=2*(n/2)+n%2 := by omega
-    change _ ≤ 3*2^(h+1)*(n/2+n%2)+lower h (n/2)
-    calc
-      _ ≤ 3*2^(h+1)*(n/2+n%2)+2*2^h*(n/2) := by
-        conv_lhs => rw [hn]
-        rw [pow_succ]; ring_nf; omega
-      _ ≤ _ := Nat.add_le_add_left hb _
-
-theorem upper_mean (h n : ℕ) : upper h n ≤ 2*2^h*(n+1) := by
-  induction h generalizing n with
-  | zero => simp [upper,digits]
-  | succ h ih =>
-    have hb := ih (n/2)
-    have hn : n=2*(n/2)+n%2 := by omega
-    change 3*2^(h+1)*(n/2+n%2)+upper h (n/2) ≤ _
-    calc
-      _ ≤ 3*2^(h+1)*(n/2+n%2)+2*2^h*(n/2+1) := Nat.add_le_add_left hb _
-      _ ≤ 2*2^(h+1)*(n+1) := by
-        conv_rhs => rw [hn]
-        have he : 2^h*(n%2)≤2^h := by
-          simpa using Nat.mul_le_mul_left (2^h) (show n%2≤1 by omega)
-        rw [pow_succ]; ring_nf at he ⊢; omega
 
 /-- The clipped cost of one odd prime. -/
 def cost (L k p : ℕ) := ∑ j∈Icc 1 (k+1), upper 3 ((L-1)/p^j+1)

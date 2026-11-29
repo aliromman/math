@@ -6,6 +6,9 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Finset.Nat
 
+
+/-! The statements of Problem 708: the interval bound, the 1992 form, and the pointwise bound. -/
+
 @[expose] public section
 namespace ErdosSuranyi708
 

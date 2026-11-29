@@ -3,6 +3,9 @@ module
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
+
+/-! The hinge of a score above one, and the length crossed by a second score. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708

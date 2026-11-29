@@ -3,6 +3,9 @@ module
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Factorization.Basic
 
+
+/-! The product of a prescribed set of prime powers, and its factorization. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708

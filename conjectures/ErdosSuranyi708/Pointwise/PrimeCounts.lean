@@ -10,6 +10,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! A modulus-180 bound on primes in a short interval. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve

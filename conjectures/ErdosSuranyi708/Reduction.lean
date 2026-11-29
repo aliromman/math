@@ -3,6 +3,9 @@ module
 public import conjectures.ErdosSuranyi708.Statement
 public import Mathlib.Data.Nat.Factorization.Basic
 
+
+/-! How many multiples of a fixed integer lie in an interval of a given length. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708

@@ -8,6 +8,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! Moving a weighted count from the initial segment to every interval of the same length. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve

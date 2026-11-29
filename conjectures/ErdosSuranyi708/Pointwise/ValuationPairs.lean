@@ -9,6 +9,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! Pairing valuation levels so that each repair is paid for. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.ValuationEnvelope

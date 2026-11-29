@@ -6,6 +6,9 @@ public import conjectures.ErdosSuranyi708.Pointwise.Rounding
 public import conjectures.ErdosSuranyi708.Pointwise.ShortEndpoint
 import Mathlib.Tactic.Linarith
 
+/-! The three length regimes, assembled into the capped envelope. -/
+
+
 namespace ErdosSuranyi708
 
 private theorem geometric_transfer : ValuationEnvelope.GeometricTransfer :=

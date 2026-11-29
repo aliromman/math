@@ -9,6 +9,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
+/-! Means of a concave score, compressed onto a shorter support. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.FairEnvelope

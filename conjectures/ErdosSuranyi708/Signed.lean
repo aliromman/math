@@ -3,6 +3,9 @@ module
 public import conjectures.ErdosSuranyi708.Statement
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
+
+/-! Passage between a natural interval and an arbitrary integer interval. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708
@@ -49,5 +52,33 @@ theorem lift_signed {A : Finset ℕ} {x : ℤ} {M : ℕ} {C : ℝ}
     apply dvd_mul_of_dvd_right
     change (∏ a ∈ A, a) ∣ (∏ b ∈ S, b) at hy
     simpa [Nat.cast_prod] using Int.natCast_dvd_natCast.mpr hy
+
+/-- A nonnegative integer selection is a natural selection of the same size and product. -/
+theorem nat_of_nonneg_selection {A : Finset ℕ} {x M : ℕ} {B : Finset ℤ}
+    (hB : B ⊆ Ioc (x : ℤ) (x + (M : ℤ)))
+    (hdiv : (∏ a ∈ A, (a : ℤ)) ∣ ∏ b ∈ B, b) :
+    ∃ S ⊆ window x M, S.card = B.card ∧ Covers A S := by
+  classical
+  have hs (z : ℤ) (hz : z ∈ B) : 0 ≤ z := by
+    have := (mem_Ioc.mp (hB hz)).1
+    omega
+  have hinj : Set.InjOn Int.toNat (B : Set ℤ) := by
+    intro z hz w hw he
+    have hcast := congrArg (fun n : ℕ => (n : ℤ)) he
+    simpa [Int.toNat_of_nonneg (hs z hz), Int.toNat_of_nonneg (hs w hw)] using hcast
+  refine ⟨B.image Int.toNat, ?_, card_image_iff.mpr hinj, ?_⟩
+  · intro t ht
+    obtain ⟨z, hz, rfl⟩ := mem_image.mp ht
+    obtain ⟨hl, hr⟩ := mem_Ioc.mp (hB hz)
+    have hzn : ((Int.toNat z : ℕ) : ℤ) = z := Int.toNat_of_nonneg (hs z hz)
+    simp only [window, mem_Ioc] at hl hr ⊢
+    omega
+  · have himg : (∏ t ∈ B.image Int.toNat, (t : ℤ)) = ∏ z ∈ B, (Int.toNat z : ℤ) :=
+      prod_image (f := fun t : ℕ => (t : ℤ)) (g := Int.toNat) hinj
+    have hnn : (∏ z ∈ B, (Int.toNat z : ℤ)) = ∏ z ∈ B, z :=
+      prod_congr rfl fun z hz => Int.toNat_of_nonneg (hs z hz)
+    apply Int.natCast_dvd_natCast.mp
+    rw [Nat.cast_prod, Nat.cast_prod, himg, hnn]
+    exact hdiv
 
 end ErdosSuranyi708

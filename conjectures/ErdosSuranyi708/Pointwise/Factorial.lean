@@ -8,6 +8,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
 
+
+/-! Integral bounds for the logarithm of a factorial. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve

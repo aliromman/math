@@ -4,6 +4,9 @@ public import conjectures.ErdosSuranyi708.Reduction
 public import Mathlib.Combinatorics.Hall.Basic
 
 
+
+/-! Anchors for matched inputs, and at most one repair for each. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708

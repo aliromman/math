@@ -1,6 +1,9 @@
 module
 
-public import conjectures.ErdosSuranyi708.Pointwise.Endpoint
+public import conjectures.ErdosSuranyi708.Pointwise.Profiles
+public import conjectures.ErdosSuranyi708.Pointwise.Sieve
+
+/-! The 2-adic weight of an interval lies above a clipped supporting line. -/
 
 @[expose] public section
 

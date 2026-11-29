@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+
+/-! The weight of an integer and the mass of an interval. -/
+
 @[expose] public section
 
 namespace ErdosSuranyi708.GeometricSieve
