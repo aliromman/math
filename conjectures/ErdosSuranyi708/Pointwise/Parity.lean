@@ -7,11 +7,11 @@ public import conjectures.ErdosSuranyi708.Pointwise.Endpoint
 namespace ErdosSuranyi708.GeometricSieve
 open Finset
 
-private theorem odd_weight (n : ℕ) : weight {2} (2*n+1) = 1 := by
+theorem odd_weight (n : ℕ) : weight {2} (2*n+1) = 1 := by
   have hd : ¬2 ∣ 2*n+1 := by omega
   simp [weight, Nat.factorization_eq_zero_of_not_dvd hd]
 
-private theorem even_mass (n : ℕ) :
+theorem even_mass (n : ℕ) :
     mass (weight {2}) 0 (2*n) = n + mass (weight {2}) 0 n / 2 := by
   induction n with
   | zero => simp
@@ -23,7 +23,7 @@ private theorem even_mass (n : ℕ) :
     rw [h]
     ring
 
-private theorem initial_parity (n : ℕ) :
+theorem initial_parity (n : ℕ) :
     2/3*(n:ℝ) ≤ mass (weight {2}) 0 n ∧ mass (weight {2}) 0 n ≤ 2/3*((n:ℝ)+1) := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -83,7 +83,7 @@ private theorem levels_clip {p t : ℕ} (hp : p.Prime) (ht : t ≠ 0) (K : ℕ) 
     simp [hp.pow_dvd_iff_le_factorization ht, and_assoc]
   simp [he]
 
-private theorem level_mass (B : Finset ℕ) (hB : B=∅ ∨ B={2}) {p : ℕ} (hp : p.Prime)
+theorem level_mass (B : Finset ℕ) (hB : B=∅ ∨ B={2}) {p : ℕ} (hp : p.Prime)
     (hne : p≠2) (x L j : ℕ) :
     (∑ t ∈ window x L, if p^j ∣ t then weight B t else 0) =
       mass (weight B) (x/p^j) ((x+L)/p^j-x/p^j) := by
@@ -152,6 +152,33 @@ private theorem site_line (B O : Finset ℕ) (k : ℕ) {t : ℕ} (ht : t ≠ 0)
   push_cast at h ⊢
   linarith only [h]
 
+theorem parity_line (S : Finset ℕ) (x L k : ℕ) (hS : ∀p∈S, p.Prime) :
+    let B : Finset ℕ := if 2∈S then {2} else ∅
+    ((k:ℝ)+1)*mass (weight B) x L ≤ (2:ℝ)^k*mass (weight S) x L +
+      ∑ p∈S.erase 2, ∑ j ∈ Icc 1 (k+1), ∑ t∈window x L, if p^j ∣ t then weight B t else 0 := by
+  classical
+  let B : Finset ℕ := if 2∈S then {2} else ∅
+  let O := S.erase 2
+  have hO (p : ℕ) (hp : p∈O) := hS _ (mem_of_mem_erase hp)
+  have hs (t : ℕ) : weight B t*weight O t = weight S t := by
+    by_cases h : 2∈S
+    · rw [show B={2} by simp [B,h]]
+      have he : weight S t = (1/2:ℝ)^(t.factorization 2)*weight O t := by
+        conv_lhs => rw [←insert_erase h,weight_insert (notMem_erase 2 S)]
+      rw [he]
+      simp [weight]
+    · simp [B,O,h]
+  have hline := sum_le_sum (s:=window x L) fun t ht ↦ site_line B O k
+    (Nat.zero_lt_of_lt (mem_Ioc.mp ht).1).ne' hO
+  let Z (p : ℕ) := ∑ j ∈ Icc 1 (k+1), ∑ t ∈ window x L, if p^j ∣ t then weight B t else 0
+  have flip : (∑ t ∈ window x L, ∑ p∈O, ∑ j ∈ Icc 1 (k+1),
+      if p^j ∣ t then weight B t else 0) = ∑ p∈O, Z p := by
+    rw [sum_comm]
+    exact sum_congr rfl fun p _ ↦ sum_comm
+  simp only [hs, sum_add_distrib, ←mul_sum] at hline
+  rw [flip] at hline
+  exact hline
+
 /-- The binary weight changes the cost of every odd prime level by the same mean factor. -/
 theorem parity_budget (S : Finset ℕ) (x L y k : ℕ) (hm : L/3 ≤ y)
     (hS : ∀ p ∈ S, p.Prime ∧ p≤y) (hL : 12≤L) :
@@ -169,23 +196,8 @@ theorem parity_budget (S : Finset ℕ) (x L y k : ℕ) (hm : L/3 ≤ y)
   have h₂ : 2∈B ↔ 2∈S := by dsimp [B]; split <;> simp_all
   have hc : 0 ≤ c := by dsimp [c]; split <;> norm_num
   have hO (p : ℕ) (hp : p∈O) := (hS p (mem_of_mem_erase hp)).1
-  have hs (t : ℕ) : weight B t*weight O t = weight S t := by
-    by_cases h : 2∈S
-    · rw [show B={2} by simp [B,h]]
-      have he : weight S t = (1/2:ℝ)^(t.factorization 2)*weight O t := by
-        conv_lhs => rw [←insert_erase h,weight_insert (notMem_erase 2 S)]
-      rw [he]
-      simp [weight]
-    · simp [B,O,h]
-  have hline := sum_le_sum (s:=window x L) fun t ht ↦ site_line B O k
-    (Nat.zero_lt_of_lt (mem_Ioc.mp ht).1).ne' hO
   let Z (p : ℕ) := ∑ j ∈ Icc 1 K, ∑ t ∈ window x L, if p^j ∣ t then weight B t else 0
-  have flip : (∑ t ∈ window x L, ∑ p∈O, ∑ j ∈ Icc 1 K,
-      if p^j ∣ t then weight B t else 0) = ∑ p∈O, Z p := by
-    rw [sum_comm]
-    exact sum_congr rfl fun p _ ↦ sum_comm
-  simp only [hs, sum_add_distrib, ←mul_sum] at hline
-  rw [flip] at hline
+  have hline := parity_line S x L k (fun p hp ↦ (hS p hp).1)
   have hbase := (parity_mass B hB x L).1
   simp only [h₂] at hbase
   have hbase' := mul_le_mul_of_nonneg_left hbase (by positivity : 0 ≤ (k:ℝ)+1)

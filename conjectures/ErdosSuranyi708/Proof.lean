@@ -11,8 +11,8 @@ The argument is read in this order.
 3. `Pointwise/Envelope.lean`, with `FairMean.lean` and `ValuationPairs.lean`, compares the
    translated interval with `1, …, M`.
 4. `Pointwise/Sieve.lean` moves each weighted count from the initial segment to every interval.
-   Lengths below `9_000_000` in the last cofactor range are the finite certificate in
-   `Pointwise/MediumSamples.lean`; longer intervals are `Pointwise/LargeEndpoint.lean`.
+   The final cofactor estimates are in `Pointwise/ShortEndpoint.lean`,
+   `Pointwise/MiddleEndpoint.lean`, and `Pointwise/LargeEndpoint.lean`.
 5. `Pointwise/Rounding.lean` rounds the fractional selection. The resulting integer is at most `2n`.
 -/
 

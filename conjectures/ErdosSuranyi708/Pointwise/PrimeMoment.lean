@@ -254,11 +254,21 @@ private lemma roughSet_step {p w : ℕ} (hp : p.Prime) (hw : p.Coprime w) (n : �
   exact fun _ _ h ↦ Nat.mul_left_cancel hp.pos h
 
 /-- Count the integers at most n that survive the listed prime divisors. -/
-private def sift : List ℕ → ℕ → ℕ
+def sift : List ℕ → ℕ → ℕ
   | [], n => n
-  | p::ps,n => sift ps n - sift ps (n/p)
+  | p::ps,n => if n<p then sift ps n else sift ps n - sift ps (n/p)
 
-private def admissible : List ℕ → Bool
+private theorem sift_zero (ps : List ℕ) : sift ps 0 = 0 := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih => simp [sift,ih]
+
+theorem sift_cons (p n : ℕ) (ps : List ℕ) : sift (p::ps) n = sift ps n-sift ps (n/p) := by
+  by_cases h : n<p
+  · simp [sift,h,Nat.div_eq_of_lt h,sift_zero]
+  · simp [sift,h]
+
+def admissible : List ℕ → Bool
   | [] => true
   | p::ps => decide p.Prime && decide (p.Coprime ps.prod) && admissible ps
 
@@ -269,23 +279,39 @@ private lemma sift_eq (ps : List ℕ) (h : admissible ps) (n : ℕ) :
   | cons p ps ih =>
     obtain ⟨⟨hp,hc⟩,ht⟩ := (by simpa only [admissible,Bool.and_eq_true,decide_eq_true_eq] using h :
       (p.Prime ∧ p.Coprime ps.prod) ∧ admissible ps)
-    simp only [sift,List.prod_cons,roughSet_step hp hc,ih ht]
+    simp only [sift_cons,List.prod_cons,roughSet_step hp hc,ih ht]
+
+theorem sift_mono {ps : List ℕ} (h : admissible ps) : Monotone (sift ps) := by
+  intro a b hab
+  rw [sift_eq _ h,sift_eq _ h]
+  exact card_le_card (roughSet_mono _ hab)
+
+/-- Every prime above the sieve divisors survives in the interval count. -/
+theorem prime_diff_le_sift {ps : List ℕ} (h : admissible ps) {a b : ℕ}
+    (hsmall : ∀ q∈ps, 0<q ∧ q≤a) (hab : a≤b) :
+    b.primeCounting-a.primeCounting ≤ sift ps b-sift ps a := by
+  rw [←Nat.primesLE_card_eq_primeCounting,←Nat.primesLE_card_eq_primeCounting,
+    ←card_sdiff_of_subset (Nat.primesLE_mono hab),sift_eq _ h,sift_eq _ h,
+    ←card_sdiff_of_subset (roughSet_mono _ hab)]
+  apply card_le_card
+  intro p hp
+  obtain ⟨hq,hn⟩ := mem_sdiff.mp hp
+  obtain ⟨hl,pp⟩ := Nat.mem_primesLE.mp hq
+  have hg : a<p := by by_contra! e; exact hn (Nat.mem_primesLE.mpr ⟨e,pp⟩)
+  have hc : p.Coprime ps.prod := Nat.coprime_list_prod_right_iff.mpr fun q hq ↦
+    pp.coprime_iff_not_dvd.mpr (fun hd ↦ (hg.not_ge ((Nat.le_of_dvd (hsmall q hq).1 hd).trans (hsmall q hq).2)))
+  exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨pp.pos,hl⟩,hc⟩,
+    fun ht ↦ hg.not_ge (mem_Ioc.mp (mem_filter.mp ht).1).2⟩
 
 private def trialPrimes : List ℕ := [2,3,5,7,11,13,17,19,23,29,31]
 
 private lemma sift_interval {a b : ℕ} (ha : 31≤a) (hb : a≤b) :
     (b.primesLE \ a.primesLE).card ≤ sift trialPrimes b - sift trialPrimes a := by
-  have hcert : admissible trialPrimes := by decide +kernel
-  rw [sift_eq _ hcert,sift_eq _ hcert, ←card_sdiff_of_subset (roughSet_mono _ hb)]
-  apply card_le_card
-  intro p hp
-  obtain ⟨hq,hn⟩ := mem_sdiff.mp hp
-  obtain ⟨hl,pp⟩ := Nat.mem_primesLE.mp hq
-  have hg : a<p := by by_contra! h; exact hn (Nat.mem_primesLE.mpr ⟨h,pp⟩)
-  have hc := (pp.coprime_factorial_of_lt (lt_of_le_of_lt ha hg)).of_dvd_right
-    (show trialPrimes.prod ∣ Nat.factorial 31 by decide +kernel)
-  exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨pp.pos,hl⟩,hc⟩,
-    fun h ↦ hg.not_ge (mem_Ioc.mp (mem_filter.mp h).1).2⟩
+  rw [card_sdiff_of_subset (Nat.primesLE_mono hb),Nat.primesLE_card_eq_primeCounting,
+    Nat.primesLE_card_eq_primeCounting]
+  apply prime_diff_le_sift (by decide +kernel : admissible trialPrimes = true) _ hb
+  have ht : ∀ q∈trialPrimes, 0<q ∧ q≤31 := by decide
+  exact fun q hq ↦ ⟨(ht q hq).1,(ht q hq).2.trans ha⟩
 
 private lemma term_antitone {u v : ℕ} (hu : 2≤u) (hv : u≤v) : term v ≤ term u := by
   have hp : u^64 ≤ v^64 := Nat.pow_le_pow_left hv _

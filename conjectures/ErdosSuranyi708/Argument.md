@@ -59,14 +59,13 @@ Every other term is nonnegative, so the transferred source mass is at least $(Z-
 
 On the target, $F\le h(Z)-d(Z)/2$. For $Z\le 1$ this is immediate. For $1\le Z\le 2$, spread two coefficients $0<a\le b<1$ farther apart, keeping their sum, and stop when one reaches zero or one. Conditioning on the other bits and using convexity of $h$, this does not decrease $\mathbb E h(Y)$. The nonzero weights that remain are $1$ and $Z-1$, for which $\mathbb E h(Y)=(Z-1)/4$. For $Z>2$, multiply every coefficient by $2/Z$. Restoring the original weights increases $F$ by at most $Z-2$, because $h$ is 1-Lipschitz and $2\mathbb E Y=Z$. This is the target half of (1). [Fair averages](Pointwise/FairMean.lean) · [Interval estimate](Pointwise/Envelope.lean)
 
-## Where the sieve is a finite check
+## The endpoint of the sieve
 
 The inductive step of the sieve loses mass only in the last-cofactor range $L/3<y\le L$, where $y$ is the cutoff prime and $L$ is the length. In that range the initial integers with a prime factor above $y$ are the primes $q\in(y,L]$ and the products $2q$. Their weight is a difference of prime counts.
 
-- For $L<2000$, every eligible prime cutoff is decided directly.
-- For $2000\le L<9216$, the integer tests use 152 blocks of lengths and three cutoff rectangles in each block. The kernel checks their prime counts and valuation bounds.
+- For $2\le L<9216$, every translated interval has binary weight at least the initial binary weight of length $L-1$. This gives three supporting-line estimates. Each becomes easier as the prime cutoff rises from $\max(2,\lfloor L/3\rfloor)$. Counting odd integers covers lengths through eight. Small cofactors and a factorial bound give 58 fixed range estimates for the remaining lengths. [Supporting lines](Pointwise/ShortBudget.lean) · [Range estimates](Pointwise/ShortEndpoint.lean)
 - For $9216\le L<9{,}000{,}000$, the weight from powers of two has mean $2/3$ and a bounded error in every interval. Multiplication by an odd prime preserves this weight. Charging odd prime powers at this mean yields a stronger lower bound on the target. The identity for $\log(L!)$ bounds the odd exponents below $L/3$ together with the prime contribution above $L/3$. The resulting comparison is a concave quadratic on each of three ranges, so its endpoint values suffice.
-- For $L\ge9{,}000{,}000$, the modulus-180 Chebyshev estimate and the reciprocal-prime bound give the comparison directly. Its fixed reciprocal sum at $65{,}536$ uses a direct calculation through 8192 and inclusion–exclusion on 56 blocks above it. [Small lengths](Pointwise/SmallEndpoint.lean) · [Finite grid](Pointwise/MediumSamples.lean) · [Uniform comparison](Pointwise/MiddleEndpoint.lean) · [Large lengths](Pointwise/LargeEndpoint.lean)
+- For $L\ge9{,}000{,}000$, the modulus-180 Chebyshev estimate and the reciprocal-prime bound give the comparison directly. Its fixed reciprocal sum at $65{,}536$ uses a direct calculation through 8192 and inclusion–exclusion on 56 blocks above it. [Uniform comparison](Pointwise/MiddleEndpoint.lean) · [Large lengths](Pointwise/LargeEndpoint.lean)
 
 ## Paying for integer selections
 
@@ -108,4 +107,4 @@ Adding $|U|+|H|$ to the dual objective produces the left side of (2) plus the po
 
 ## How the Lean proof is arranged
 
-`Pointwise/Matching.lean` builds the anchors and the repairs. `Pointwise/Payment.lean` turns them into the budget $2n+1/2$. `Pointwise/Envelope.lean`, with `FairMean.lean` and `ValuationPairs.lean`, proves the interval comparison (1). `Pointwise/Sieve.lean` moves each weighted count from $\{1,\ldots,L\}$ to every interval of length $L$; the finite range is `MediumSamples.lean` and the large range is `LargeEndpoint.lean`. `Pointwise/Rounding.lean` rounds the fractional solution. `Proof.lean` records the exact bound and derives the 1992 form from it.
+`Pointwise/Matching.lean` builds the anchors and the repairs. `Pointwise/Payment.lean` turns them into the budget $2n+1/2$. `Pointwise/Envelope.lean`, with `FairMean.lean` and `ValuationPairs.lean`, proves the interval comparison (1). `Pointwise/Sieve.lean` moves each weighted count from $\{1,\ldots,L\}$ to every interval of length $L$. The endpoint estimates are in `ShortEndpoint.lean`, `MiddleEndpoint.lean`, and `LargeEndpoint.lean`. `Pointwise/Rounding.lean` rounds the fractional solution. `Proof.lean` records the exact bound and derives the 1992 form from it.

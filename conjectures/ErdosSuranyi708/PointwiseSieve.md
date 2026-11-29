@@ -51,22 +51,27 @@ Every integer from $1$ to $7$ divides $420=2^2\cdot3\cdot5\cdot7$. Replacing $g(
 
 Here $L/3<y=p\le L$. Every initial input with a prime factor above $y$ is a prime $q>y$ or twice such a prime. Put $a=\pi(L)-\pi(y)$ and $b=\max(0,\pi(L/2)-\pi(y))$. Their total weight is $a+b/2$ if $2\in S$ and $a+b$ otherwise.
 
-For every prime $q\le y$, remove one interval site where $v_q$ is greatest. Keep $N=L-\pi(y)$ remaining sites. At each level $j\ge1$ at most $\lfloor L/q^j\rfloor$ of these sites are multiples of $q^j$. Indeed, any nonempty original level contains the removed maximum. In particular the surviving $q$-valuations sum to at most $v_q(L!)$.
+Put $m=\max(2,\lfloor L/3\rfloor)$ and $R(L,y)=2a+b$. It suffices to prove a supporting-line inequality at $m$. The following argument applies down to $L=2$, the least length that admits a prime cutoff.
 
-For the finite calculation put $Q=\sum_{3\le q\le y,\ q\text{ prime}}v_q(L!)$. If $2$ is inactive, a sufficient condition is $(d+2)N\ge Q+(a+b)2^{d+1}$ for some integer $d\ge0$. It follows by summing $2^{d+1-m}+m\ge d+2$ over the surviving exponents $m$. For active $2$, put $B=\lfloor\log_2L\rfloor$. A sufficient condition is
+Let $A(n)=\sum_{t=1}^n 2^{-v_2(t)}$. Every interval of length $L$ has binary weight at least $A(L-1)$. For odd $L$, the one-prime discrepancy bound gives $A(L)-1=A(L-1)$. An interval of length $2q$ contains $q$ odd numbers. Its even numbers contribute half the weight of a translated interval of length $q$. Induction gives at least $q+A(q-1)/2=A(2q-1)$. The bound is sharp. On intervals ending at $2^b>L$, the last site's weight tends to zero, and the other sites have the same binary weights as $1,\ldots,L-1$. [Binary interval bound](Pointwise/ShortBudget.lean)
+
+Write $D(n)\le24A(n)\le U(n)$. To compute these integers, put $t=\lfloor n/8\rfloor$. Count the terms with binary valuation $0,1,2$ with weights $24,12,6$. For the remaining terms, add $2t$ to obtain $D(n)$ or $\min(3t,2(t+1))$ to obtain $U(n)$. These bounds follow from $2t/3\le A(t)\le\min(t,2(t+1)/3)$.
+
+For $k=1,2,3$, put
 
 $$
-(d+2)N\ge Q+(a+b/2)2^{d+1}
- +\sum_{j=1}^B \frac{\min(N,\lfloor L/2^j\rfloor)}{2^{\max(0,j-d-1)}}.
+ P_k(L,y)=12\,2^k R(L,y)+
+ \sum_{\substack{2<p\le y\\p\text{ prime}}}
+ \sum_{j=1}^{k+1} U\!\left(\left\lceil\frac{L}{p^j}\right\rceil\right).
 $$
 
-To verify it, write each exponent as $u+v$, where $u=v_2(t)$ and $v$ counts the odd active factors. Then
+The inequality $P_k(L,y)\le(k+1)D(L-1)$ suffices. Apply $2^{k-e}+e\ge k+1$ to the total odd exponent at each site and retain the binary weight. Each odd prime's exponent can be capped at $k+1$. Its multiples at level $j$ form a quotient interval with at most $\lceil L/p^j\rceil$ terms. The initial binary mass bounds the weight of this quotient interval from above. If 2 is inactive, use scale 16 on the unweighted interval and use $16(a+b)\le12R(L,y)$.
 
-$$2^{d+1-u-v}+v+\sum_{j=1}^{u}2^{-\max(0,j-d-1)}\ge d+2.$$
+The lines for $k=2$ and $k=3$ each have a nonincreasing left side as $y$ rises from $m$. The sum $P_1+P_2$ has this property as well, and a bound of $5D(L-1)$ on the sum suffices for at least one of its lines. Indeed, a prime $p>L/3$ has $p^2>L$ when $p>m$. If $p>L/2$, crossing $p$ removes $144$ units from the source term in the sum. Its two new charges total at most $(36+24)+(36+48)=144$. If $p\le L/2$, the source decreases by $216$ and the charges total at most $(60+24)+(60+48)=192$. The two single-line estimates follow from the same calculation. At $L=7$, the mixed inequality at cutoff 2 reads $72\cdot7\le5\cdot102$. Counting odd integers proves the mixed inequality throughout $2\le L\le8$.
 
-For $u\le d+1$ this is the preceding integer inequality. For $u>d+1$ the sum is $d+2-2^{d+1-u}$. Equality holds when $v=0$, and $v\ge1$ already exceeds $2^{d+1-u}$. Summing over sites and using the level counts proves the sufficient condition.
+For $9\le L<1572$, let $\Phi_P(n)$ count positive integers up to $n$ coprime to the primes in $P$. Start with $P=\{2,3\}$ and count the two source intervals with multiplicities 2 and 1. Denote this count by $F_P(L)$. Sieving by a further prime $p\le m$ subtracts exactly $F_P(\lfloor L/p\rfloor)$. Here $F_P(t)$ uses the lower endpoint $\lfloor t/3\rfloor$ for every $t$. The identity follows by dividing the removed multiples by $p$. The initial count satisfies $F_{\{2,3\}}(L+72)=F_{\{2,3\}}(L)+36$, while $D(n+72)=D(n)+1152$. These identities leave 72 residue classes. On each length range $[u,v]$, lower-bound the saving per unit of length by using the possible cofactors $t=\lfloor L/p\rfloor$ and $L\le\min(v,(t+1)p-1)$. The largest such cofactor is $314$, from $p=5$. [Cofactor sieve](Pointwise/ShortSieve.lean)
 
-Both tests use integer arithmetic after multiplication by $2^{B+1}$. An independent reproduction can compute $\pi$ by the sieve of Eratosthenes and $Q$ by $v_q(L!)=\sum_{j\ge1}\lfloor L/q^j\rfloor$. Test both inequalities with $0\le d\le8$, allowing different witnesses. For $L<2000$ test each eligible prime cutoff. Starting at $s=2000$, group lengths $s\le L\le t=\min(9215,s+\lfloor s/100\rfloor)$, then set $s=t+1$. The ranges $y\le2L/5$, $2L/5<y\le L/2$ and $y>L/2$ fit inside rectangles with cutoff endpoints $(l,h)=(\lfloor s/3\rfloor,\lfloor2t/5\rfloor)$, $(\lfloor2s/5\rfloor,\lfloor t/2\rfloor)$ and $(\lfloor s/2\rfloor,t)$. In each rectangle use $N=s-\pi(h)$, $Q=\sum_{3\le q\le h}v_q(t!)$ over primes, $a=\pi(t)-\pi(l)$ and $L=t$ in the level counts. Use $b=\max(0,\pi(t/2)-\pi(l))$ in the first two ranges and $b=0$ in the third. The disjoint-site proof still applies after discarding extra sites to reach the smaller $N$. There are 152 blocks and 456 cutoff rectangles between 2000 and 9215. The Lean certificates use conservative versions of the same tests. Above 1201 they count all integers coprime to the product of the primes through 1201. These candidates include every prime in the range, so both counts in an interval and positive reciprocal sums give upper bounds. For each odd candidate $q$, charge $1+\lfloor 2^{30}/(q-1)\rfloor$ units. Multiplying the sum by $L/2^{30}$ bounds the total odd valuation because $v_q(L!)\le L/(q-1)$ for prime $q$. The kernel checks the cumulative counts and sums at the sample points and the inequalities in every rectangle. [Small lengths](Pointwise/SmallEndpoint.lean) · [Count bounds and rectangle proof](Pointwise/MediumBounds.lean)
+For $1572\le L<9216$, use the modulus-180 factorial bound $R(L,m)\log m\le1.73L+29(1+\log L)$. In both ranges, each prime-power charge divided by $L$ is at most the smaller of $U(\lceil v/p^j\rceil)/u$ and $16/p^j+32/u$. Sum upper bounds over prime candidates up to $\lfloor v/3\rfloor$ and round outwards at scale $10^4$. The kernel checks 29 cofactor range estimates and 29 logarithmic range estimates. The largest cutoff for these fixed charge sums is 3071. Monotonicity in $y$ then gives every admissible cutoff. [Range estimates and certificates](Pointwise/ShortEndpoint.lean)
 
 ## A uniform bound from 9216
 
@@ -76,6 +81,8 @@ $$
 \tfrac32\,2^k V+Q+2(k+1)(\pi(m)+1)\le (k+1)L,
 \qquad k\in\{3,4\}.
 $$
+
+The threshold 9216 is a choice in this estimate. At $L=9215$ the line for $k=3$ reads $32347\le36860$. The proof uses $m\ge3072$ and absorbs the intercept 164 by $164L/9216$. At 9215 the first bound misses by 1 and the second by $41/2304$.
 
 To see this, give each site its weight $h(t)=2^{-v_2(t)}$ if $2$ is active, and set $h(t)=1$ otherwise. Write $c=2/3$ in the first case and $c=1$ in the second. The initial sum $A(n)=\sum_{t\le n}2^{-v_2(t)}$ satisfies $A(2n)=n+A(n)/2$ and $A(2n+1)=A(2n)+1$. Thus $0\le A(n)-2n/3\le2/3$. The one-prime discrepancy bound gives $c(L-2)\le\sum_I h(t)\le c(L+1)$ on every interval of length $L$.
 
@@ -113,7 +120,7 @@ The initial rough mass decreases by at least one per additional prime as the cut
 
 $$ (V+P)z\le0.866(1+e/3)L. $$
 
-For the remaining interval sites put $N=|T|$ and $Q=\sum_{t\in T}\sum_{p\in S}v_p(t)$. Legendre’s formula gives $v_p(L!)\le L/(p-1)$. For $p>m$ the valuation is at most three. For the small primes one has
+For each prime up to $y$, remove one interval site where its valuation is greatest. Each $p^j$ divides at most $\lfloor L/p^j\rfloor$ surviving sites, since the removed site belongs to every nonempty level for $p$. Let $T$ be the surviving sites. Put $N=|T|$ and $Q=\sum_{t\in T}\sum_{p\in S}v_p(t)$. Legendre’s formula gives $v_p(L!)\le L/(p-1)$. For $p>m$ the valuation is at most three. For the small primes one has
 
 $$ \sum_{p\le m}\frac1{p-1}\le\log\log m+1.15. $$
 

@@ -6,3 +6,6 @@ ErdosSuranyi708.pointwise_positive propext Classical.choice Quot.sound
 ErdosSuranyi708.historical_lower propext Classical.choice Quot.sound
 ErdosSuranyi708.g_le_two propext Classical.choice Quot.sound
 ErdosSuranyi708.asymptotic_ratio propext Classical.choice Quot.sound
+ErdosSuranyi708.GeometricSieve.Short.preceding_mass propext Classical.choice Quot.sound
+ErdosSuranyi708.GeometricSieve.Short.mass_ending_at_power propext Classical.choice Quot.sound
+ErdosSuranyi708.GeometricSieve.Short.window propext Classical.choice Quot.sound

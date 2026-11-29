@@ -13,26 +13,26 @@ private def gapUnits (p : ℕ) := 384 - (p^32).log2
 private noncomputable def defect (p : ℕ) : ℝ := gapUnits p / 384
 private def units (p : ℕ) := gapUnits p * 100000 / (p-1) + 1
 
-private def candidate (p : ℕ) : Bool :=
+def calibrationCandidate (p : ℕ) : Bool :=
   if p≤64 then decide p.Prime else decide (p.Coprime (Nat.factorial 64))
 
-private theorem candidate_prime {p : ℕ} (hp : p.Prime) : candidate p := by
+private theorem candidate_prime {p : ℕ} (hp : p.Prime) : calibrationCandidate p := by
   by_cases h : p≤64
-  · simp [candidate,h,hp]
-  · simp only [candidate,h,ite_false,decide_eq_true_eq]
+  · simp [calibrationCandidate,h,hp]
+  · simp only [calibrationCandidate,h,ite_false,decide_eq_true_eq]
     exact hp.coprime_factorial_of_lt (by omega)
 
-private def block (f : ℕ → ℕ) (a : ℕ) : ℕ → ℕ
-  | 0 => if candidate a then f a else 0
-  | j+1 => block f a j + block f (a+2^j) j
+def calibrationBlock (f : ℕ → ℕ) (a : ℕ) : ℕ → ℕ
+  | 0 => if calibrationCandidate a then f a else 0
+  | j+1 => calibrationBlock f a j + calibrationBlock f (a+2^j) j
 
 private theorem block_eq (f : ℕ → ℕ) (a j : ℕ) :
-    block f a j = ∑ i ∈ range (2^j), if candidate (a+i) then f (a+i) else 0 := by
+    calibrationBlock f a j = ∑ i ∈ range (2^j), if calibrationCandidate (a+i) then f (a+i) else 0 := by
   induction j generalizing a with
-  | zero => simp [block]
-  | succ j ih => simp [block,pow_succ,Nat.mul_two,sum_range_add,ih,Nat.add_assoc]
+  | zero => simp [calibrationBlock]
+  | succ j ih => simp [calibrationBlock,pow_succ,Nat.mul_two,sum_range_add,ih,Nat.add_assoc]
 
-private theorem calibrated (f : ℕ → ℕ) : (∑p∈(4096:ℕ).primesLE, f p) ≤ block f 0 12 := by
+private theorem calibrated (f : ℕ → ℕ) : (∑p∈(4096:ℕ).primesLE, f p) ≤ calibrationBlock f 0 12 := by
   rw [block_eq]
   simp only [Nat.zero_add,←sum_filter]
   apply sum_le_sum_of_subset
@@ -42,6 +42,24 @@ private theorem calibrated (f : ℕ → ℕ) : (∑p∈(4096:ℕ).primesLE, f p)
     rintro rfl
     exact (by decide : (2:ℕ)≠4096) ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp (by decide))
   exact mem_filter.mpr ⟨mem_range.mpr (by omega),candidate_prime hp⟩
+
+/-- The same prime sieve bounds any nonnegative sum over a shorter prefix. -/
+theorem odd_calibration (f : ℕ → ℕ) {m j : ℕ} (hm : m<2^j) :
+    ∑ p∈m.primesLE.erase 2, f p ≤ calibrationBlock
+      (fun p ↦ if 2<p ∧ p≤m then f p else 0) 0 j := by
+  rw [block_eq]
+  simp only [Nat.zero_add]
+  let P := m.primesLE.erase 2
+  have hs : P ⊆ range (2^j) := fun p hp ↦ mem_range.mpr
+    ((Nat.le_of_mem_primesLE (mem_of_mem_erase hp)).trans_lt hm)
+  calc
+    _ = ∑ p∈P, (if calibrationCandidate p then (if 2<p ∧ p≤m then f p else 0) else 0) := by
+      apply sum_congr rfl
+      intro p hp
+      obtain ⟨hn,hq⟩ := mem_erase.mp hp
+      obtain ⟨hl,pp⟩ := Nat.mem_primesLE.mp hq
+      simp only [candidate_prime pp,ite_true,and_self,show 2<p ∧ p≤m from ⟨by have := pp.two_le; omega,hl⟩]
+    _ ≤ _ := sum_le_sum_of_subset hs
 
 private theorem calibration :
     (∑ p ∈ (4096:ℕ).primesLE, gapUnits p) ≤ 31104 ∧
