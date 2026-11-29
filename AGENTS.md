@@ -91,15 +91,17 @@ Prefer short arguments that explain why a conjecture holds or fails.
   section, not in the title.
 - PR descriptions fully explain the result to someone who opens the pull
   request. Follow the headings in `.github/pull_request_template.md`. There
-  is no length limit. Result states the problem and the result, including
-  the key number or object, in two or three lines. Idea keeps the
-  construction, formulas, tables, figures, and proof outline. Copy formulas
-  unchanged. Scope covers limits, prior work, and credit, and does not
-  repeat the result. Verification names the main theorem and its axioms,
-  links the Lean files and any manuscript at the merge commit, and gives
-  `python3 scripts/verify.py --base <merge-sha> --fetch-cache`. Keep an
-  independent-review section only when it adds a check not already in the
-  description.
+  is no length limit. Result states the problem and the result in the first
+  two or three lines, including the key number or object. Idea keeps the
+  construction, formulas, tables, figures, and proof outline. Sub-sections
+  under Idea use `###`. Copy formulas unchanged. Scope covers limits, prior
+  work, and credit, and does not repeat the result. Verification names the
+  main theorem and its axioms, links the Lean files and any manuscript at
+  the merge commit, and gives
+  `python3 scripts/verify.py --base <merge-sha>^ --fetch-cache`. If that
+  comparison has no proof files, say so and give only the replay command.
+  Keep an independent-review section only when it adds a check not already
+  in the description.
 - Math: use GitHub-compatible LaTeX (`$...$` inline, `$$...$$` display) and
   check that it renders on GitHub. Keep notation consistent between the note,
   the description, and the Lean statement.
