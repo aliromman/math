@@ -1,5 +1,7 @@
 name = "math"
 defaultTargets = ["conjectures"]
+# The standalone kernel checker reads module files from each package build directory.
+restoreAllArtifacts = true
 
 [leanOptions]
 warningAsError = true
@@ -8,6 +10,11 @@ warningAsError = true
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "ExtendingPollardForTRepresentableSums"
+git = "https://github.com/gdahia/ExtendingPollardForTRepresentableSums"
+rev = "a8c8de3accd525025d9c5c17c9018b8a0d6dd57e"
 
 [[lean_lib]]
 name = "conjectures"

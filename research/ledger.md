@@ -57,6 +57,12 @@ formula and the example. CI built and replayed four Lean modules and
 checked five axiom contracts. [Draft PR 115](https://github.com/aliromman/math/pull/115) ·
 [Proof verification](https://github.com/aliromman/math/actions/runs/45959191164)
 
+The subgroup lift gives counterexamples in arbitrarily large groups for each
+size $m=1+2avw$ with $a\ge1$ and odd $v,w\ge3$. A gcd and the ordinary
+sumset divisor formula decide which moduli work. A kernel check of the
+4,096 subsets of the order-12 subgroup classifies every choice in its last
+coset. [Family, proof, and scope](../conjectures/BajnokRestrictedMinimum/Families.md)
+
 The third draft proves both clauses of Borg’s Conjecture 1.4 on signed
 sets. Borg’s weighted reduction and the theorem of Chang, Liu and Liu already
 imply the maximum size. The new result identifies exactly when a nonstar

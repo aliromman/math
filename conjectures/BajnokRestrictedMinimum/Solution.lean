@@ -19,7 +19,7 @@ theorem conjecture_false : ¬ Conjecture := by
   have formula := claim 444 19 (by decide) (by decide) (by decide)
   have h₁ : ¬ 2 ∣ 19 := by decide
   have h₂ : ¬ (2 * 19 - 2) ∣ 444 := by decide
-  simp [h₁, h₂, min_eq_right bound] at formula
+  simp [prediction, h₁, h₂, min_eq_right bound] at formula
   have upper := restrictedMinimum_le
   rw [formula] at upper
   exact (by decide : ¬ 35 ≤ 34) upper

@@ -5,6 +5,12 @@ Béla Bajnok’s formula predicts 35. This disproves the formula for cyclic
 groups and its later general form at two summands. The example gives an
 upper bound of 34 for the restricted minimum. [Bajnok, Conjecture 9](https://doi.org/10.1007/s10474-015-0546-1)
 
+For $q\ge3$, the same 19-element construction works modulo $12q$ exactly when
+every prime factor of $q$ is at least 37. A gcd and a test on the divisors
+of $n$ classify the pairs $(n,m)$ for which the lifted construction wins.
+For example, 79 residues modulo 676 have 154 restricted sums against a
+prediction of 155. [General theorem and proof](Families.md)
+
 ## Counterexample
 
 Let `H = {37j | 0 ≤ j < 12}` in ℤ/444ℤ. In ℤ/12ℤ, take Bajnok’s seven-element
