@@ -1,149 +1,112 @@
-# Proof of the asymptotic interval-product bound
+# Proof that $g(n)\le 2n$
 
-Write $[M]=\{1,\ldots,M\}$ and $I=\{x+1,\ldots,x+M\}$, first with $x\ge0$. For a prime $p$, let $v_p(a)$ be its exponent in $a$. Write $h(t)=(t-1)_+$ and $u_+=\max(u,0)$.
-
-## 1. The selection problem reduces to an interval estimate
-
-Suppose $A\subseteq[M]$ has $n$ elements. Delete each input that has a prime divisor greater than $5n$ and call the remaining set $A_0$. Put $m=\lvert A_0\rvert$. For a finite set $P$ of primes at most $\min(M,5n)$, put $W(b)=\sum_{p\in P}w_pv_p(b)$. The estimate we need is
+Let $A$ be a set of $n\ge 1$ positive integers and let $M=\max A$. Every run of $M$ consecutive integers contains a set $B$ with
 
 $$
-\sum_{a\in A_0} W(a)-\sum_{b\in I}h(W(b))\le 2m+o(n).
-\tag{1}
+|B|\le 2n,\qquad \prod_{a\in A}a\mid\prod_{b\in B}b.
 $$
 
-We prove (1) for every subset $A_0\subseteq[M]$ of size $m\le n$, every $0\le w_p\le1$, and $n\le M\le(2n)^3$. The error is uniform in all these data and in $x$.
+Erdős asked whether $g(n)<(2+\varepsilon)n$ for all large $n$, and whether perhaps $g(n)\le 2n$. The bound above is the second statement, for every $n$. It implies the first: $2n<(2+\varepsilon)n$ as soon as $n\ge 1$. Erdős and Surányi had shown $g(n)>(2-\varepsilon)n$. The coefficient 2 is therefore sharp. [1959 paper, §9](https://www.renyi.hu/~p_erdos/1959-07.pdf) · [1992 questions, pp. 34–35](https://hrj.episciences.org/125/pdf)
 
-To see how it gives the result, take all prime divisors of the smooth inputs as $P$. Give each position $b\in I$ a fractional selection $0\le y_b\le1$. Impose the constraints $\sum_b y_bv_p(b)\ge\sum_{a\in A_0}v_p(a)$. The all-ones vector is feasible, since each prime power has at least as many multiples in $I$ as in $[M]$. The linear-program dual for the minimum of $\sum_b y_b$ is the supremum of the left side of (1) over nonnegative prices $w$. When one price exceeds 1, every target position divisible by that prime stays on the linear part of $h$ as the price decreases to 1. Total supply dominates demand in that row. Thus cutting the price to 1 can only increase the dual objective. With linear dependencies among fractional columns one can move to a solution of no greater cost with at most $\lvert P\rvert$ fractional positions. Rounding these up costs at most $\pi(5n)=o(n)$. [Separation and rounding](FiniteLP.lean) · [Boxed dual](Selection.lean)
+Here $g(n)$ is the worst-case minimum number of selections. The inequality is $|B|\le g(n)$, not a requirement that every covering set have size exactly $g(n)$. The inputs $2,\ldots,n+1$ sit in an interval of length $n+1$, so a reading that demanded $|B|=g(n)$ together with the 1959 lower bound would be impossible. The 1992 formulation takes the inputs to be at least 2 and the window to start at a nonnegative integer. The argument also allows the input 1, as in the 1959 problem, and an arbitrary integer starting point. A window that contains 0 is covered by $\{0\}$, since every integer divides 0. A wholly negative window reflects to a positive one.
 
-Each deleted input $a$ supplies a prime $p>5n$ and a cofactor $a/p$. Assign the prime to the position $a+p\lfloor x/p\rfloor$. This lies in $I$. Equal primes get distinct positions because their inputs are distinct. Different primes can share a position, and these primes are coprime to the smooth input product. Each cofactor has at least $p>5n$ multiples in $I$, so it can use a fresh position. For all sufficiently large $n$, fewer than $5n$ positions are needed during these assignments. The combined count is at most $2m+o(n)+2(n-m)$.
+Write $v_p(t)$ for the exponent of $p$ in $t$. Every interval of $M$ positive integers contains at least $\lfloor M/d\rfloor$ multiples of $d$.
 
-When $M\ge(2n)^3$, use the same construction with cutoff $2n$. Each input with all prime factors at most $2n$ splits into two factors at most $M/(2n)$. If the input already satisfies that bound, use 1 as the other factor. Otherwise multiply its prime factors until the partial product first reaches $2n$. This factor is at most $(2n)^2\le M/(2n)$ and its complement is at most $M/(2n)$. Each factor has at least $2n$ available multiples. The same assignment and peeling give $2n$ positions. A signed interval containing 0 needs only that position. Reflect an entirely negative interval to obtain a positive one. [Large primes and large height](Reduction.lean) · [Integer intervals](Signed.lean)
+## A matching fixes some of the positions
 
-## 2. Cap the prime scores
+Let $P$ be the primes dividing the inputs, and let $I$ be the target interval. Join each $a\in A$ to its prime divisors. Choose an edge-free pair $C\subseteq A$, $P_0\subseteq P$ maximizing $|C|+|P_0|$. Put $R=A\setminus C$ and $H=P\setminus P_0$.
 
-Put $z_p(b)=\min(1,w_pv_p(b))$ and $Z(b)=\sum_p z_p(b)$. The excess $W-Z=\sum_p(w_pv_p-1)_+$ satisfies $h(W)=W-Z+h(Z)$. Each excess is an increasing function of a single valuation. Its successive increments give a nonnegative combination of prime-power divisibility indicators. Counts of multiples in $I$ dominate their initial counts. It suffices to prove (1) with $Z$ in place of $W$. [Capping](Scores.lean)
+Every $S\subseteq R$ has at least $|S|$ neighbors in $P_0$. Otherwise one could add $S$ to $C$, remove its neighbors from $P_0$, and increase the sum. The same argument gives at least $|T|$ neighbors in $C$ for every $T\subseteq H$. Hall’s theorem therefore assigns a distinct prime $s_a\in P_0$ to each $a\in R$, and a distinct owner $o(p)\in C$ to each $p\in H$.
 
-Let $\mu=\sum_{p\in P}w_p/p$. For uniform $a\in[M]$, set $Y(a)=\sum_{p\mid a}w_p$ over these primes. Counting multiples of $p$ and of $pq$ gives $\mathbb EY\ge\mu-1$ and $\mathbb EY^2\le\mu^2+\mu$. The first inequality uses $\sum_p w_p\le M$. Consequently $\mathbb E(Y-\mu)^2\le3\mu$. If $\mu\ge20$, at least half the interval has $Z\ge Y\ge2$, by Chebyshev's inequality. Hence $\sum_{[M]}\min(2,Z)\ge M$. After deleting $m$ sites the remaining score is at least $M-2m$. The entire target has $\sum_I Z\ge\sum_{[M]}Z$ by the same prime-power count, and $\sum_I h(Z)\ge\sum_I Z-M$. This proves (1) with zero error in this case. Assume $\mu<20$ below. [Large prime mean](Dense.lean)
+For $a\in R$, write $d_a=a/s_a^{v_{s_a}(a)}$. Choose a distinct multiple $b_a\in I$ of each $d_a$. To check Hall’s condition, take a nonempty subset of these rows and let $d$ be its smallest cofactor. The corresponding powers of the distinct primes $s_a$ are distinct integers at most $M/d$, and the row with cofactor $d$ alone has at least $\lfloor M/d\rfloor$ choices.
 
-Choose $0<s<1/2$ and write $u=1-s$. Fix a cutoff $Y_0$ and a positive integer $K$. For each prime $p\le Y_0$, group consecutive positive valuations into buckets according to the integer part of $Kz_p$. Give a bucket the score at its smallest exponent. For $p>Y_0$, use the individual exponents. Only exponents through $\lfloor\log_p M\rfloor$ need be considered, and the final bucket extends to infinity. Scores decrease by at most $(Y_0+1)/K$ per source site. They can only decrease the target hinge. Write $Z$ also for the sum of the bucket scores. A dividing prime stays present even when its score is zero. [Buckets](Buckets.lean) · [Comparison at a site](Site.lean)
+These anchors meet the demand at every prime in $P_0$, except possibly the unique row whose matched prime is $p$. At each threshold $p^j$ the deficit is at most one, and the interval count supplies an unused multiple of $p^j$ when a deficit remains. One unused site of greatest $p$-valuation fills every such deficit. Let $U$ be the anchors together with these repairs. There are at most $|R|$ repairs, and the positions in $U$ meet the entire demand at every $p\in P_0$. [Matching and repairs](Pointwise/Matching.lean)
 
-## 3. Thin the prime labels and expand the hinge
+## The interval estimate
 
-At a fixed integer, let $T$ be its set of present prime labels, with scores $0\le z_p\le1$. Independently retain each label with probability $s$, giving a subset $R$. For $U\subseteq T$ write $Z(U)=\sum_{r\in U}z_r$. Define
-
-$$
-f(T)=s^{-1}\mathbb E h(Z(R)).
-$$
-
-Jensen's inequality gives $(Z(T)-1/s)_+\le f(T)$. The chord from 0 to $Z(T)$ gives $f(T)\le h(Z(T))$. Let $\Delta_a h(t)=h(t+a)-h(t)$. Telescope once in increasing prime order to insert a retained $p$, then again to identify the earlier label $q<p$ that makes a nonzero increment. For each set $V$ of retained labels below $q$, the term is
+Give the remaining primes prices $0\le w_p\le 1$. Define the genuine and capped scores
 
 $$
-\alpha\,u^{\lvert T_{<q}\setminus V\rvert},\qquad
-\alpha=s^{\lvert V\rvert+1}\Delta_{z_p}\Delta_{z_q}h(Z(V)).
+W(t)=\sum_{p\in H}w_p v_p(t),\qquad Z(t)=\sum_{p\in H}\min(1,w_pv_p(t)).
 $$
 
-Indeed the first telescoping sum has increments $\mathbb E\Delta_{z_p}h(Z(R_{<p}))$. Its value at an empty predecessor set is zero because $z_p\le1$. The second telescoping sum gives the displayed coefficients. Convexity and the unit slope bound give $0\le\alpha\le s^{\lvert V\rvert+1}$, and $\alpha>0$ requires $Z(V)<1$. [Finite expansion](Crossing.lean)
-
-Fix $p,q,V$ and the buckets on these labels. Multiply their lower prime powers to form $d$ and set $L=\lfloor M/d\rfloor$. An upper endpoint $b_r$ of a bucket with lower endpoint $a_r$ requires the quotient by $d$ to avoid $r^{b_r-a_r}$. Let $D$ be these forbidden prime powers. Their bases are distinct. The remaining primes $S=P_{<q}\setminus V$ give the factor $u^{\lvert T\cap S\rvert}$.
-
-## 4. A lower sieve loses at most the last pair
-
-Omit the term if $dq>M$. Otherwise approximate $u^{\lvert U\rvert}$ for $U=T\cap S$ by a divisor polynomial $B_L(U)$. Expand the product in decreasing prime order. A descending prefix $E$ of length $j$ has remainder
+Write $h(z)=(z-1)_+$ and $d(z)=\min(1,h(z))$. The estimate used below is
 
 $$
-(-s)^j {\bf1}_{E\subseteq U}\,
-u^{\lvert\{r\in U:r<\min E\}\rvert}.
+\sum_{t=1}^M (Z(t)-2)_+ + \frac12\sum_{b\in I}d(Z(b))
+\ \le\ \sum_{b\in I}h(Z(b)). \tag{1}
 $$
 
-At an expanded node record its constant term and append each smaller label as a child. These child remainders telescope to the original remainder minus the constant. At a nonempty even prefix stop and discard the entire remainder if $(\prod E)\min E>L$. All discarded remainders are nonnegative, so $B_L(U)\le u^{\lvert U\rvert}$. Each retained monomial has squarefree modulus $e=\prod E\le L$ and coefficient $(-s)^{\lvert E\rvert}$. An odd child fits because its even parent passed the stopping test. An oversized even child stops.
+Give level $j$ at prime $p$ the price $c_{pj}=\min(1,jw_p)-\min(1,(j-1)w_p)$. At an integer $t$, retain each level $1\le j\le v_p(t)$ independently with probability $1/2$. Write $Y$ for the retained price and $F(t)=2\mathbb E h(Y)$. The full price of any one prime is at most one.
 
-On a source with $\prod U\le L$, any active discarded prefix contains every member of $U$ larger than its smallest element. A missed larger prime would make $\prod U>L$. Such prefixes are nested, so at most the first is reached. Its ratio to the exact exponential is $(s/u)^{\lvert E\rvert}\le(s/u)^2$. Thus
-
-$$
-c_s u^{\lvert U\rvert}\le B_L(U)\le u^{\lvert U\rvert},
-\qquad c_s=1-(s/u)^2>0.
-$$
-
-If another present prime $\ell>q$, distinct from $p$, divides the source input $a$, then for every active prefix $E$, $d(\prod E)q\le d(\prod E)\ell\le a\le M$. The whole term is exact. The only loss possible on a source comes from $p,q$ its two largest labels. [Lower sieve](Sieve.lean)
-
-For that pair put $a=z_p$, $b=z_q$, and let $X$ be the random score below $q$. Its full contribution is $s\mathbb E\Delta_a\Delta_bh(X)$. Put $g(x)=(1-x)_+$. Since $h-g=x-1$,
+Expand $F$ by adding primes in increasing order. Each single-prime term vanishes. Expanding each increment by its successive levels gives nonnegative terms indexed by $q<p$, a level $i$ at $p$, and a level $j$ at $q$. With $\Delta_u f(x)=f(x+u)-f(x)$, the term is
 
 $$
-\Delta_a\Delta_b h(X)=\Delta_a\Delta_b g(X)\le g(X)+g(X+a+b).
+\tfrac12\mathbb E\,\Delta_{c_{pi}}\Delta_{c_{qj}}h(X).
 $$
 
-In $s^{-1}\mathbb E g(Z(R))$, conditional on $X$, the coefficients of these last two quantities are $u^2/s$ and $s$. Both are at least $s$. Thus the possible loss is at most $s^{-1}\mathbb E g(Z(R))=f(T)-Z(T)+1/s$. Together with source nonnegativity, this bounds the source approximation from below by $(Z(T)-1/s)_+$.
+Here $X$ includes every level at primes below $q$, the first $i-1$ levels at $p$, and the first $j-1$ at $q$. The formula is the double telescoping of the averaging map $f(x)\mapsto(f(x)+f(x+c))/2$. Convexity gives the sign.
 
-For $q>Y_0$ omit terms with $J=\lvert V\rvert>(\log L)^2$. On a source with $k$ active primes, the other $k-J-2$ primes outside the required set divide the quotient, so $k-J-2\le\log_2 L$. For sufficiently large $Y_0$, every omitted set has $J\ge 4k/5-O(1)$. The sum of its possible weights is exponentially small in $k$. For example, for fixed $p,q$,
-$\sum_{\lvert V\rvert\ge j}s^{\lvert V\rvert}\le 4^{-j}(1+4s)^k\le4^{-j}3^k$, and $3^5<4^4$. There are at most $k^2$ ordered pairs, and $k>(\log Y_0)^2$ whenever a term is lost. The retained polynomial, summed over all terms, is denoted by $F$. For a function $\delta_s(Y_0)\to0$ we have
+Fix the retained lower levels. At each lower prime $r$ let $k_r$ be its largest retained level, or zero if none is retained. A contribution requires divisibility by $D=p^i q^j\prod_{r<q}r^{k_r}$. On writing $t=Dm$, the coefficient is a fixed nonnegative constant times $2^{-\sum_{r<q}v_r(m)}$, summed over the lower primes in $H$. The sieve moves this weight from the initial multiples whose quotient has a prime factor at least $q$ to every interval of the same length. There are at least $\lfloor M/D\rfloor$ consecutive target quotients. [Sieve](PointwiseSieve.md)
 
-$$
-F(b)\le h(Z(b))\quad(b\ge1),\qquad
-0\le F(a),\quad Z(a)\le 1/s+F(a)+\delta_s(Y_0)\quad(a\in[M]).
-$$
-
-Omitting a whole term on a target remains valid even if its lower sieve is negative. Each retained estimate is below the corresponding nonnegative exact term. [Truncation](CrossingTrim.lean) · [Sum over the buckets](Terms.lean)
-
-## 5. Translate one term
-
-Write $\omega(e)$ for the number of distinct prime factors. For a retained set of buckets, count multiples of $d e$ in the interval whose quotient avoids $D$. The sieve coefficients in $e$ have absolute value at most $s^{\omega(e)}$. Every unconditioned count of multiples in the two intervals differs by at most 1. A full inclusion-exclusion on $D$ thus gives error at most $2^{\lvert D\rvert}$ for a fixed $e$. This suffices when $q\le Y_0$, since the number of possible sieve subsets is at most $2^{\lvert S\rvert}$ and $\lvert D\rvert+\lvert S\rvert\le Y_0+2$.
-
-For the other terms, $\lvert D\rvert\le(\log L)^2+2$. Let $A=\log L$ in this paragraph and $t=\lceil\log_2 A\rceil$. For $e\le L/2^{100t^2}$ truncate inclusion-exclusion after consecutive orders at $r=16t$ and $r-1$. If $J'=\lvert D\rvert$, the error in the normalized count is bounded by a constant times
+At a source integer, the only pair that can lose mass uses the two largest present primes and their highest levels. Any larger prime, or any higher copy of either prime, leaves a prime factor at least $q$ in the quotient. For this exceptional pair let $a,b$ be its two level prices and let $X$ include the other levels. If $D_0$ is its full contribution, averaging the four outcomes of the two omitted bits gives
 
 $$
-2^{-r}(J'+1)^2+
-\frac{(r+2)(J'+1)^r}{2^{100t^2}}
-\ll A^{-3}.
+F-D_0=Z-2+\mathbb E\big[(1-X-a)_++(1-X-b)_+\big].
 $$
 
-Here $\sum_{\lvert E\rvert=r}1/\prod E\le2^{-r}\prod_{v\in D}(1+2/v)\le2^{-r}(J'+1)^2$. The last bound follows by ordering the distinct integers $v\ge2$ and telescoping. The second term accounts for the unit errors in all retained counts of multiples. In the remaining $100t^2$ dyadic blocks use the trivial bound $O(L/e)$. The mean estimates below give $\sum_{e\le y}s^{\omega(e)}\ll_s y(\log y)^{s-1}$ and $\sum_{e\le y}s^{\omega(e)}/e\ll_s(\log y)^s$ for $y\ge2$. Each dyadic block contributes $O_s(L A^{s-1})$. Consequently, for every fixed small $\nu>0$, the absolute translation error of this term is
+Every other term is nonnegative, so the transferred source mass is at least $(Z-2)_+$. The hinge vanishes when fewer than two primes are present.
+
+On the target, $F\le h(Z)-d(Z)/2$. For $Z\le 1$ this is immediate. For $1\le Z\le 2$, spread two coefficients $0<a\le b<1$ farther apart, keeping their sum, and stop when one reaches zero or one. Conditioning on the other bits and using convexity of $h$, this does not decrease $\mathbb E h(Y)$. The nonzero weights that remain are $1$ and $Z-1$, for which $\mathbb E h(Y)=(Z-1)/4$. For $Z>2$, multiply every coefficient by $2/Z$. Restoring the original weights increases $F$ by at most $Z-2$, because $h$ is 1-Lipschitz and $2\mathbb E Y=Z$. This is the target half of (1). [Fair averages](Pointwise/FairMean.lean) · [Interval estimate](Pointwise/Envelope.lean)
+
+## Where the sieve is a finite check
+
+The inductive step of the sieve loses mass only in the last-cofactor range $L/3<y\le L$, where $y$ is the cutoff prime and $L$ is the length. In that range the initial integers with a prime factor above $y$ are the primes $q\in(y,L]$ and the products $2q$. Their weight is a difference of prime counts.
+
+- For $L<2000$, every eligible prime cutoff is decided directly.
+- For $2000\le L<9{,}000{,}000$, the same integer tests are checked on a finite grid. Lengths grow by about one percent, and each block is split into three cutoff rectangles. Above 1201 the certificate counts every integer coprime to the product of the primes through 1201, which includes every larger prime, and it charges $1+\lfloor 2^{30}/(q-1)\rfloor$ for each odd candidate. The kernel checks the cumulative counts and the rectangle inequalities. The grid contains 197,614 endpoints and 2,529 ranges.
+- For $L\ge 9{,}000{,}000$, a Chebyshev kernel of modulus 180 bounds the weighted prime sum by $(173/200)L+(29/2)(1+\log L)$, which is at most $0.866L$. A supporting line for the geometric weights, using $\sum_{p\le m}1/(p-1)\le\log\log m+1.15$, exceeds that bound once $\log\log(L/3)\ge 2.70$.
+
+The constant 0.866 is an artifact of this kernel. The prime-count comparison itself is already below the support line at much smaller lengths, but no uniform multiple of $L$ with coefficient at least $3/4$ can close the estimate before the support line rises through $3/4$. Replacing the kernel would move the threshold. It would not remove the finite range. [Small lengths](Pointwise/SmallEndpoint.lean) · [Grid](Pointwise/MediumSamples.lean) · [Large lengths](Pointwise/LargeEndpoint.lean)
+
+## Paying for integer selections
+
+Write $g(z)=(1-z)_+$, $s(z)=(2-z)_+$ and
 
 $$
-O_{s,\nu}\bigl(\alpha L(\log L)^{s-1+\nu}\bigr).
-\tag{2}
+L(w)=\sum_{a\in A}W(a)-\sum_{b\in I}h(W(b)).
 $$
 
-All bounds are independent of the shift, even if it is much larger than $M$. [Interval counting](Discrepancy.lean)
-
-For the relative error, use the multiplicative weight
-$G(b)={\bf1}_{b\ {\rm avoids}\ D}\,u^{\lvert\{r\in S:r\mid b\}\rvert}$ and let $P_G(y)=\prod_{p\le y}(1+G(p)/p)$. The initial contribution of the term lies between $c_s\alpha\sum_{b\le L}G(b)$ and $\alpha\sum_{b\le L}G(b)$. The sums here and below start at 1. Uniformly when $\lvert V\rvert\le(\log L)^2$,
+Capping the individual prime scores can only increase $L$. The excess above one at each prime transfers by the counts at its powers, and on each site the excesses sum to $W-Z=h(W)-h(Z)$. Since $z=2-s(z)+(z-2)_+$, inequality (1) gives
 
 $$
-\sum_{b\le L}G(b)\asymp_s \frac{L}{\log L}P_G(L),\qquad
-P_G(L)\gg_s \frac{(\log L)^{1-s}}{1+\log(\lvert V\rvert+5)}.
-\tag{3}
+L(w)\le 2n-\sum_{a\in A}s(Z(a))-\tfrac12\sum_{b\in I} d(Z(b)).
 $$
 
-For the upper mean, expanding the harmonic Euler product gives $\sum_{b\le L}G(b)/b\ll P_G(L)$. Prime powers beyond the first cost a convergent product since $G(p^j)\le G(p)\le1$. Insert $\log b=\sum_{d\mid b}\Lambda(d)$, where $\Lambda$ is the von Mangoldt function. The elementary Chebyshev bound $\sum_{j\le y}\Lambda(j)\ll y$ and $G(dj)\le G(d)$ give $\sum_{b\le L}G(b)\log b\ll L\sum_{d\le L}G(d)/d$. Finally $\log(L/b)\le L/b$ proves the upper estimate in (3).
-
-For the reverse bound, let $R=\lfloor L^{1/16}\rfloor$. The Euler product on primes at most $R$ is a fixed fraction of $P_G(L)$, since $\sum_{R<p\le L}1/p\ll1$ by the logarithmic prime sum. In its squarefree expansion the mean of the logarithm of the product is at most $\sum_{p\le R}(\log p)/p\le2\log R$. Hence at least half the mass lies on products $a\le R^4$. For each such $a$, take primes $R^4<p\le L/a$ outside the at most $(\log L)^2+2$ exceptional bases. Chebyshev's lower bound gives $\gg L/(a\log L)$ choices, since at most $R^4+(\log L)^2+2$ primes were excluded. The products $ap$ are distinct and $G(ap)\ge uG(a)$. This proves the lower mean.
-
-The harmonic Euler comparison for the constant weight 1 gives $\prod_{p\le L}(1+1/p)\asymp\log L$. For all unexceptional primes, $1+G(p)/p\ge(1+1/p)^u$. Removing $J'$ primes costs at most $O(1+\log(J'+3))$ in the product, by bounding primes up to $J'$ with the harmonic estimate and larger primes by $\exp(J'/(J'+1))$. This proves the second bound in (3). The same upper-mean argument applied to $s^{\omega(b)}$ gives the two bounds used in (2), since its Euler product is $O_s((\log L)^s)$ by comparison of logarithms. [Euler sums](PrimeEstimates.lean) · [Mean estimates](Mean.lean)
-
-Divide (2) by the positive lower bound for the term. Since $(s-1)-(-s)=2s-1<0$, choosing $\nu$ small gives a relative translation error tending to zero as $L\to\infty$. Retained terms have $L\ge q$. Thus for $q>Y_0$ a single relative error $\rho_s(Y_0)\to0$ works for every term. [Arithmetic identity](SeedArithmetic.lean) · [Relative comparison](TermComparison.lean)
-
-## 6. Sum the errors on a set of only $n$ inputs
-
-Under weights proportional to $G(b)$ for $1\le b\le L$, an event $p^j\mid b$ with $p^j\le\sqrt L$ has probability $O_s(1/p^j)$. Indeed its numerator is at most $\sum_{t\le L/p^j}G(t)$, and (3) applies its upper bound there and its lower bound at $L$. At most one distinct prime can divide $b$ to a power greater than $\sqrt L$. It contributes at most one capped unit. Hence the expected capped score is $O_s(1+\mu)$ by $\sum_{p,j\ge1} w_p/p^j\le2\mu$, where the sum in $p$ is over the chosen primes. On the exact buckets the required bases add at most three more units, since a positive crossing has $Z(V)<1$. All other valuations at $db$ equal their valuations at $b$. The pointwise sieve comparison and Markov's inequality now bound the part of an initial term's mass at score greater than $H$ by $O_s(1+\mu)/H$ times its mass. Fix $H=H(s)$ so that this fraction is at most $1/4$. [Conditional score](WeightedTail.lean) · [Tail bound](SeedTail.lean)
-
-The terms with $q\le Y_0$ have only finitely many choices for $q,V$ and their buckets, depending on $Y_0,K$. The total number of choices for the top prime and its bucket is
-$\sum_{p\le5n}\lfloor\log_p M\rfloor=o(n)$. For $p>n^{1/4}$ the logarithm is bounded since $M\le(2n)^3$. The remaining sum is $O(n^{1/4}\log M)$. Thus the bounded absolute translation errors for small $q$ sum to $o(n)$. For large enough $L$, depending on $Y_0$, the mean and tail estimates apply to these terms too. The ones with smaller $L$ have bounded mass apiece and total $o(n)$. [Counting the small-prime terms](SeedCount.lean) · [Uniform tail](TermTail.lean)
-
-Let $T_0=\sum_{a\in[M]}F(a)$. Summing the comparisons and using $F\le h(Z)\le Z$ gives
+The fixed sites add a cost $\sum_{b\in U}g(W(b))$. Each repair costs at most one, and each anchor carries all the priced factors of its input, so the fixed cost is at most $\sum_{a\in R}(1+g(Z(a)))$. The estimate also needs $1-w_p$ for every $p\in H$. For a row $a\in R$, its matched prime is unpriced, and
 
 $$
-\begin{aligned}
-\sum_{b\in I}h(Z(b))&\ge(1-\rho_s(Y_0))T_0-o(n),\\
-\sum_{a\in A_0}F(a)&\le \min\{T_0,\ Hm+T_0/4+o(n)\}.
-\end{aligned}
+1+g(Z(a))=s(Z(a))+d(Z(a/s_a)).
 $$
 
-The first upper bound in the minimum uses source nonnegativity. The second splits at score $H$. If $T_0>2Hn$ and $\rho_s(Y_0)\le1/4$, the target pays for the source up to $o(n)$. If $T_0\le2Hn$, the loss is at most $2H\rho_s(Y_0)n+o(n)$. Restoring the bucket error and the source crossing bound proves
+For $p\in H$, take its owner $a=o(p)$. Removing one factor $p$ lowers the capped score by at most $w_p$, and the three linear pieces of $d$ give $1-w_p\le s(Z(a))+d(Z(a/p))$.
+
+Each witness $(a,p)$ has at least $p$ multiples of $a/p$ in $I$, and each of those sites has bonus at least $d(Z(a/p))$. Make two copies of each witness and allow one extra common position of bonus one. For any group of copies whose largest prime is $p$, the distinct labels lie in $\{0,\ldots,p\}$ and their available positions number at least $p+1$. Twice the sum of the witness bonuses is therefore at most $1+\sum_I d(Z)$. Combining these estimates gives
 
 $$
-\sum_{a\in A_0}Z_{\rm original}(a)-\sum_{b\in I}h(Z_{\rm original}(b))
-\le \frac{m}{s}
-+\left(\frac{Y_0+1}{K}+\delta_s(Y_0)+2H\rho_s(Y_0)\right)n+o(n).
+L(w)+\sum_{b\in U}g(W(b))+\sum_{p\in H}(1-w_p)\le 2n+\tfrac12. \tag{2}
 $$
 
-Given the desired tolerance, first choose $s<1/2$ with $1/s$ sufficiently close to 2. This fixes $H$. Next increase $Y_0$, then $K$. Finally let $n$ grow, keeping all those choices fixed. This proves (1) and therefore the stated selection bound. [Final estimate](Transfer.lean) · [Theorems](Proof.lean)
+Select the remaining positions in $J=I\setminus U$. Let $D_p=\sum_A v_p-\sum_U v_p$ and $\eta=1/[4(|H|+1)]$. Solve the fractional selection problem on $J$ with demands $D_p-1+\eta$, unit costs, and variables in $[0,1]$. The whole interval is feasible. The dual objective at prices $w$ is
+
+$$
+\sum_{p\in H}w_p(D_p-1+\eta)-\sum_{b\in J}h(W(b)).
+$$
+
+Prices above one can be cut to one: a site with positive valuation at such a prime already has score at least one, and the total site valuation meets the demand. An optimal fractional solution has at most $|H|$ fractional coordinates. Rounding them up adds at most $|H|$ selections. [Finite duality](Selection.lean)
+
+Adding $|U|+|H|$ to the dual objective produces the left side of (2) plus the positive term $\eta\sum_p w_p$. The number of selected positions is therefore less than $2n+1$. It is an integer, so it is at most $2n$. Each rounded valuation sum is an integer, and meeting $D_p-1+\eta$ forces it to meet $D_p$. Every prime in the source product is covered. [Payment](Pointwise/Payment.lean) · [Integral conclusion](Pointwise/Rounding.lean)
+
+## How the Lean proof is arranged
+
+`Pointwise/Matching.lean` builds the anchors and the repairs. `Pointwise/Payment.lean` turns them into the budget $2n+1/2$. `Pointwise/Envelope.lean`, with `FairMean.lean` and `ValuationPairs.lean`, proves the interval comparison (1). `Pointwise/Sieve.lean` moves each weighted count from $\{1,\ldots,L\}$ to every interval of length $L$; the finite range is `MediumSamples.lean` and the large range is `LargeEndpoint.lean`. `Pointwise/Rounding.lean` rounds the fractional solution. `Proof.lean` records the exact bound and derives the 1992 form from it.

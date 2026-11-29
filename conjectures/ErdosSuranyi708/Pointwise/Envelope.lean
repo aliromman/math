@@ -2,6 +2,7 @@ module
 
 public import conjectures.ErdosSuranyi708.Pointwise.SieveCore
 public import conjectures.ErdosSuranyi708.Pointwise.ValuationPairs
+public import conjectures.ErdosSuranyi708.Scores
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum

@@ -14,14 +14,6 @@ def valuationScore (P : Finset ℕ) (w : ℕ → ℝ) (a : ℕ) : ℝ :=
 def cappedScore (P : Finset ℕ) (w : ℕ → ℝ) (a : ℕ) : ℝ :=
   ∑ p ∈ P, min 1 (w p * (a.factorization p : ℝ))
 
-/-- The cost estimate on intervals below the cubic cutoff. -/
-def TransferBound : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ M : ℕ, n ≤ M → M ≤ (2 * n) ^ 3 →
-    ∀ (x : ℕ) (A P : Finset ℕ) (w : ℕ → ℝ), A ⊆ window 0 M → A.card ≤ n →
-      (∀ p ∈ P, p.Prime ∧ p ≤ 5 * n ∧ p ≤ M) → (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) →
-      (∑ a ∈ A, valuationScore P w a) -
-        ∑ b ∈ window x M, max (valuationScore P w b - 1) 0 ≤ 2 * A.card + ε * n
-
 /-- For one prime, match every source to a distinct site of at least the same
 valuation. This is the nested-family case of Hall's theorem, as used by Chen. -/
 theorem valuation_transport {A : Finset ℕ} {x M p : ℕ}

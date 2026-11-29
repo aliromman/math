@@ -1,6 +1,8 @@
 module
 
 public import conjectures.ErdosSuranyi708.Crossing
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

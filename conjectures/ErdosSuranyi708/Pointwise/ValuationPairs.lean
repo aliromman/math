@@ -1,6 +1,7 @@
 module
 
 public import conjectures.ErdosSuranyi708.Pointwise.FairMean
+public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.Prod.Lex.Basic
 public import conjectures.ErdosSuranyi708.SeedArithmetic
 import Mathlib.Tactic.Linarith

@@ -1,6 +1,6 @@
 module
 
-public import conjectures.ErdosSuranyi708.Reduction
+public import conjectures.ErdosSuranyi708.Statement
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Data.Nat.ModEq

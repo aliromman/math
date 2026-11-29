@@ -1,12 +1,16 @@
 module
 
-public import conjectures.ErdosSuranyi708.Envelope
+public import conjectures.ErdosSuranyi708.Statement
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 @[expose] public section
+
 namespace ErdosSuranyi708
 open Finset
 
-/-- Extend a selection bound from positive intervals to all integer intervals. -/
+/-- Extend a selection bound from positive intervals to every integer interval.
+An interval containing zero is covered by selecting zero. A wholly negative
+interval is the reflection of a positive one. -/
 theorem lift_signed {A : Finset ℕ} {x : ℤ} {M : ℕ} {C : ℝ}
     (hc : 1 ≤ C)
     (h : ∀ y : ℕ, ∃ S ⊆ window y M, Covers A S ∧ (S.card : ℝ) ≤ C) :
@@ -19,7 +23,7 @@ theorem lift_signed {A : Finset ℕ} {x : ℤ} {M : ℕ} {C : ℝ}
     refine ⟨S.map f, ?_, by simpa using hcard, ?_⟩
     · intro b hb
       obtain ⟨a, ha, rfl⟩ := mem_map.mp hb
-      obtain ⟨h1,h2⟩ := mem_Ioc.mp (hS ha)
+      obtain ⟨h1, h2⟩ := mem_Ioc.mp (hS ha)
       apply mem_Ioc.mpr
       change x < (a : ℤ) ∧ (a : ℤ) ≤ x + M
       omega
@@ -45,17 +49,5 @@ theorem lift_signed {A : Finset ℕ} {x : ℤ} {M : ℕ} {C : ℝ}
     apply dvd_mul_of_dvd_right
     change (∏ a ∈ A, a) ∣ (∏ b ∈ S, b) at hy
     simpa [Nat.cast_prod] using Int.natCast_dvd_natCast.mpr hy
-
-/-- Reduction of the signed selection statement to the bounded-height transfer. -/
-theorem signed_of_transfer (h : TransferBound) {lower : ℕ} (hl : 0 < lower) :
-    IntegerIntervalBound lower := by
-  intro ε hε
-  obtain ⟨N,hN⟩ := positive_of_transfer h ε hε
-  refine ⟨N, ?_⟩
-  intro A hA hN' hp x
-  apply lift_signed (M := A.max' hA)
-  · have hcnt : (1 : ℝ) ≤ A.card := by exact_mod_cast card_pos.mpr hA
-    nlinarith [mul_nonneg hε.le (Nat.cast_nonneg A.card)]
-  · exact hN A hN' (fun a ha ↦ mem_Ioc.mpr ⟨by have := hp a ha; omega, by simpa using le_max' A a ha⟩)
 
 end ErdosSuranyi708
