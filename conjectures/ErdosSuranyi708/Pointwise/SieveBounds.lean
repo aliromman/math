@@ -124,22 +124,6 @@ end ErdosSuranyi708.GeometricSieve
 namespace ErdosSuranyi708.GeometricSieve
 open Finset
 
-private lemma smooth_one_only {y t : ℕ} (hy : y < 2) (ht : 0<t) : smooth y t ↔ t=1 := by
-  refine ⟨fun h ↦ ?_, fun he ↦ by simp [he,smooth]⟩
-  by_contra hn
-  obtain ⟨p,hp,hd⟩ := Nat.exists_prime_and_dvd hn
-  have hl := h p (Nat.mem_primeFactors.mpr ⟨hp,hd,ht.ne'⟩)
-  have := hp.two_le
-  omega
-
-lemma reserve_initial (S : Finset ℕ) {y L : ℕ} (hy : y<2) (hL : 0<L) : reserve S y L = 1 := by
-  unfold reserve mass
-  rw [sum_eq_single 1]
-  · simp [smooth]
-  · intro t ht hn
-    simp [(smooth_one_only hy (mem_Ioc.mp ht).1).not.mpr hn]
-  · exact fun hn ↦ False.elim (hn (mem_Ioc.mpr ⟨by decide,by omega⟩))
-
 lemma reserve_one_le (S : Finset ℕ) (y : ℕ) {L : ℕ} (hL : 0<L) : 1 ≤ reserve S y L := by
   have he := single_le_sum (s:=window 0 L) (f:=fun t ↦ if smooth y t then weight S t else 0)
     (fun t _ ↦ by split <;> first | exact weight_nonneg _ _ | rfl)

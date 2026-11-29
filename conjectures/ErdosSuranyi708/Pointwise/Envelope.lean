@@ -300,12 +300,6 @@ theorem target_bonus (P : Finset ℕ) (w : ℕ → ℝ) (t : ℕ) (hw : ∀ r �
   rw [←score_eq]
   exact sharp_chord _ _ (fun i hi ↦ price_bounds P _ w hw hi)
 
-theorem retainedValue_le (P : Finset ℕ) (w : ℕ → ℝ) (t : ℕ) (hw : ∀ r ∈ P, 0 ≤ w r) :
-    retainedValue P w t ≤ hinge (cappedScore P w t) := by
-  have hn : 0 ≤ min 1 (hinge (cappedScore P w t)) :=
-    le_min zero_le_one (le_max_right _ _)
-  linarith [target_bonus P w t hw]
-
 theorem sharpened_hinge_of_sieve (geo : GeometricTransfer) (P : Finset ℕ) (w : ℕ → ℝ)
     (x M : ℕ) (hp : ∀ r ∈ P, r.Prime) (hw : ∀ r ∈ P, 0 ≤ w r) :
     (∑ t ∈ window 0 M, max (cappedScore P w t-2) 0) ≤

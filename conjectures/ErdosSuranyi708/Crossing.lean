@@ -16,10 +16,6 @@ def increment (x a : ℝ) : ℝ := hinge (x + a) - hinge x
 /-- The length of the interval crossed by the second score. -/
 def crossingLength (x a b : ℝ) : ℝ := increment (x + b) a - increment x a
 
-lemma increment_nonneg {x a : ℝ} (ha : 0 ≤ a) : 0 ≤ increment x a := by
-  unfold increment hinge
-  grind
-
 lemma increment_mono {x y a : ℝ} (hxy : x ≤ y) (ha : 0 ≤ a) :
     increment x a ≤ increment y a := by
   unfold increment hinge
