@@ -31,7 +31,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | Title | PR | Status |
 | --- | --- | --- |
 | [Proof of Bagchi and Zhou-Zheng’s Conjecture 12 on sporadic shifts without triangular Diophantine pairs](conjectures/TriangularSporadic/README.md) | [#23](https://github.com/aliromman/math/pull/23) | Proved |
-| [Proof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11](conjectures/FeketeEquidistribution/README.md) | [#88](https://github.com/aliromman/math/pull/88) | Extension |
+| [Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11](conjectures/FeketeEquidistribution/README.md) | [#88](https://github.com/aliromman/math/pull/88) | Extension |
 | [Proof of the Evans–Veselov–Winn Factor 4 Conjecture for Markov polynomials](conjectures/MarkovFactorFour/README.md) | [#85](https://github.com/aliromman/math/pull/85) | Proved |
 | [Proof of the Evans–Veselov–Winn Location of 4 conjecture for Markov polynomials](conjectures/MarkovNearestFour/README.md) | [#86](https://github.com/aliromman/math/pull/86) | Proved |
 | [Proof of a four-factor family for Gatzweiler and Krattenthaler’s Conjecture 4](conjectures/GatzweilerKrattenthalerShift/README.md) | [#36](https://github.com/aliromman/math/pull/36) | Extension |
@@ -41,7 +41,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Proof of Mabilat’s conjecture on irreducible golden-ratio quiddities](conjectures/MabilatGoldenQuiddities/README.md) | [#38](https://github.com/aliromman/math/pull/38) | Proved |
 | [Disproof of Mascia, Rinaldo and Romeo’s Conjecture 1.2 on prime polyomino ideals under the printed zig-zag condition (Z3)](conjectures/PolyominoPrimality/README.md) | [#64](https://github.com/aliromman/math/pull/64) | Disproved |
 | [Proof of Somu and Tran’s Conjecture 14 on sums of a practical number and two polygonal numbers](conjectures/PracticalPolygons/README.md) | [#73](https://github.com/aliromman/math/pull/73) | Proved |
-| [Proof of the exponent-1/2000 case of Sun’s Conjecture 2.1](conjectures/SunPrimePowers/README.md) | [#16](https://github.com/aliromman/math/pull/16) | Extension |
+| [Disproof of the exponent-1/2000 case of Sun’s Conjecture 2.1](conjectures/SunPrimePowers/README.md) | [#16](https://github.com/aliromman/math/pull/16) | Extension |
 | [Solution to Tan, Wu and Hon’s Problem 1 on the periodicity threshold for partitions avoiding a prescribed sum](conjectures/TanWuHon/README.md) | [#71](https://github.com/aliromman/math/pull/71) | Answered |
 | [Proof of Tengely and Ulas’s Conjecture 4.6 on equal values of restricted partition functions](conjectures/TengelyPartition/README.md) | [#97](https://github.com/aliromman/math/pull/97) | Proved |
 | [Proof of Ulas’s Conjecture 4.4 on real zeros of Stern polynomials](conjectures/UlasStern/README.md) | [#70](https://github.com/aliromman/math/pull/70) | Proved |
@@ -74,7 +74,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | [Disproof of Liu’s Conjecture 6.4 on weighted Erdős–Mordell bounds for an interior point](conjectures/LiuWeightedRadicals/README.md) | [#14](https://github.com/aliromman/math/pull/14) | Disproved |
 | [Proof of Palsson and Yu’s Conjecture 10 on planar point sets with four triangle congruence classes](conjectures/PalssonYuTriangles/README.md) | [#41](https://github.com/aliromman/math/pull/41) | Proved |
 | [Obstructions to 33-point extensions of specified order types in Erdős Problem 107](conjectures/ErdosSzekeres/README.md) | [#9](https://github.com/aliromman/math/pull/9) | Partial |
-| [Proof of the lattice-square case of Bárány and Füredi’s covering-radius conjecture](conjectures/BaranyFurediCover/README.md) | [#48](https://github.com/aliromman/math/pull/48) | Extension |
+| [Proof of the sharp lattice-square ratio in Bárány and Füredi’s covering-radius conjecture](conjectures/BaranyFurediCover/README.md) | [#48](https://github.com/aliromman/math/pull/48) | Extension |
 | [Disproof of the quadrilateral case of Straus’s Conjecture 1](conjectures/StrausBoundaryPolygon/README.md) | [#75](https://github.com/aliromman/math/pull/75) | Extension |
 
 ### Extremal set theory

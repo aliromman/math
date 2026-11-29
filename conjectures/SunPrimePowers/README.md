@@ -1,4 +1,4 @@
-# Proof of the exponent-1/2000 case of Sun’s Conjecture 2.1
+# Disproof of the exponent-1/2000 case of Sun’s Conjecture 2.1
 
 Panaitopol’s nine-prime example already implies that Sun’s real-power bound fails for all sufficiently small positive exponents. This note gives the explicit exponent $1/2000$: the first nine primes, raised to that power, have geometric mean above the proposed arithmetic-mean bound.
 

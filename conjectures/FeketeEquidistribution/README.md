@@ -1,4 +1,4 @@
-# Proof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11
+# Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11
 
 The authors’ Example 2.5 is already a counterexample. The new witness is odd and squarefree: the cyclotomic factor can occur even when the exponents have unequal residue counts. An odd-index example is
 
