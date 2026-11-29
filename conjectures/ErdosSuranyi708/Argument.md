@@ -47,7 +47,7 @@ $$
 
 Here $X$ includes every level at primes below $q$, the first $i-1$ levels at $p$, and the first $j-1$ at $q$. The formula is the double telescoping of the averaging map $f(x)\mapsto(f(x)+f(x+c))/2$. Convexity gives the sign.
 
-Fix the retained lower levels. At each lower prime $r$ let $k_r$ be its largest retained level, or zero if none is retained. A contribution requires divisibility by $D=p^i q^j\prod_{r<q}r^{k_r}$. On writing $t=Dm$, the coefficient is a fixed nonnegative constant times $2^{-\sum_{r<q}v_r(m)}$, summed over the lower primes in $H$. The sieve moves this weight from the initial multiples whose quotient has a prime factor at least $q$ to every interval of the same length. There are at least $\lfloor M/D\rfloor$ consecutive target quotients. [Sieve](PointwiseSieve.md)
+Fix the retained lower levels. At each lower prime $r$ let $k_r$ be its largest retained level, or zero if none is retained. A contribution requires divisibility by $D=p^i q^j\prod_{r<q}r^{k_r}$. On writing $t=Dm$, the coefficient is a fixed nonnegative constant times $2^{-\sum_{r<q}v_r(m)}$, summed over the lower primes in $H$. The sieve moves this weight from the initial multiples whose quotient has a prime factor at least $q$ to every interval of the same length. There are at least $\lfloor M/D\rfloor$ consecutive target quotients. [Sieve](Pointwise/Sieve.lean)
 
 At a source integer, the only pair that can lose mass uses the two largest present primes and their highest levels. Any larger prime, or any higher copy of either prime, leaves a prime factor at least $q$ in the quotient. For this exceptional pair let $a,b$ be its two level prices and let $X$ include the other levels. If $D_0$ is its full contribution, averaging the four outcomes of the two omitted bits gives
 
@@ -61,11 +61,11 @@ On the target, $F\le h(Z)-d(Z)/2$. For $Z\le 1$ this is immediate. For $1\le Z\l
 
 ## The endpoint of the sieve
 
-The inductive step of the sieve loses mass only in the last-cofactor range $L/3<y\le L$, where $y$ is the cutoff prime and $L$ is the length. In that range the initial integers with a prime factor above $y$ are the primes $q\in(y,L]$ and the products $2q$. Their weight is a difference of prime counts.
+The inductive step loses mass only when the cutoff prime $y$ lies in $L/3<y\le L$. There the initial integers with a prime factor above $y$ are the primes $q\in(y,L]$ and the products $2q$, and their weight is a difference of prime counts.
 
-- For $2\le L<9216$, every translated interval has binary weight at least the initial binary weight of length $L-1$. This gives three supporting-line estimates. Each becomes easier as the prime cutoff rises from $\max(2,\lfloor L/3\rfloor)$. Counting odd integers covers lengths through eight. Small cofactors and a factorial bound give 58 fixed range estimates for the remaining lengths. [Supporting lines](Pointwise/ShortBudget.lean) · [Range estimates](Pointwise/ShortEndpoint.lean)
-- For $9216\le L<9{,}000{,}000$, the weight from powers of two has mean $2/3$ and a bounded error in every interval. Multiplication by an odd prime preserves this weight. Charging odd prime powers at this mean yields a stronger lower bound on the target. The identity for $\log(L!)$ bounds the odd exponents below $L/3$ together with the prime contribution above $L/3$. The resulting comparison is a concave quadratic on each of three ranges, so its endpoint values suffice.
-- For $L\ge9{,}000{,}000$, the modulus-180 Chebyshev estimate and the reciprocal-prime bound give the comparison directly. Its fixed reciprocal sum at $65{,}536$ uses a direct calculation through 8192 and inclusion–exclusion on 56 blocks above it. [Uniform comparison](Pointwise/MiddleEndpoint.lean) · [Large lengths](Pointwise/LargeEndpoint.lean)
+Every interval of length $L$ has 2-adic weight at least the weight of $1,\ldots,L-1$. Capping the odd exponents at 3 turns the comparison into one inequality at the cutoff $\max(2,\lfloor L/3\rfloor)$. Raising the cutoff only decreases the left side. The inequality holds for every $L<9216$ except $L=7$, where the cap 2 does. [Supporting line](Pointwise/ShortBudget.lean) · [The inequality](Pointwise/ShortEndpoint.lean)
+
+From $L=9216$ the same comparison is read from the identity for $\log(L!)$. The powers of two have mean weight $2/3$ with a bounded error, and charging odd prime powers at this mean gives the target bound. On $9216\le L<9{,}000{,}000$ the resulting comparison is a concave quadratic on each of three ranges, so its endpoint values suffice. For $L\ge9{,}000{,}000$ the modulus-180 Chebyshev estimate and the reciprocal-prime bound give the comparison directly. [Uniform comparison](Pointwise/MiddleEndpoint.lean) · [Large lengths](Pointwise/LargeEndpoint.lean)
 
 ## Paying for integer selections
 

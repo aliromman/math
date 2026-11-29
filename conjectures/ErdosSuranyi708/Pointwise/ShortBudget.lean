@@ -223,22 +223,14 @@ private theorem scaled_line (S : Finset ℕ) (x L y k : ℕ) (hS : ∀p∈S, p.P
 /-- Twice the rough source mass, with the prime 2 active. -/
 def rough (L y : ℕ) := 2*(L.primeCounting-y.primeCounting)+((L/2).primeCounting-y.primeCounting)
 
+/-- The lowest cutoff at which a prime still leaves at most two quotients. -/
+def anchor (L : ℕ) := max 2 (L / 3)
+
+theorem anchor_le {L y : ℕ} (hy : 2 ≤ y) (h : L < 3 * y) : anchor L ≤ y :=
+  max_le hy (by omega)
+
 /-- The price includes every odd prime up to the cutoff and every rough source past it. -/
 def price (L k y : ℕ) := 12*2^k*rough L y + total L k y
-
-/-- Use one supporting line, or add two consecutive lines. -/
-inductive Support | pair | two | three
-
-def Support.combine (s : Support) (f : ℕ → ℕ) : ℕ :=
-  match s with
-  | .pair => f 1+f 2
-  | .two => f 2
-  | .three => f 3
-
-def Support.coeff (s : Support) := 12*s.combine (2^·)
-def Support.rank (s : Support) := s.combine (·+1)
-def Support.charge (s : Support) (L z : ℕ) := s.combine (total L · z)
-def Support.price (s : Support) (L z : ℕ) := s.coeff*rough L z+s.charge L z
 
 private theorem crossed_cost {L p : ℕ} (k : ℕ) (h₂ : 3≤p) (h₃ : L<3*p) :
     cost L k p = upper 3 ((L-1)/p+1)+24*k := by
@@ -259,8 +251,8 @@ private theorem crossed_cost {L p : ℕ} (k : ℕ) (h₂ : 3≤p) (h₃ : L<3*p)
   simp only [Nat.cast_id,Nat.succ_sub_one]
   omega
 
-private theorem support_step (s : Support) {L z : ℕ} (hz : 2≤z)
-    (h₃ : L<3*(z+1)) (hL : z+1≤L) : s.price L (z+1) ≤ s.price L z := by
+private theorem price_step {L z : ℕ} (hz : 2 ≤ z) (h₃ : L < 3 * (z + 1)) (hL : z + 1 ≤ L) :
+    price L 2 (z + 1) ≤ price L 2 z := by
   have hset := Nat.primesLE_succ z
   by_cases hp : (z+1).Prime
   · rw [ite_eq_left hp] at hset
@@ -275,27 +267,30 @@ private theorem support_step (s : Support) {L z : ℕ} (hz : 2≤z)
     let q := (L-1)/(z+1)
     have hq : q<3 := (Nat.div_lt_iff_lt_mul (by omega : 0<z+1)).mpr ((Nat.sub_le L 1).trans_lt h₃)
     have hu : upper 3 (q+1)≤60 := by interval_cases q <;> decide
-    by_cases half : z+1≤L/2
+    by_cases half : z + 1 ≤ L / 2
     · have hh := Nat.monotone_primeCounting half
       rw [hc] at hh
-      cases s <;> simp only [Support.price,Support.charge,Support.combine,Support.coeff,rough,ht,hg,hc] <;>
-        dsimp only [q] at hu <;> norm_num1 <;> omega
-    · have hq' : q<2 := (Nat.div_lt_iff_lt_mul (by omega : 0<z+1)).mpr (by omega)
-      have hu' : upper 3 (q+1)≤36 := by interval_cases q <;> decide
-      cases s <;> simp only [Support.price,Support.charge,Support.combine,Support.coeff,rough,ht,hg,hc] <;>
-        dsimp only [q] at hu' <;> norm_num1 <;> omega
+      simp only [price, rough, ht, hg, hc]
+      dsimp only [q] at hu
+      norm_num1
+      omega
+    · have hq' : q < 2 := (Nat.div_lt_iff_lt_mul (by omega : 0 < z + 1)).mpr (by omega)
+      have hu' : upper 3 (q + 1) ≤ 36 := by interval_cases q <;> decide
+      simp only [price, rough, ht, hg, hc]
+      dsimp only [q] at hu'
+      norm_num1
+      omega
   · rw [ite_eq_right hp] at hset
-    cases s <;> simp [Support.price,Support.charge,Support.combine,Support.coeff,rough,total,
-      ←Nat.primesLE_card_eq_primeCounting,hset]
+    simp [price, rough, total, ← Nat.primesLE_card_eq_primeCounting, hset]
 
-/-- Past one third of the length, each prime removes enough source weight to pay its charge. -/
-theorem Support.antitone (s : Support) {L z y : ℕ} (hz : 2≤z) (h₃ : L<3*(z+1))
-    (hzy : z≤y) (hy : y≤L) : s.price L y ≤ s.price L z := by
-  induction y,hzy using Nat.le_induction with
+/-- Past one third of the length, raising the cutoff only lowers the price. -/
+theorem price_antitone {L z y : ℕ} (hz : 2 ≤ z) (h₃ : L < 3 * (z + 1)) (hzy : z ≤ y)
+    (hy : y ≤ L) : price L 2 y ≤ price L 2 z := by
+  induction y, hzy using Nat.le_induction with
   | base => exact le_rfl
-  | succ y h ih => exact (support_step s (by omega) (by omega) hy).trans (ih (by omega))
+  | succ y _h ih => exact (price_step (by omega) (by omega) hy).trans (ih (by omega))
 
-private theorem window_of_price {S : Finset ℕ} {x L y k : ℕ} (hS : ∀p∈S, p.Prime ∧ p≤y)
+theorem window_of_price {S : Finset ℕ} {x L y k : ℕ} (hS : ∀p∈S, p.Prime ∧ p≤y)
     (hp : y.Prime) (h3 : L<3*y) (h : price L k y ≤ (k+1)*lower 3 (L-1)) :
     (∑ t∈(window 0 L).filter (fun t ↦ ¬smooth y t), weight S t) ≤ mass (weight S) x L := by
   rw [show (∑ t∈(window 0 L).filter (fun t ↦ ¬smooth y t), weight S t) = _ from
@@ -314,21 +309,5 @@ private theorem window_of_price {S : Finset ℕ} {x L y k : ℕ} (hS : ∀p∈S,
   · apply le_of_mul_le_mul_left (a:=16*(2:ℝ)^k) _ (by positivity)
     have hb := mul_le_mul_of_nonneg_left ha' (by positivity : 0≤(2:ℝ)^k)
     linarith only [H,hR,hb,show 0 ≤ (2:ℝ)^k*((L.primeCounting-y.primeCounting:ℕ):ℝ) by positivity]
-
-theorem Support.window (s : Support) {S : Finset ℕ} {x L y : ℕ} (hS : ∀p∈S, p.Prime ∧ p≤y)
-    (hp : y.Prime) (h₃ : L<3*y) (h : s.price L y ≤ s.rank*lower 3 (L-1)) :
-    (∑ t∈(window 0 L).filter (fun t ↦ ¬smooth y t), weight S t) ≤ mass (weight S) x L := by
-  cases s with
-  | two => exact window_of_price (k:=2) hS hp h₃ h
-  | three => exact window_of_price (k:=3) hS hp h₃ h
-  | pair =>
-    have he : Short.price L 1 y≤2*lower 3 (L-1) ∨ Short.price L 2 y≤3*lower 3 (L-1) := by
-      simp only [Support.price,Support.charge,Support.coeff,Support.rank,Support.combine] at h
-      dsimp only [Short.price]
-      norm_num1 at h ⊢
-      omega
-    obtain h|h := he
-    · exact window_of_price (k:=1) hS hp h₃ h
-    · exact window_of_price (k:=2) hS hp h₃ h
 
 end ErdosSuranyi708.GeometricSieve.Short
