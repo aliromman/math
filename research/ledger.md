@@ -1,40 +1,27 @@
 # Research ledger
 
-The catalogue contains **104 merged mathematical notes**. Counting one primary
-source target per note gives **47 conjectures proved and 41 disproved**. Another
-13 notes answer other published questions or problems, one corrects a heuristic,
-and two report partial investigations. In total, 102 notes contain a Lean proof
-of the reported result. These are counts of mathematical coverage. The number
-of worldwide first resolutions remains undetermined. [Result catalogue](../README.md#results) · [Source audit for all 104 notes](audit.md)
+The catalogue contains **104 merged mathematical notes**: **47 proved**, **33 disproved**, **13 answered**, **7 extensions**, **1 formalization**, **1 correction**, and **2 partial**. Of these, 102 contain a Lean proof of the reported result. These are counts of mathematical coverage. The number of worldwide first resolutions remains undetermined. [Result catalogue](../README.md#results) · [Source audit for all 104 notes](audit.md)
 
 ## Publication audit
 
-| Primary source target | In the four research registers | Outside the registers | All merged notes |
+| Status | In the four research registers | Outside the registers | All merged notes |
 | --- | ---: | ---: | ---: |
-| Conjecture proved | 44 | 3 | 47 |
-| Conjecture disproved | 37 | 4 | 41 |
-| Other question or problem answered | 13 | 0 | 13 |
-| Heuristic corrected | 1 | 0 | 1 |
-| Partial investigation | 0 | 2 | 2 |
+| Proved | 44 | 3 | 47 |
+| Disproved | 31 | 2 | 33 |
+| Answered | 13 | 0 | 13 |
+| Extension | 5 | 2 | 7 |
+| Formalization | 1 | 0 | 1 |
+| Correction | 1 | 0 | 1 |
+| Partial | 0 | 2 | 2 |
 | **Total** | **95** | **9** | **104** |
 
-The 13 other answers are PRs 12, 22, 24, 30, 40, 45, 47, 50, 53, 56, 81, 90 and 93. PR 102 corrects the Aldous–Fill hitting-time heuristic. PRs 6 and 9 are the two partial investigations. The [source audit](audit.md) identifies the primary target and finding for each PR.
-
-The first three campaign registers contain 90 entries. The fourth adds five.
-PRs 1–4, 6, 7, 9, 36 and 48 account for the other nine. The two partials
-concern Stanley’s tree question and the convex-heptagon threshold. PRs 36,
-48 and 49 are included among the 41 disproofs because their statements
-contradict distinct source conjectures. The earlier ledger listed those three
-extensions separately. Its original 80-conjecture subtotal becomes **85** after
-the five merges, or **86** if it includes the separate finiteness prediction in
-PR 49. Counting all three extension targets gives **88**. Each convention
-counts a primary source target once. [Original classification](#what-the-99-mathematical-prs-settled) · [Partial results and extensions](#partial-results-and-extensions)
+The 13 answers are PRs 12, 22, 24, 30, 40, 45, 47, 50, 53, 56, 71, 81 and 90. PR 93 formalizes the October 13-gon counterexample. PR 102 corrects Aldous and Fill’s Example 7.22. The seven extensions are PRs 16, 36, 48, 49, 75, 83 and 88. PRs 6 and 9 are the partial investigations. PR 76 proves the leaf-extension theorem. PR 99 proves the stationary tail exponent. The nine notes outside the four registers are PRs 1–4, 6, 7, 9, 36 and 48. The [source audit](audit.md) identifies the primary target and finding for each PR. [Partial results and extensions](#partial-results-and-extensions)
 
 The Open Problems Catalog and Mantra Patel had already given the 13-gon answer
 formalized in PR 93. The hexagon of Fleischer and coauthors already refuted
 the triangle case behind PR 75 in 1992. The new nonagon handles the quadrilateral
 case. In PR 99 the authors’ drift estimate and Foster’s criterion give positive
-recurrence, while the exact stationary tail exponent is an additional result.
+recurrence, while the exact stationary tail exponent is the new result.
 The audit records which parts of each note use known proofs, constructions or
 counts. [13-gon](../conjectures/PolygonEhrhart/README.md) · [Quadrilateral](../conjectures/StrausBoundaryPolygon/README.md) · [Matrix event graph](../conjectures/MatrixWidth/README.md)
 
@@ -45,32 +32,13 @@ statements remain in their historical PRs. [#114 verification](https://github.co
 PR 120 is an open draft independent of these 104 entries. Its first verified revision proves the sharp
 asymptotic upper bound for Erdős Problem 708. A separate review branch formalizes
 the matching historical lower bound and the limit for the least universal budget.
-The original asymptotic research session ran for
-3 h 48 min, with 3,900,000 uncached input tokens, 305,730,000 cached input
-tokens and 1,720,000 output tokens including reasoning. The present review of
-the lower bound belongs to publication maintenance. [Original asymptotic check](https://github.com/aliromman/math/actions/runs/46065363469/job/140729250564) · [Asymptotic research accounting](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/research/ledger.md#numbered-erd%C5%91s-problem-27-november-2026) · [Historical construction and limit](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/conjectures/ErdosSuranyi708/README.md)
+[Original asymptotic check](https://github.com/aliromman/math/actions/runs/46065363469/job/140729250564) · [Historical construction and limit](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/conjectures/ErdosSuranyi708/README.md)
 
-The later pointwise draft claims the bound for every positive input size. Its final hosted check passed at 22:17 UTC on 28 November. It remains open for a separate maintainer review and contributes no entry to the 104 merged notes. [Checked pointwise argument](https://github.com/aliromman/math/blob/9ec7fe9391540c1053b5bc7b29a27b1e6fd99616/conjectures/ErdosSuranyi708/PointwiseArgument.md) · [Hosted check](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633) · [PR and final research accounting](https://github.com/aliromman/math/pull/120)
+The later pointwise draft claims the bound for every positive input size. Its final hosted check passed at 22:17 UTC on 28 November. It remains open for a separate maintainer review and contributes no entry to the 104 merged notes. [Checked pointwise argument](https://github.com/aliromman/math/blob/9ec7fe9391540c1053b5bc7b29a27b1e6fd99616/conjectures/ErdosSuranyi708/PointwiseArgument.md) · [Hosted check](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633) · [PR 120](https://github.com/aliromman/math/pull/120)
 
-### Final verification and cumulative measured work
+### Final verification
 
 The final mathematical revision is [commit 9278a806b3](https://github.com/aliromman/math/commit/9278a806b3dbd5e04b99cd003252d515b506a7af). GitHub Actions built this commit from a clean checkout. A separate clean local build used [the identical Lean sources and verifier](https://github.com/aliromman/math/tree/d53df9f03b480b7c543e33337f47080985468048). Both sites replayed all **686 research modules** and checked **15,307 local declarations**. The 104 contract files specify **289 exact transitive axiom lists**. The toolchain was Lean 4.36.0 at both sites. The cutoff is the completed hosted audit on 28 November 2026 at 23:01 UTC. [Full verification log](https://github.com/aliromman/math/actions/runs/46194258212/job/141131792097)
-
-| Recorded work | Working wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Four research campaigns and earlier repository maintenance | 21 h 32 min | 23,380,000 | 2,134,440,000 | 7,390,000 | 30,770,000 | 2,165,210,000 |
-| Separate Erdős–Surányi asymptotic research | 3 h 48 min | 3,900,000 | 305,730,000 | 1,720,000 | 5,630,000 | 311,360,000 |
-| Publication review and verification | 3 h 51 min | 2,390,000 | 154,830,000 | 480,000 | 2,870,000 | 157,700,000 |
-| Automated approval checks for the three rows above | Included above | 10,960,000 | 106,260,000 | 110,000 | 11,060,000 | 117,320,000 |
-| **Subtotal through the collection audit** | 29 h 10 min | 40,630,000 | 2,701,260,000 | 9,700,000 | 50,330,000 | 2,751,590,000 |
-| Pointwise work reported in open PR 120 | 4 h 37 min | 3,530,000 | 341,100,000 | 1,710,000 | 5,240,000 | 346,340,000 |
-| **All recorded work, including the open draft** | 30 h 41 min | 44,160,000 | 3,042,360,000 | 11,400,000 | 55,570,000 | 3,097,930,000 |
-
-Working time is the union of the recorded intervals. The final row counts the 3 h 07 min shared by the pointwise research and the collection review once. The publication review includes the maintainer and three reviewers, the historical lower-bound formalization, and waits for protected checks.
-
-The first three rows count the researchers and mathematical reviewers. The fourth row adds 1,182 separately metered automated approval calls from the same periods, including 189 during this review. We matched each call to its participant and time interval. The historical tables below retain the original research-team figures.
-
-The separate asymptotic research ends at its hosted check on 27 November. The pointwise row uses that team's two reported periods through 22:17 UTC on 28 November and includes its three metered approval reviewers. Output includes reasoning. Each total is rounded from unrounded values. Early work on PRs 1–9 has no comparable usage record. [Pointwise accounting](https://github.com/aliromman/math/pull/120)
 
 ## Research after v1.0.0
 
@@ -122,157 +90,9 @@ declarations and confirmed six exact axiom expectations for proof revision
 `83f199675d6173119316c8e303edc1d98f98046a`.
 [Original conjecture](https://arxiv.org/html/1410.8506v2#S6) · [Draft PR 118](https://github.com/aliromman/math/pull/118) · [Final campaign proof verification](https://github.com/aliromman/math/actions/runs/45976292032/job/140428729395)
 
-| Cutoff (UTC) | Verified resolutions | Numbered Erdős problems | Elapsed | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 27 November 2026, 06:28 | 1 | 0 | 44 min | 880,000 | 51,940,000 | 270,000 | 1,150,000 | 53,090,000 |
-| 27 November 2026, 07:34 | 2 | 0 | 1 h 50 min | 1,660,000 | 172,790,000 | 690,000 | 2,340,000 | 175,130,000 |
-| 27 November 2026, 07:59 | 3 | 0 | 2 h 15 min | 2,160,000 | 216,990,000 | 830,000 | 2,990,000 | 219,980,000 |
-| 27 November 2026, 09:19 | 4 | 0 | 3 h 36 min | 3,590,000 | 344,090,000 | 1,320,000 | 4,910,000 | 349,000,000 |
-| 27 November 2026, 09:48 | 5 | 0 | 4 h 05 min | 3,960,000 | 393,170,000 | 1,450,000 | 5,410,000 | 398,580,000 |
-
 The campaign has verified all five target resolutions. None has a numbered
 Erdős problem ID. The five drafts add 75 distinct Lean modules. Drafts 117
-and 118 share ten identical modules. Each row gives cumulative figures
-through the corresponding proof check, including concurrent investigations.
-Each total counts each participant once and is rounded independently. The 99
-mathematical PRs catalogued at v1.0.0 predate these drafts.
-
-The research total adds the unrounded records for the four campaigns with
-comparable usage counters. The second row also includes the recorded review
-and merging work through the v1.0.0 collection audit. Usage for PRs 1–9 is
-unavailable.
-
-| Recorded work through the final proof check | Working wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Four research campaigns | 14 h 54 min | 20,560,000 | 1,811,120,000 | 6,520,000 | 27,080,000 | 1,838,200,000 |
-| Research and recorded repository maintenance | 21 h 32 min | 23,380,000 | 2,134,440,000 | 7,390,000 | 30,770,000 | 2,165,210,000 |
-
-The investigation of Billey, Fahrbach and Talmage’s separate last-real-root
-conjecture recovered a previous proof. Work on the Erdős–Nešetřil question
-about monochromatic triangles reached a graph decomposition whose required
-structural theorem remains unformalized here. Both investigations are outside
-the five.
-[Separate last-real-root proof](https://github.com/Aurantium-47/peak-polynomial-last-real-root) · [Erdős, Problem 8](https://www.renyi.hu/~p_erdos/1984-11.pdf#page=7)
-
-## What the 99 mathematical PRs settled
-
-At the v1.0.0 cutoff, counting one primary target per PR and listing the three catalogue extensions
-separately gives **80 distinct conjectures settled, 44 proved and 36
-disproved**. Another 13 PRs answer published questions or problems. One
-corrects a heuristic. The 97 Lean-verified result notes include the three
-extensions. The other two notes report partial investigations.
-
-| Primary contribution | Before the campaigns | First | Second | Third | All PRs |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Conjecture proved | 3 | 2 | 26 | 13 | 44 |
-| Conjecture disproved | 2 | 7 | 14 | 13 | 36 |
-| Other published question or problem answered | 0 | 1 | 9 | 3 | 13 |
-| Published heuristic corrected | 0 | 0 | 0 | 1 | 1 |
-| Extension of an earlier counterexample | 0 | 0 | 3 | 0 | 3 |
-| Partial investigation | 2 | 0 | 0 | 0 | 2 |
-| **Mathematical PRs** | **7** | **10** | **52** | **30** | **99** |
-| **Of these, in the historical registers** | **0** | **10** | **50** | **30** | **90** |
-
-The nine outside the registers are five earlier resolutions (PRs 1–4 and 7),
-two partial investigations (6 and 9), and two extensions (36 and 48).
-The 90 registered entries comprise 75 primary conjectures, 13 other question
-or problem entries, the balanced-word extension (49), and the correction to
-the Aldous–Fill hitting-time heuristic in Example 7.22 (102).
-[Aldous and Fill, Example 7.22](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch7.S2.html)
-
-The 13 question or problem entries are PRs 12, 22, 24, 30, 40, 45, 47, 50,
-53, 56, 81, 90, and 93. For example, PR 81 determines the sharp area ratio
-asked for in Erdős–Purdy–Straus Problem 3.4. PR 71 counts among the 44
-proofs because Tan, Wu and Hon explicitly conjectured the order of the
-periodicity threshold in Problem 1. [Erdős, Purdy and Straus, p. 52](https://users.renyi.hu/~p_erdos/1982-09.pdf#page=8)
-· [Tan, Wu and Hon, §5, p. 1403](https://doi.org/10.1016/j.disc.2016.09.034)
-
-### Partial results and extensions
-
-| PR | Status | What the work establishes |
-| --- | --- | --- |
-| [6](../conjectures/StanleyTreeCSF/README.md) | Partial | A two-site branch-exchange argument and a search of 111,144 trees in a three-site family. Stanley’s question for all trees remains open. |
-| [9](../conjectures/ErdosSzekeres/README.md) | Partial | No 33-point set in general position without a convex heptagon can contain the order type of one specified 27-point set or of any of the 496 two-point deletions of the classical 32-point construction. The general 33-point question remains open. |
-| [36](../conjectures/GatzweilerKrattenthalerShift/README.md) | Extension | CoPEER had already disproved Gatzweiler–Krattenthaler Conjecture 4. This PR gives an infinite family using four factors. [Earlier counterexample](https://github.com/qqliu/CoPEER/blob/105523fdaf018b62eaf2883347724dfe79935611/mathematics/discoveries/entries/number-theory/fake-gaussian-positivity-counterexample.md) |
-| [48](../conjectures/BaranyFurediCover/README.md) | Extension | Bárány and Füredi’s own polygon already exceeds their proposed covering bound. This PR proves the sharp ratio of 3/2 for lattice squares and constructs counterexamples of arbitrarily large lattice diameter. [Original paper, §3](https://www.renyi.hu/~barany/cikkek/84.pdf#page=5) |
-| [49](../conjectures/BraunerBalancedWords/README.md) | Extension and disproof of a finiteness prediction | Restivo and Rosone printed a period-16 word. This PR shows that it lies outside the permitted expansions, so it already violates the later four-letter bound of 15. The PR also gives an infinite family with unbounded least periods. [Restivo and Rosone, p. 144](https://www.numdam.org/item/10.1051/ita/2011116.pdf#page=14) · [Brauner et al., abstract and Conjecture 4.1](https://orbi.uliege.be/bitstream/2268/230109/1/Balanced%20words%20Dec%202018.pdf) |
-
-PR 49 explains the difference between **80 and 81**. One earlier word suffices
-to violate the numerical bound. It leaves open whether there are only
-finitely many four-letter exceptions. Counting the PR for its disproof of that
-published prediction gives **81 primary conjectural resolutions**. It still
-contributes only one PR to the 99. Including every conjecture in the three
-extension rows gives 83 distinct primary conjectures with a proof or
-counterexample in the collection.
-
-### Credit and counting conventions
-
-The later publication audit identified an earlier complete answer to the
-primary question in PR 93, including the same witness and coefficient.
-The records establish which statements the repository proves. Several
-other entries use earlier work directly. [Earlier 13-gon solutions](../conjectures/PolygonEhrhart/README.md)
-
-- In PR 16, Panaitopol’s nine-prime example already implies that Sun’s conjecture fails for small positive exponents. The PR gives an explicit exponent of 1/2000 and an exact certificate. [Panaitopol, p. 54](https://nntdm.net/papers/nntdm-05/NNTDM-05-2-52-54.pdf#page=3) · [Result](../conjectures/SunPrimePowers/README.md)
-- Published examples or counts also supply part of the obstruction in PRs 7, 22, 28, and 68. The respective contributions include a quadratic tree-size bound, a transfer of Fano-plane counts to Narayana sums, a classification of the extremal sets modulo 17, and an exact comparison with the wheel. [Restricted trees](../conjectures/RestrictedUMinimum/README.md) · [Narayana sums](../conjectures/DefantNarayana/README.md) · [Restricted sumsets](../conjectures/BajnokRestrictedInverse/README.md) · [Wheel matchings](../conjectures/WheelMatchings/README.md)
-- In PR 76, Wang’s path example already contradicts the universal reading. The PR adds a nonpath example and proves that every maximizer extends to one containing a leaf. In PR 83, path formulas of Cox, Meger and Messinger already give a counterexample. The PR constructs trees with an arbitrarily large gap. In PR 88, the authors’ own factorization gives an even-index counterexample. The PR supplies an odd squarefree one. [Wang](../conjectures/WangLocalDensity/README.md) · [Tree domination](../conjectures/EternalTreeDomination/README.md) · [Fekete polynomials](../conjectures/FeketeEquidistribution/README.md)
-- An earlier assertion can lack a proof. In PR 13, Burstein and Mansour asserted the packing value. The journal paper with Hästö left the upper bound open for larger alphabets. PR 13 proves it. In PR 61, Wötzel withdrew an attempted Sidon-system proof. The PR proves the extremal asymptotic. [Packing density](../conjectures/WordPacking121/README.md) · [Wötzel’s withdrawal](https://arxiv.org/abs/2211.14011) · [Sidon systems](../conjectures/SidonSetSystems/README.md)
-- Some proofs use a known identity, special case, or construction. PR 70 uses Ulas’s quadratic identity to prove positivity. In PR 79, Adell, Anoz and Lekuona had established the small-mean formula and implied the mean-one limit. The PR proves the exact mean-one formula for every sample size. PR 90 credits Bellec and Fritz and Will Sawin for the digit construction and proves that no atomless die attains the upper bound. [Stern polynomials](../conjectures/UlasStern/README.md) · [Poisson approximation](../conjectures/PoissonApproximation/README.md) · [Dice](../conjectures/BellecFritzDice/README.md)
-
-One counterexample settles a universal assertion. Thus PR 51 disproves
-part (b) of the fence-rowmotion conjecture. The count credits that part
-once, including its later equivalent formulations. [Fence rowmotion](../conjectures/FenceRowmotion/README.md)
-
-PR 22 answers the generalized-permutohedron part of Defant’s Question 6.1.
-The nestohedron question remains separate. PR 24 answers two numbered questions with one
-gapset. PR 75 refutes Straus’s Conjecture 1 and the one-shared-side case of
-Conjecture 2 with one quadrilateral. PR 80 proves Conjecture 13 and also
-answers Question 15. Each contributes one primary entry. Conversely, Liu’s
-three Walker inequalities in PRs 2–4 are separately stated conjectures and
-count three times. [Defant](../conjectures/DefantNarayana/README.md) · [Buchweitz sets](../conjectures/BuchweitzGapset/README.md) · [Straus](../conjectures/StrausBoundaryPolygon/README.md) · [Lucky spots](../conjectures/LuckySpots/README.md) · [Liu, equations 7.3–7.5](https://www.aimspress.com/fileOther/PDF/Math/math-05-06-428.pdf#page=15)
-
-## Time and token consumption
-
-| Campaign | Registered PRs | Working wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First | 10 | 35 min | 1,070,000 | 65,540,000 | 220,000 | 1,280,000 | 66,830,000 |
-| Second | 50 | 6 h 42 min | 9,970,000 | 887,170,000 | 3,220,000 | 13,190,000 | 900,360,000 |
-| Third | 30 | 3 h 32 min | 5,560,000 | 465,250,000 | 1,630,000 | 7,190,000 | 472,440,000 |
-| **Research subtotal** | **90** | **10 h 49 min** | **16,600,000** | **1,417,960,000** | **5,070,000** | **21,670,000** | **1,439,620,000** |
-
-Early work on PRs 1–9 has no comparable team usage total.
-Each campaign counts the primary researcher and contributing agents once.
-Concurrent agents share the wall clock. The second campaign spanned 12 h
-15 min including a service pause of 5 h 32 min. The working clock ends at
-the final hosted check. Token counters extend through each campaign's final
-accounting. The cumulative figures use the unrounded counters and durations.
-Each displayed figure is rounded independently. Output includes reasoning.
-The service goal meter overlaps these counters and contributes no extra tokens.
-
-The first campaign covered PRs 10–19. The second covered PRs 20–72, excluding
-catalogue PR 26 and the two extensions in PRs 36 and 48. The third covered
-PRs 73–102. Revisions of a result within the same PR count once. These figures
-measure research. They exclude later maintenance and merging.
-
-## Repository maintenance
-
-The review of the 100 original pull requests started on 26 November 2026 at
-21:33 UTC. The accounting cutoff is 27 November 2026 at 04:11 UTC, when the
-final GitHub audit passed on `48a7ea3031586a4d86e6190c38c4907b3e6df96a`.
-GitHub and a separate clean local checkout each built and replayed all 609 Lean
-modules. Each audit checked 13,468 declarations and confirmed 266 exact axiom
-expectations. [Final verification on GitHub](https://github.com/aliromman/math/actions/runs/45933034353/job/140289803494)
-
-| Recorded work | Wall time | Uncached input | Cached input | Output | Total excluding cache | Total including cache |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Review and merging | 6 h 38 min | 2,820,000 | 323,320,000 | 870,000 | 3,690,000 | 327,010,000 |
-| **Combined recorded work** | **17 h 27 min** | **19,420,000** | **1,741,270,000** | **5,940,000** | **25,360,000** | **1,766,630,000** |
-
-The combined row adds the review to the three research campaigns above. The
-review counts the primary session and each of the three reviewers once. Wall
-time includes waits for protected CI. The total excluding cache adds uncached
-input and output. The total including cache also adds cached input once.
-Totals use unrounded values, with time shown to the nearest minute and tokens
-to the nearest 10,000. [Accounting record in PR #102](https://github.com/aliromman/math/pull/102)
+and 118 share ten identical modules.
 
 ## Earlier work
 

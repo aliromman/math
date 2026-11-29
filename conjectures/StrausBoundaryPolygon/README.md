@@ -1,4 +1,4 @@
-# Disproof of the quadrilateral case of Straus’s Conjecture 1 on largest inscribed polygons with a boundary side
+# Disproof of the quadrilateral case of Straus’s Conjecture 1
 
 The largest quadrilateral in the convex nonagon below occupies exactly two-thirds of its area. In a regular heptagon, an inscribed quadrilateral occupies more than two-thirds. This disproves Conjecture 1 of E. G. Straus (1978), already for four vertices. [Original paper, p. 309](https://page-one.springer.com/pdf/preview/10.1007/BFb0062546#page=2)
 

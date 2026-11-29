@@ -1,6 +1,6 @@
-# Disproof of the universal reading of Wang’s Conjecture 20 on leaves in local-density maximizers
+# Proof of the leaf-extension theorem for Wang’s local-density maximizers
 
-Join two three-leaf stars by a path with nine internal vertices. In this 17-vertex tree, the middle vertex alone has the greatest possible local subtree density, **31/52**. It has degree two. Wang’s Example 18 already implies a leafless maximizer in a path, where every proper subtree ties. The double broom disproves the universal reading of Conjecture 20 in the nonpath setting of the paper’s computational evidence through 15 vertices. [Original conjecture and Example 18](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i1p60/pdf/#page=19)
+Every proper subtree of a finite tree lies in a proper subtree of at least the same local density that contains a leaf. In particular, every local-density maximizer extends to one containing a leaf. Wang’s Example 18 already gives a leafless maximizer on a path, so that example already contradicts a universal reading of Conjecture 20. The 17-vertex double broom below is a nonpath illustration: its middle vertex has local density **31/52** and degree two. [Original conjecture and Example 18](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i1p60/pdf/#page=19)
 
 For a proper nonempty subtree $S$, choose a subtree $U$ that contains $S$ uniformly from all such subtrees. Wang’s local density is
 

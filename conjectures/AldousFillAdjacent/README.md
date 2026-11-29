@@ -1,4 +1,4 @@
-# Correction to the Aldous–Fill hitting-time heuristic for random cyclic adjacent transpositions (Example 7.22)
+# Proof of a corrected form of Aldous and Fill’s Example 7.22
 
 Place $m$ cards on a circle. At each step, choose uniformly among a hold and the $m$ swaps of neighboring cards. Start with a uniform random deck and choose an independent uniform target. The mean time $\tau_m$ to reach the target satisfies
 

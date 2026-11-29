@@ -1,4 +1,4 @@
-# Infinite four-letter counterexamples to Brauner et al.’s Conjecture 4.1 on balanced words
+# Proof of an infinite four-letter family for Brauner et al.’s Conjecture 4.1
 
 For each $k\ge2$, repeat $\mathtt C(\mathtt{AB})^{k-1}\mathtt D(\mathtt{AB})^k$. These balanced words all escape binary congruence expansion. Their distinct least periods $4k$ give infinitely many different words, even up to translation. This refutes the fixed-alphabet finiteness prediction of Brauner, Crama, Delaporte, Jost and Libralesso. [Author manuscript, abstract](https://orbi.uliege.be/bitstream/2268/230109/1/Balanced%20words%20Dec%202018.pdf)
 
