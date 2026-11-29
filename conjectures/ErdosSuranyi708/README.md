@@ -24,13 +24,9 @@ The function $g(n)$ is the least budget that works for every input of size $n$ a
 
 ## The finite part of the sieve
 
-The sieve is inductive except for the last cofactor, where the cutoff prime $y$ satisfies $L/3<y\le L$. That case is a comparison of prime counts.
+The last step compares an interval of length $L$ with the primes and twice-primes above a cutoff $y>L/3$. Lean checks the small cases for $L<2000$ and 456 rectangles for $2000\le L<9216$.
 
-- Every cutoff with $L<2000$ is decided directly.
-- For $2000\le L<9{,}000{,}000$ a finite grid of lengths and cutoff rectangles is checked in the kernel. The certificate uses 197,614 endpoints and 2,529 ranges. Above 1201 it counts integers coprime to the primorial through 1201, which includes every larger prime.
-- For $L\ge 9{,}000{,}000$ a Chebyshev kernel of modulus 180 supplies the bound. Its constant meets the supporting line for the geometric weights at this threshold.
-
-The finite range is the part of the last-cofactor estimate that the explicit kernel constant does not reach. It is not a search over input sets. [Sieve note](PointwiseSieve.md) · [Grid](Pointwise/MediumSamples.lean) · [Large range](Pointwise/LargeEndpoint.lean)
+For $L\ge9216$, the comparison follows from inequalities that hold for every interval. Up to nine million, the proof keeps the weight from powers of two when counting multiples of odd primes. The factorization of $L!$ bounds the small-prime exponents and the large primes together. Three quadratic inequalities finish this range. Above it, the Chebyshev and reciprocal-prime estimates apply. For the reciprocal estimate, Lean tests prime candidates through 8192 and bounds the rest of a fixed sum by counting 56 blocks. [Sieve argument](PointwiseSieve.md) · [Finite grid](Pointwise/MediumSamples.lean) · [Uniform comparison](Pointwise/MiddleEndpoint.lean)
 
 ## Verification
 

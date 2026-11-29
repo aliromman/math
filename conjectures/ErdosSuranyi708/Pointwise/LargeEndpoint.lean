@@ -110,10 +110,10 @@ private theorem upper_count {n m : ℕ} (hm : m ≤ n) :
   rw [he,card_sdiff_of_subset (Nat.primesLE_mono hm),Nat.primesLE_card_eq_primeCounting,
     Nat.primesLE_card_eq_primeCounting]
 
-private theorem base_source {L : ℕ} (hL : 9000000 ≤ L) :
+theorem source_kernel {L : ℕ} (hL : 180 ≤ L) :
     ((((L.primeCounting-(L/3).primeCounting:ℕ):ℝ) +
      (((L/2).primeCounting-(L/3).primeCounting:ℕ):ℝ)/2) *
-      log ((L/3:ℕ):ℝ)) ≤ 0.866*L := by
+      log ((L/3:ℕ):ℝ)) ≤ (173/200)*(L:ℝ)+(29/2)*(1+log L) := by
   let n := L/3
   let A := L.primesLE.filter (n<·)
   let z := log (n:ℝ)
@@ -141,7 +141,7 @@ private theorem base_source {L : ℕ} (hL : 9000000 ≤ L) :
     _ = ∑ p∈A, f p*z := by rw [←sum_mul,es]
     _ ≤ ∑ p∈A, f p*log p := sum_le_sum fun p h ↦
       mul_le_mul_of_nonneg_left (hlog p h) (hweight p)
-    _ ≤ _ := (weighted_large_primes (by omega : 180 ≤ L)).trans (entropy_error hL)
+    _ ≤ _ := weighted_large_primes hL
 
 /-- Removing each prime between the two cutoffs decreases the rough source
 by at least one. The factor for the prime 2 is exact. -/
@@ -165,7 +165,7 @@ theorem source_and_primes {L y : ℕ} (hL : 9000000 ≤ L) (hy : y ≤ L) (hy' :
     Nat.cast_le.mpr (Nat.sub_le_sub_left pe _)
   have hab : (((L/2).primeCounting-n.primeCounting:ℕ):ℝ) ≤ ((L.primeCounting-n.primeCounting:ℕ):ℝ) :=
     Nat.cast_le.mpr (Nat.sub_le_sub_right (Nat.monotone_primeCounting (Nat.div_le_self ..)) _)
-  have hh := base_source hL
+  have hh := (source_kernel (L:=L) (by omega)).trans (entropy_error hL)
   change (((L.primeCounting-n.primeCounting:ℕ):ℝ)+_/2)*z ≤ _ at hh
   by_cases hs : 2∈S
   · simp only [hs,ite_true,zero_div,add_zero,mul_one]
@@ -186,7 +186,7 @@ end ErdosSuranyi708.GeometricSieve
 namespace ErdosSuranyi708.GeometricSieve
 open Finset
 
-private theorem valuation_budget_le {p : ℕ} (hp : p.Prime) (L : ℕ) :
+theorem valuation_budget_le {p : ℕ} (hp : p.Prime) (L : ℕ) :
     (L.factorial.factorization p : ℝ) ≤ L * (1/((p:ℝ)-1)) := by
   have h₁ := Nat.factorization_factorial_le_div_pred hp L
   have h₂ := Nat.div_mul_le_self L (p-1)

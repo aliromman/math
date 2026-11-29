@@ -20,7 +20,7 @@ open Finset Real
 noncomputable def primeLogMoment (n : ℕ) : ℝ :=
   ∑ p ∈ n.primesLE, log p / ((p:ℝ)-1)
 
-private lemma small_error {p n : ℕ} (hp : p.Prime) (hn : 0<n) :
+theorem factorial_digit_error {p n : ℕ} (hp : p.Prime) (hn : 0<n) :
     (n:ℝ) / (p-1) * log p ≤ n.factorial.factorization p * log p + log p + log n := by
   have hdigs : ∀ l : List ℕ, (∀ z∈l, z<p) → l.sum ≤ (p-1) * l.length := by
     intro l
@@ -73,7 +73,7 @@ private lemma large_error {p n : ℕ} (hp : p.Prime) (hpn : p≤n) :
   simp only [div_eq_mul_inv,one_mul] at he hb ⊢
   linarith only [he,hb]
 
-private lemma factorial_log_sum (n : ℕ) :
+theorem factorial_log_sum (n : ℕ) :
     ∑ p∈n.primesLE, (n.factorial.factorization p : ℝ)*log p = log (n.factorial:ℝ) := by
   have hh : n.primesLE = n.factorial.primeFactors := by
     ext p
@@ -136,7 +136,7 @@ private lemma prime_errors {k n : ℕ} (hk : 0<k) (hkn : k≤n) :
     obtain ⟨hpn,hp'⟩ := Nat.mem_primesLE.mp hp
     by_cases hh : p≤k
     · simp only [hh,ite_true]
-      have hx := small_error hp' (hk.trans_le hkn)
+      have hx := factorial_digit_error hp' (hk.trans_le hkn)
       simp only [div_eq_mul_inv,mul_assoc,mul_comm] at hx ⊢
       exact hx
     · simp only [hh,ite_false,c]
@@ -202,8 +202,8 @@ open Finset Real
 private def scale := 100000000
 private def modulus := 4014476939333036189094441199026045136645885247730
 private theorem modulus_eq : modulus = primorial 127 := by decide +kernel
-private def numerator (n : ℕ) := 128 - (n^8).log2
-private def term (n : ℕ) := numerator n * scale / (128 * (n-1)) + 1
+private def numerator (n : ℕ) := 1024 - (n^64).log2
+private def term (n : ℕ) := numerator n * scale / (1024 * (n-1)) + 1
 private def upper (n : ℕ) : ℕ :=
   if n ≤ 127 then (if n.Prime then term n else 0)
   else if n.Coprime modulus then term n else 0
@@ -218,50 +218,159 @@ private theorem block_sum (f : ℕ → ℕ) (b k : ℕ) :
   | zero => simp [block]
   | succ k ih => simp [block, pow_succ, Nat.mul_two, sum_range_add, ih, Nat.add_assoc]
 
+private def roughSet (w n : ℕ) := (Ioc 0 n).filter (Nat.Coprime · w)
+
+private theorem roughSet_mono (w : ℕ) : Monotone (roughSet w) :=
+  fun _ _ h ↦ filter_subset_filter _ (Ioc_subset_Ioc_right h)
+
+private lemma roughSet_step {p w : ℕ} (hp : p.Prime) (hw : p.Coprime w) (n : ℕ) :
+    (roughSet (p*w) n).card = (roughSet w n).card - (roughSet w (n/p)).card := by
+  let D := (roughSet w n).filter (p ∣ ·)
+  have hd : D = (roughSet w (n/p)).image (p*·) := by
+    ext t
+    constructor
+    · intro ht
+      obtain ⟨hs,j,rfl⟩ := mem_filter.mp ht
+      obtain ⟨hi,hj⟩ := mem_filter.mp hs
+      have h := mem_Ioc.mp hi
+      refine mem_image.mpr ⟨j,mem_filter.mpr ⟨mem_Ioc.mpr ⟨?_,?_⟩,
+        (Nat.coprime_mul_iff_left.mp hj).2⟩,rfl⟩
+      · by_contra! e; simp [Nat.eq_zero_of_le_zero e] at h
+      · exact (Nat.le_div_iff_mul_le hp.pos).mpr (by simpa [Nat.mul_comm] using h.2)
+    · intro ht
+      obtain ⟨j,hj,rfl⟩ := mem_image.mp ht
+      obtain ⟨hj,hc⟩ := mem_filter.mp hj
+      obtain ⟨hj,hn⟩ := mem_Ioc.mp hj
+      exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.mul_pos hp.pos hj,
+        by simpa [Nat.mul_comm] using (Nat.le_div_iff_mul_le hp.pos).mp hn⟩,
+        Nat.coprime_mul_iff_left.mpr ⟨hw,hc⟩⟩,dvd_mul_right ..⟩
+  have he : roughSet (p*w) n = roughSet w n \ D := by
+    ext t
+    simp only [roughSet,D,mem_filter,mem_sdiff,Nat.coprime_mul_iff_right,
+      show t.Coprime p ↔ ¬p∣t from Nat.coprime_comm.trans hp.coprime_iff_not_dvd]
+    tauto
+  rw [he,card_sdiff_of_subset (show D ⊆ roughSet w n from filter_subset ..)]
+  rw [hd,card_image_of_injective]
+  exact fun _ _ h ↦ Nat.mul_left_cancel hp.pos h
+
+/-- Count the integers at most n that survive the listed prime divisors. -/
+private def sift : List ℕ → ℕ → ℕ
+  | [], n => n
+  | p::ps,n => sift ps n - sift ps (n/p)
+
+private def admissible : List ℕ → Bool
+  | [] => true
+  | p::ps => decide p.Prime && decide (p.Coprime ps.prod) && admissible ps
+
+private lemma sift_eq (ps : List ℕ) (h : admissible ps) (n : ℕ) :
+    sift ps n = (roughSet ps.prod n).card := by
+  induction ps generalizing n with
+  | nil => simp [sift,roughSet]
+  | cons p ps ih =>
+    obtain ⟨⟨hp,hc⟩,ht⟩ := (by simpa only [admissible,Bool.and_eq_true,decide_eq_true_eq] using h :
+      (p.Prime ∧ p.Coprime ps.prod) ∧ admissible ps)
+    simp only [sift,List.prod_cons,roughSet_step hp hc,ih ht]
+
+private def trialPrimes : List ℕ := [2,3,5,7,11,13,17,19,23,29,31]
+
+private lemma sift_interval {a b : ℕ} (ha : 31≤a) (hb : a≤b) :
+    (b.primesLE \ a.primesLE).card ≤ sift trialPrimes b - sift trialPrimes a := by
+  have hcert : admissible trialPrimes := by decide +kernel
+  rw [sift_eq _ hcert,sift_eq _ hcert, ←card_sdiff_of_subset (roughSet_mono _ hb)]
+  apply card_le_card
+  intro p hp
+  obtain ⟨hq,hn⟩ := mem_sdiff.mp hp
+  obtain ⟨hl,pp⟩ := Nat.mem_primesLE.mp hq
+  have hg : a<p := by by_contra! h; exact hn (Nat.mem_primesLE.mpr ⟨h,pp⟩)
+  have hc := (pp.coprime_factorial_of_lt (lt_of_le_of_lt ha hg)).of_dvd_right
+    (show trialPrimes.prod ∣ Nat.factorial 31 by decide +kernel)
+  exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨pp.pos,hl⟩,hc⟩,
+    fun h ↦ hg.not_ge (mem_Ioc.mp (mem_filter.mp h).1).2⟩
+
+private lemma term_antitone {u v : ℕ} (hu : 2≤u) (hv : u≤v) : term v ≤ term u := by
+  have hp : u^64 ≤ v^64 := Nat.pow_le_pow_left hv _
+  have hlog : (u^64).log2 ≤ (v^64).log2 := by
+    have h₁ : 2^((u^64).log2) ≤ u^64 := (Nat.le_log2 (pow_ne_zero 64 (by omega : u≠0))).mp le_rfl
+    exact (Nat.le_log2 (pow_ne_zero 64 (by omega : v≠0))).mpr (h₁.trans hp)
+  unfold term numerator
+  exact Nat.add_le_add_right (Nat.div_le_div (Nat.mul_le_mul_right _ (Nat.sub_le_sub_left hlog _))
+    (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right hv _)) (by omega)) _
+
+private lemma block_charge (a : ℕ) (ha : 31≤a) :
+    ∑ p∈(a+1024).primesLE \ a.primesLE, term p ≤
+      (sift trialPrimes (a+1024)-sift trialPrimes a)*term (a+1) := by
+  have h := sum_le_sum (s:=(a+1024).primesLE \ a.primesLE) (g:=fun _ ↦ term (a+1)) fun p hp ↦ by
+    obtain ⟨hl,hn⟩ := mem_sdiff.mp hp
+    have hgt : a<p := by by_contra! h; exact hn (Nat.mem_primesLE.mpr ⟨h,Nat.prime_of_mem_primesLE hl⟩)
+    exact term_antitone (by omega) hgt
+  rw [sum_const,nsmul_eq_mul] at h
+  exact h.trans (Nat.mul_le_mul_right _ (sift_interval ha (Nat.le_add_right ..)))
+
+private def tailBudget (a : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k+1 => let b := a+1024*k
+           tailBudget a k + (sift trialPrimes (b+1024)-sift trialPrimes b)*term (b+1)
+
+private theorem tail_correct (a k : ℕ) (ha : 31≤a) :
+    ∑p∈(a+1024*k).primesLE, term p ≤ (∑p∈a.primesLE,term p)+tailBudget a k := by
+  induction k with
+  | zero => simp only [Nat.mul_zero,Nat.add_zero,tailBudget,le_refl]
+  | succ k ih =>
+    let b := a+1024*k
+    have h := sum_sdiff (Nat.primesLE_mono (Nat.le_add_right b 1024)) (f:=term)
+    have hh := block_charge b (ha.trans (Nat.le_add_right ..))
+    have he : a+1024*(k+1) = b+1024 := by dsimp [b]; omega
+    rw [he]
+    calc
+      _ = _ := h.symm
+      _ ≤ _ := Nat.add_le_add hh ih
+      _ = _ := (Nat.add_comm _ (_ + _)).trans (Nat.add_assoc _ _ _)
+
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 0 in
-private theorem certificate : block upper 1 16 ≤ 250600000 := by decide +kernel
+private theorem certificate : block upper 1 13 + tailBudget 8192 56 ≤ 250600000 := by decide +kernel
 
 private theorem base_log : log (65536:ℝ) = 16*log 2 := by
   rw [show (65536:ℝ) = 2^16 by norm_num, Real.log_pow]
   norm_num
 
+private theorem upper_prime (p : ℕ) (hp : p.Prime) : upper p = term p := by
+  by_cases h : p ≤ 127
+  · simp [upper,h,hp]
+  · have hc : p.Coprime modulus := hp.coprime_iff_not_dvd.mpr (by rwa [modulus_eq, hp.dvd_primorial_iff])
+    simp [upper,h,hc]
+
 private theorem base_term (p : ℕ) (hp : p.Prime) (hle : p ≤ 65536) :
-    (1-log (p:ℝ)/log (65536:ℝ))/((p:ℝ)-1) ≤ (upper p:ℝ)/scale := by
-  have he : upper p = term p := by
-    by_cases h : p ≤ 127
-    · simp [upper,h,hp]
-    · have hc : p.Coprime modulus := hp.coprime_iff_not_dvd.mpr (by rwa [modulus_eq, hp.dvd_primorial_iff])
-      simp [upper,h,hc]
-  rw [he, base_log]
+    (1-log (p:ℝ)/log (65536:ℝ))/((p:ℝ)-1) ≤ (term p:ℝ)/scale := by
+  rw [base_log]
   have hp0 : (0:ℝ) < p := by exact_mod_cast hp.pos
   have hpm : (0:ℝ) < (p:ℝ)-1 := sub_pos.mpr (by exact_mod_cast hp.one_lt)
   have hp1 : 0 < p-1 := by have := hp.one_lt; omega
   have hl₂ : 0 < log (2:ℝ) := log_pos (by norm_num)
-  let j := (p^8).log2
-  have hlow : (2:ℕ)^j ≤ p^8 := (Nat.le_log2 (pow_ne_zero 8 hp.ne_zero)).mp le_rfl
-  have hpow : (2:ℝ)^j ≤ (p:ℝ)^8 := by exact_mod_cast hlow
+  let j := (p^64).log2
+  have hlow : (2:ℕ)^j ≤ p^64 := (Nat.le_log2 (pow_ne_zero 64 hp.ne_zero)).mp le_rfl
+  have hpow : (2:ℝ)^j ≤ (p:ℝ)^64 := by exact_mod_cast hlow
   have hj := log_le_log (by positivity) hpow
   rw [Real.log_pow, Real.log_pow] at hj
   norm_num1 at hj
   have hpmax := log_le_log hp0 (by exact_mod_cast hle : (p:ℝ) ≤ 65536)
   rw [base_log] at hpmax
-  have hjle : j ≤ 128 := by
-    exact_mod_cast (show (j:ℝ) ≤ 128 from (le_of_mul_le_mul_right (a := log (2:ℝ))
+  have hjle : j ≤ 1024 := by
+    exact_mod_cast (show (j:ℝ) ≤ 1024 from (le_of_mul_le_mul_right (a := log (2:ℝ))
       (by linarith only [hj,hpmax]) hl₂))
-  have hn : (numerator p : ℝ) = 128-j := by
-    change ((128-j:ℕ):ℝ) = _
+  have hn : (numerator p : ℝ) = 1024-j := by
+    change ((1024-j:ℕ):ℝ) = _
     rw [Nat.cast_sub hjle]
     norm_num
-  have hr : numerator p*scale ≤ term p*(128*(p-1)) := by
-    have hh := Nat.lt_mul_div_succ (numerator p*scale) (show 0 < 128*(p-1) by positivity)
+  have hr : numerator p*scale ≤ term p*(1024*(p-1)) := by
+    have hh := Nat.lt_mul_div_succ (numerator p*scale) (show 0 < 1024*(p-1) by positivity)
     unfold term
     simpa [Nat.mul_comm] using hh.le
-  have hr' : (numerator p : ℝ)*scale ≤ (term p:ℝ)*(128*((p:ℝ)-1)) := by
+  have hr' : (numerator p : ℝ)*scale ≤ (term p:ℝ)*(1024*((p:ℝ)-1)) := by
     have hc : ((p-1:ℕ):ℝ) = (p:ℝ)-1 := by rw [Nat.cast_sub hp.one_le]; norm_num
     simpa only [Nat.cast_mul, hc, Nat.cast_ofNat] using
-      (Nat.cast_le.mpr hr : ((numerator p*scale : ℕ):ℝ) ≤ ((term p*(128*(p-1)):ℕ):ℝ))
-  have hratio : (1-log (p:ℝ)/(16*log 2))*128 ≤ numerator p := by
+      (Nat.cast_le.mpr hr : ((numerator p*scale : ℕ):ℝ) ≤ ((term p*(1024*(p-1)):ℕ):ℝ))
+  have hratio : (1-log (p:ℝ)/(16*log 2))*1024 ≤ numerator p := by
     rw [hn]
     field_simp [hl₂.ne']
     linarith only [hj]
@@ -275,13 +384,16 @@ theorem reciprocal_base :
   have hs := sum_le_sum (s := Nat.primesLE 65536) (fun p hp ↦
     base_term p (Nat.prime_of_mem_primesLE hp) (Nat.le_of_mem_primesLE hp))
   rw [← sum_div] at hs
-  have hsub : Nat.primesLE 65536 ⊆ Ico 1 65537 := by
+  have hsub : Nat.primesLE 8192 ⊆ Ico 1 8193 := by
     intro p hp
     exact mem_Ico.mpr ⟨(Nat.prime_of_mem_primesLE hp).one_le, Nat.lt_succ_of_le (Nat.le_of_mem_primesLE hp)⟩
-  have hnum : (∑ p ∈ Nat.primesLE 65536, upper p) ≤ 250600000 := by
-    apply (sum_le_sum_of_subset hsub (f := upper)).trans
-    simpa [block_sum, sum_Ico_eq_sum_range, Nat.add_comm] using certificate
-  have hreal : (∑ p ∈ Nat.primesLE 65536, (upper p:ℝ)) ≤ 250600000 := by exact_mod_cast hnum
+  have hsmall : (∑p∈(8192:ℕ).primesLE,term p) ≤ block upper 1 13 := by
+    rw [sum_congr rfl (fun p hp ↦ (upper_prime p (Nat.prime_of_mem_primesLE hp)).symm)]
+    apply (sum_le_sum_of_subset (f:=upper) hsub).trans_eq
+    simp [block_sum, sum_Ico_eq_sum_range, Nat.add_comm]
+  have hnum : (∑p∈(65536:ℕ).primesLE,term p) ≤ 250600000 :=
+    (tail_correct 8192 56 (by decide)).trans ((Nat.add_le_add_right hsmall _).trans certificate)
+  have hreal : (∑ p ∈ Nat.primesLE 65536, (term p:ℝ)) ≤ 250600000 := by exact_mod_cast hnum
   exact hs.trans (by norm_num [scale]; linarith only [hreal])
 
 end ErdosSuranyi708.GeometricSieve
