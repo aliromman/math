@@ -2,6 +2,7 @@ module
 
 public import conjectures.BajnokRestrictedMinimum.Pairs
 public import conjectures.BajnokRestrictedMinimum.Witness
+import Mathlib.Tactic.FinCases
 
 @[expose] public section
 namespace BajnokRestrictedMinimum
@@ -26,7 +27,16 @@ private instance (C : Finset (ZMod 12)) : Decidable (capBound C) := by
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
-private theorem cap_bound : ∀ C : Finset (ZMod 12), capBound C := by decide +kernel
+private theorem cap_bound (C : Finset (ZMod 12)) : capBound C := by
+  -- Fix four residues so each kernel check covers 256 subsets.
+  let block : Finset (ZMod 12) := {0, 1, 2, 3}
+  have check (D) (hD : D ∈ block.powerset) :
+      ∀ E : (univ \ block).powerset, capBound (E.val ∪ D) := by
+    dsimp only [block] at hD ⊢
+    fin_cases hD <;> decide +kernel
+  rw [← sdiff_union_inter C block]
+  exact check _ (mem_powerset.mpr inter_subset_right)
+    ⟨_, mem_powerset.mpr (sdiff_subset_sdiff_left block (subset_univ C))⟩
 
 private theorem seven_criterion {r q : ℕ} (hr : 0<r) (hq : 2*r<q) :
     24*r+10 < prediction (12*q) (12*r+7) ↔
