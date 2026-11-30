@@ -3,3 +3,33 @@ BajnokRestrictedMinimum.witness_card propext Quot.sound
 BajnokRestrictedMinimum.restricted_card propext Classical.choice Quot.sound
 BajnokRestrictedMinimum.ordinary_lower propext Classical.choice Quot.sound
 BajnokRestrictedMinimum.conjecture_false propext Classical.choice Quot.sound
+statement BajnokRestrictedMinimum.HalfSetFamily propext Classical.choice Quot.sound
+statement BajnokRestrictedMinimum.LiftClassification propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.restricted_stack propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.restricted_stack_wrap propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.exists_stack_lt_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.restrictedMinimum_stack_le propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.ordinary_ge_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.restricted_halfSet propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.halfSetFamily propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.winningLift_witness propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.winningLift_counts propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.liftClassification propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.input_sizes_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.unbounded_family propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.rough_family propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.seven_minimum propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.seven_minimizers propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.twelve_cap_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.original_stack propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.nineteen_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.nineteen_ordinary propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.prime_square_family propext Classical.choice Quot.sound
+statement BajnokRestrictedMinimum.HalfCapClassification propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.modulus_lower propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.first_lift propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.half_cap_lower propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.half_cap_two_power propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.half_cap_iff propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.halfCaps_iff_winningLift propext Classical.choice Quot.sound
+BajnokRestrictedMinimum.halfCapClassification propext Classical.choice Quot.sound

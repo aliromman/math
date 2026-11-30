@@ -16,7 +16,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | --- | --- | --- |
 | [Proof of Ascoli et al.’s Conjecture 1.6 on product-dominant subsets of generalized dihedral groups](conjectures/AscoliDihedralDominance/README.md) | [#52](https://github.com/aliromman/math/pull/52) | Proved |
 | [Disproof of Bajnok’s Conjecture 7 on extremizers for restricted sumsets in finite abelian groups](conjectures/BajnokRestrictedInverse/README.md) | [#28](https://github.com/aliromman/math/pull/28) | Disproved |
-| [Disproof of Bajnok’s Conjecture 9 on the minimum size of restricted double sumsets in cyclic groups](conjectures/BajnokRestrictedMinimum/README.md) | [#115](https://github.com/aliromman/math/pull/115) | Disproved |
+| [Disproof of Bajnok’s Conjecture 9 on the minimum size of restricted double sumsets in cyclic groups](conjectures/BajnokRestrictedMinimum/README.md) · [Counterexample families](conjectures/BajnokRestrictedMinimum/Families.md) | [#115](https://github.com/aliromman/math/pull/115) | Disproved |
 | [Proof of Cilleruelo, Serra and Wötzel’s conjecture on the maximum size of Sidon set systems](conjectures/SidonSetSystems/README.md) | [#61](https://github.com/aliromman/math/pull/61) | Proved |
 | [Proof of Conlon, Fox and Pham’s Conjecture 10 on the logarithmic density of monochromatic subset sums](conjectures/CFPLogDensity/README.md) | [#59](https://github.com/aliromman/math/pull/59) | Proved |
 | [Proof of Lazarev, Miller and O’Bryant’s Conjecture 8.1 on the first present sum](conjectures/MissingSumFringes/First/README.md) | [#66](https://github.com/aliromman/math/pull/66) | Proved |
