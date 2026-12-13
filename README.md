@@ -4,7 +4,7 @@ This collection records proofs, counterexamples, and partial investigations of q
 
 Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zenodo.24577194](https://doi.org/10.5281/zenodo.24577194)
 
-104 merged notes: 102 with a Lean-verified result and 2 partial investigations. [Source audit](research/audit.md) · [Research ledger](research/ledger.md) · [Publication notes](research/publication.md) · [Verification](#verification)
+The 105 merged results include 103 with Lean proofs and 2 partial investigations. [Source audit](research/audit.md) · [Research ledger](research/ledger.md) · [Publication notes](research/publication.md) · [Verification](#verification)
 
 ## Results
 
@@ -32,6 +32,7 @@ Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zen
 | --- | --- | --- |
 | [Proof of Bagchi and Zhou-Zheng’s Conjecture 12 on sporadic shifts without triangular Diophantine pairs](conjectures/TriangularSporadic/README.md) | [#23](https://github.com/aliromman/math/pull/23) | Proved |
 | [Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11](conjectures/FeketeEquidistribution/README.md) | [#88](https://github.com/aliromman/math/pull/88) | Extension |
+| [Proof of Erdős Problem 708](conjectures/ErdosSuranyi708/README.md) | [#120](https://github.com/aliromman/math/pull/120) | Proved |
 | [Proof of the Evans–Veselov–Winn Factor 4 Conjecture for Markov polynomials](conjectures/MarkovFactorFour/README.md) | [#85](https://github.com/aliromman/math/pull/85) | Proved |
 | [Proof of the Evans–Veselov–Winn Location of 4 conjecture for Markov polynomials](conjectures/MarkovNearestFour/README.md) | [#86](https://github.com/aliromman/math/pull/86) | Proved |
 | [Proof of a four-factor family for Gatzweiler and Krattenthaler’s Conjecture 4](conjectures/GatzweilerKrattenthalerShift/README.md) | [#36](https://github.com/aliromman/math/pull/36) | Extension |
@@ -190,7 +191,7 @@ The first command downloads cached build files for the pinned Mathlib release. T
 
 On pull requests, CI compares the tested merge commit with its first parent. It rebuilds changed research modules and their transitive importers, replays their proofs, and checks the full axiom contract in each affected directory. Edits to documentation alone pass after the verifier checks whether research sources use the changed files. Changes to the toolchain, dependencies, or verifier require a full check. Select **Run workflow** in the Lean workflow to audit the entire revision. To reproduce a pull request check locally, run `python3 scripts/verify.py --base BASE --fetch-cache`, where `BASE` is the tested base commit.
 
-Each research directory with Lean sources has an `axioms` file. Each result entry gives the qualified theorem name and its exact transitive axioms. The permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`. The marker `statement` registers the Lean definition of an open question. The research notes give the commands for their individual proofs and searches.
+Each research directory with Lean sources has an `axioms` file. Each result entry gives the qualified theorem name and its exact transitive axioms. The permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`. The marker `statement` registers the Lean definition of an open question.
 
 © 2026 Ali Romman · [Apache License 2.0](LICENSE) · [Cite this project](CITATION.cff) · [All pull requests][pulls]
 
