@@ -1,32 +1,32 @@
 # Proof of Bagchi and Zhou-Zheng’s Conjecture 12 on sporadic shifts without triangular Diophantine pairs
 
-For every nonnegative integer $k$, no two positive triangular numbers have a product that becomes a square upon adding
+**Abstract.** The shifts $2\cdot7^{6k+2}$, for $k\ge0$, are all $8$ modulo $9$. None turns the product of two distinct positive triangular numbers into a square. The obstruction comes from reducing modulo $8$ after restricting the odd prime factors of the triangular numbers.
 
-$$n_k=2\cdot 7^{6k+2}.$$
+## The question
 
-These integers begin with $98$ and $11{,}529{,}602$. Each is $8$ modulo $9$. This proves Conjecture 12 of Sounak Bagchi and Christian Zhou-Zheng. They had ruled out all $n$ that are $2$ or $5$ modulo $9$ and asked whether infinitely many exceptions occur outside those classes. [Original conjecture, §3.1](https://arxiv.org/html/2608.27697v1#S3.SS1)
+Write $T_a=a(a+1)/2$. An integer $n$ admits a triangular Diophantine pair if there are positive integers $a,b$ with $T_a\ne T_b$ and an integer $c$ such that
+
+$$
+T_aT_b+n=c^2.
+$$
+
+Bliznac Trebješanin [2, Theorem 6] excludes the classes $2$ and $5$ modulo $9$. Individual exceptions occur in other classes [2, Proposition 7]. Bagchi and Zhou-Zheng [1, Conjecture 12] ask whether infinitely many exceptions lie outside the two excluded classes.
+
+**Theorem.** No shift $2\cdot7^{2j}$ with $j\ge0$ admits a triangular Diophantine pair. In particular, infinitely many positive exceptions lie in the single class $8$ modulo $9$.
 
 ## Proof
 
-Write $T_a=a(a+1)/2$. Suppose that $T_aT_b+2\cdot7^{2j}=c^2$. If an odd prime $p$ divides either triangular number, then $c^2\equiv 2(7^j)^2\pmod p$. For $p\ne7$, division by $(7^j)^2$ shows that $2$ is a square modulo $p$. The supplementary law of quadratic reciprocity gives $p\equiv 1$ or $7\pmod 8$. The same conclusion holds for $p=7$. It follows by multiplication that every odd divisor of either triangular number is $1$ or $7$ modulo $8$.
+Suppose $T_aT_b+2(7^j)^2=c^2$. Let $p$ be an odd prime dividing either triangular number. If $p\ne7$, reduction modulo $p$ shows that $(c/7^j)^2=2$ in the field of $p$ elements. By the supplementary law for $2$, we have $p\equiv\pm1\pmod8$. The exceptional prime $7$ already satisfies this congruence. This is the prime restriction of [2, Theorem 9] in the present case. Since these two residue classes are closed under multiplication, **every odd divisor** of either triangular number is $\pm1$ modulo $8$.
 
-Each triangular number is $r s$, where $s$ is odd and $s=2r+1$ or $2r-1$. Since $s\equiv\pm1\pmod8$, an even $r$ must be divisible by $4$. For odd $r$, both $r$ and $s$ are $1$ or $7$ modulo $8$. The relation $s=2r\pm1$ forces them to agree modulo $8$, so $rs\equiv1\pmod8$. Thus both triangular numbers are $0$, $1$ or $4$ modulo $8$. Their product has the same three possibilities. Adding $2\cdot7^{2j}\equiv2\pmod8$ gives $2$, $3$ or $6$, none of which is a square modulo $8$.
+Halve the even member of the consecutive pair defining $T_a$. This writes $T_a=rs$ with $s=2r\pm1$ odd. If $r$ is even, it cannot be $2$ modulo $4$, for then $s$ would be $3$ or $5$ modulo $8$. Hence $4\mid r$. If $r$ is odd, both $r$ and $s$ are $\pm1$ modulo $8$. When $r\equiv1$, the two candidates for $s$ are $1,3$, and when $r\equiv-1$ they are $5,7$. Thus $s\equiv r$ and $rs\equiv1$ in the odd case.
 
-Set $j=3k+1$. Since $7^3\equiv1\pmod9$, the resulting $n_k$ are all $8$ modulo $9$. They form a strictly increasing sequence.
+Both $T_a$ and $T_b$ therefore belong to the multiplicatively closed set of residues $\lbrace 0,1,4\rbrace$ modulo $8$. Adding $2(7^j)^2\equiv2$ to their product gives $2,3$ or $6$, none a square.
 
-## Related work
+Finally take $j=3k+1$. Since $7^3\equiv1\pmod9$, each resulting shift is congruent to $2\cdot7^2\equiv8\pmod9$. These shifts increase strictly with $k$.
 
-Marija Bliznac Trebješanin proved the restriction on prime divisors of an admissible triangular number in Theorem 9. Her Theorem 6 establishes the two excluded residue classes, and Proposition 7 and its discussion give individual exceptions in the other classes. The argument above uses the prime restriction to obtain an infinite family of positive exceptions within one of those classes. [Bliznac Trebješanin, §§3–4](https://arxiv.org/html/2603.29565v3)
+Lean verifies the obstruction for every $j$, the infinitude of the positive family and the original conjecture over integer shifts. Discovered using GPT-6.2 Astra.
 
-Ghosh and Sarnak studied the related integral Markoff surface. For these parameters its level is $4+2\nu^2$ with $\nu=16\cdot7^{3k+1}$. Their Proposition 8.1(ii) requires every prime divisor of $\nu$ to be $1$ or $7$ modulo $8$, and part (iii) requires $\nu$ to be prime. Here $2$ divides $\nu$. A search by author, conjecture number, and the triangular-pair equation found no earlier proof of Conjecture 12. [Ghosh and Sarnak, Proposition 8.1](https://arxiv.org/pdf/1706.06712#page=23)
+## References
 
-## Verification
-
-From the repository root, run the following commands.
-
-```sh
-# Run at the merge commit for PR #23.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-`Statement.lean` gives the original conjecture over integers. `Solution.lean` proves the positive family and the conjecture. Its axiom check allows propositional extensionality, classical choice and quotient soundness. OpenAI Codex derived the argument and wrote the Lean proof.
+1. S. Bagchi and C. Zhou-Zheng. [Diophantine m-tuples of triangular numbers](https://arxiv.org/abs/2608.27697v1). arXiv:2608.27697 (2026), §3.1, Conjecture 12.
+2. M. Bliznac Trebješanin. [On Diophantine pairs and triples of triangular numbers](https://arxiv.org/abs/2603.29565v3). arXiv:2603.29565 (2026), §§3–4.
