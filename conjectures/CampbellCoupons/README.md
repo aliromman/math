@@ -32,10 +32,10 @@ Indeed Stirling’s formula gives $k^k/k!\sim e^k/\sqrt{2\pi k}$, while $k^2\log
 
 ## Fixed goals
 
-Fix any $m,k\ge2$. Failure in the first game requires a type with count $j<m$. For $T\ge m$ a union bound gives at most
+Fix any $m,k\ge2$. Failure in the first game requires a type with count $j<m$. For $T\ge1$ a union bound gives at most
 
 $$
-k\sum_{j=0}^{m-1}\binom Tj(k-1)^{T-j}\le kmT^m(k-1)^T
+k\sum_{j=0}^{\min(m-1,T)}\binom Tj(k-1)^{T-j}\le kmT^m(k-1)^T
 $$
 
 failed words. In the second game it suffices to miss one specified type, an event of probability $(k/(k+1))^T$. Consequently

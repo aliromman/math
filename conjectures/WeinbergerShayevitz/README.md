@@ -35,7 +35,7 @@ $$
 
 For the greedy rule, prepending a bit of sign $b$ changes the expected sign to $b/4+3z(x)/4$. Averaging over the independent unbiased bit shows that its mean square satisfies $M_{n+1}=1/16+9M_n/16$, with $M_0=0$ by the fair coin convention. Thus $M_n\le1/7$ and $A(z,z)\le1/\sqrt{21}$. The greedy cost is at least $0.7817$ at every length.
 
-Now inspect only the first twelve positions. Send a positive sign if at least as many ones as zeros survive, including ties. Score a guess by its number of ones in those twelve positions. Given $j$ input ones, the surviving counts $U_j,V_j$ are independent binomials with parameters $(j,1/4)$ and $(12-j,1/4)$. Put $p_j=\binom{12}j/2^{12}$. The alignment for this score is
+Now inspect only the last twelve positions. Send a positive sign if at least as many ones as zeros survive, including ties. Score a guess by its number of ones in those twelve positions. Given $j$ input ones, the surviving counts $U_j,V_j$ are independent binomials with parameters $(j,1/4)$ and $(12-j,1/4)$. Put $p_j=\binom{12}j/2^{12}$. The alignment for this score is
 
 $$
 A=\sum_{j=0}^{12}p_j\bigl(2\Pr(U_j\ge V_j)-1\bigr)
