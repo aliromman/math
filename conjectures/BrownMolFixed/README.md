@@ -40,7 +40,7 @@ Finish with three singleton layers. The first two of these singletons are cut ve
 
 A layer of size $w$ has occupancy probability at most $wp$ by the union bound, and empty probability at most $1/(1+wp)$ since $(1-p)^{-w}\ge1+wp$. Fix a triple.
 
-**At $p=B^{-12q}$**, the initial layer and the final layer of this triple both have size at least $B^{32q}$. Each has empty probability at most $B^{-20q}\le p/B$. If both are occupied, any connected pattern requires the intervening pair of size-$B^{4q}$ layers to be occupied. By independence this has probability at most $(pB^{4q})^2=B^{-16q}\le p/B$. Thus every connected pattern has probability at most $p/B$. There are at most $2^n<B$ patterns, so $R_G(p)<p$.
+**At $p=B^{-12q}$**, the initial layer and the final layer of this triple both have size at least $B^{32q}$. Each has empty probability at most $B^{-20q}\le p/B$. If both are occupied, any connected pattern requires the intervening two layers of size $B^{4q}$ to be occupied. By independence this has probability at most $(pB^{4q})^2=B^{-16q}\le p/B$. Thus every connected pattern has probability at most $p/B$. There are at most $2^n<B$ patterns, so $R_G(p)<p$.
 
 **At $p=B^{-3q}$**, require every layer through this triple to be occupied and all later layers to be empty. The former have size at least $B^{3q+1}$. The latter have size at most $B^{3q-1}$, since the next triple, if present, has largest exponent $32q/16=2q$. Each requirement holds with probability at least $1-1/B\ge1/2$. This one connected pattern therefore gives $R_G(p)\ge 2^{-n}>p$.
 

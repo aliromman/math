@@ -6,7 +6,7 @@ At directed triangle density $1/9$, Ma and Tang’s proposed lower bound for dir
 
 For a tournament $T$, let $t(C_\ell,T)$ be the probability that $\ell$ independent uniform samples of vertices follow the arcs of a directed cycle, including the arc from the last vertex to the first. Sampling is with replacement. This is homomorphism density, so vertices in nonadjacent positions may coincide.
 
-For $\ell\ge6$ with $\ell\equiv2\pmod4$, Ma and Tang conjectured an asymptotic minimum given by transitive arrangements of carousel blocks. For $0<z\le1$ take $\lfloor1/z\rfloor$ blocks of mass $z$ and a final block carrying the remaining mass. Write $M_j$ for the sum of the $j$th powers of these masses. At triangle density $M_3/8$, their conjecture requires
+For $\ell\ge6$ with $\ell\equiv2\pmod4$, Ma and Tang conjectured an asymptotic minimum given by transitive arrangements of carousel blocks. For $0<z\le1$ take $\lfloor1/z\rfloor$ blocks of mass $z$ and a final block carrying the remaining mass. Write $M_j$ for the sum of these masses raised to the power $j$. At triangle density $M_3/8$, their conjecture requires
 
 $$
 t(C_\ell,T)\ge \alpha_\ell M_\ell-o(1),\qquad
@@ -32,7 +32,7 @@ A six-cycle advances six times or three times. For each specified pattern there 
 | Runs of stays | Patterns | Conditional probability given distinct ranks |
 |---|---:|---:|
 | $3$ | $6$ | $1/4!$ |
-| $2+1$ | $12$ | $1/(3!\,2!)$ |
+| $2+1$ | $12$ | $1/(3!\thinspace 2!)$ |
 | $1+1+1$ | $2$ | $1/(2!)^3$ |
 
 Indeed, six cyclic starting positions give a run of three, and there are two alternating patterns. The remaining $\binom63-8$ choices have runs of lengths two and one. A run of length $j$ requires $j+1$ ranks in increasing order. The runs use disjoint positions, so their internal orders are independent in a uniform permutation.

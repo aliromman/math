@@ -12,7 +12,7 @@ $$
 
 for every pair of distinct vertices.
 
-**Theorem.** A graph of sum index $s\ge1$ has exclusive sum number at most $s\,3^{s-1}$. For $s=0$ the exclusive sum number is zero. In particular, bounded sum index forces bounded exclusive sum number.
+**Theorem.** A graph of sum index $s\ge1$ has exclusive sum number at most $s\thinspace 3^{s-1}$. For $s=0$ the exclusive sum number is zero. In particular, bounded sum index forces bounded exclusive sum number.
 
 ## Proof
 

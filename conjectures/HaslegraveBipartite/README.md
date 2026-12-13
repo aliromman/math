@@ -30,7 +30,7 @@ For differences, use $2x$ and $2y-1$, respectively. The two parities ensure inje
 
 Suppose a labelling uses $k$ differences. Along a walk of length at most $r$, each step adds or subtracts one of these differences. The change in label is an integer linear combination with coefficients in $[-r,r]$. By injectivity, a ball of radius $r$ contains at most $(2r+1)^k$ vertices. Harrington and coauthors [2] used signed counts of this kind for spheres in trees.
 
-In our graph one can move from $L_x$ to $L_{x+B^i}$ in two steps via $R_{x+B^i}$ whenever the endpoint is in range and $0\le i<d$. The base-$B$ expansion of each $x<B^d$ uses at most $d(B-1)$ such increments from zero. Thus the ball of radius $2dB$ around $L_0$ contains at least $B^d$ vertices. If $k\le d-1$, we obtain
+In our graph one can move from $L_x$ to $L_{x+B^i}$ in two steps via $R_{x+B^i}$ whenever the endpoint is in range and $0\le i<d$. The expansion in base $B$ of each $x<B^d$ uses at most $d(B-1)$ such increments from zero. Thus the ball of radius $2dB$ around $L_0$ contains at least $B^d$ vertices. If $k\le d-1$, we obtain
 
 $$
 B^d\le(4dB+1)^k\le(4d+1)^{d-1}B^{d-1}<B^d.
