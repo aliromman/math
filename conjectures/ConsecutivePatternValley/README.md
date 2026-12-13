@@ -1,40 +1,35 @@
 # Disproof of Bevan and Threlfall’s Conjecture 22 on unimodality of consecutive pattern counts
 
-In a random permutation of seven letters, the expected number of consecutive copies of **51234** falls and then rises as the inversion count increases from 7 to 9.
+**Abstract.** Among permutations of seven letters with exactly eight inversions, the mean number of consecutive copies of $51234$ is smaller than at both seven and nine inversions. A calculation with inversion enumerators gives this local minimum without listing permutations.
 
-| Inversions | Permutations | Total occurrences | Expected occurrences |
+## A valley at eight inversions
+
+Bevan and Threlfall's Conjecture 22 concerns a fixed permutation $\pi$ of length $k\ge1$ and $n\ge k+2$. In the uniform distribution on permutations of $n$ letters with exactly $m$ inversions, let $E_m$ be the expected number of windows of length $k$ with relative order $\pi$. Each starting position counts separately. The conjecture says that $E_m$ is weakly increasing up to some peak and weakly decreasing thereafter, for $0\le m\le\binom n2$.
+
+**Counterexample.** Take $k=5$, $n=7$ and $\pi=51234$. The largest entry of a matching window must come first, followed by four increasing entries.
+
+| Inversions | Permutations | Total copies | Mean |
 | ---: | ---: | ---: | ---: |
 | 7 | 359 | 12 | $12/359$ |
 | 8 | 455 | 15 | $3/91$ |
 | 9 | 531 | 18 | $2/59$ |
 
-Both outside entries in the last column exceed $3/91$. The number of occurrences increases across all three layers, but the number of permutations in each layer grows at a different rate.
+Both neighboring means exceed $3/91$. A peak at or before eight would forbid the rise to nine, while any later peak would forbid the fall from seven to eight.
 
-Bevan and Threlfall conjectured that for every consecutive pattern $\pi$ and $n\ge |\pi|+2$, its expected number of occurrences in a uniformly random permutation with exactly $m$ inversions is unimodal as $m$ runs from zero to $\binom n2$. An occurrence of 51234 consists of five consecutive entries with the largest first and the other four increasing. Here $n=7$ and $|\pi|=5$, so the example satisfies the length condition. [Conjecture 22, *The Electronic Journal of Combinatorics* 31 (2024), #P4.6](https://doi.org/10.37236/12601)
+## Counting marked windows
 
-## A calculation without enumeration
+Write $[j]_q=1+q+\cdots+q^{j-1}$ and define the factorial $[j]_q!$ as the product of these polynomials for indices 1 through $j$. Inserting the largest letter into a permutation of length $j-1$ adds each number of inversions from zero to $j-1$ once. Thus the layer sizes are the coefficients of $[7]_q!$. Successive multiplication gives $359,455,531$ in degrees $7,8,9$.
 
-Write $[j]_q=1+q+\cdots+q^{j-1}$. Inserting the largest letter of a permutation in each possible position adds every inversion count from 0 to $j-1$ once. Thus the coefficient of $q^m$ in $`[7]_q!=\prod_{j=1}^7[j]_q`$ counts the permutations in layer $m$. The coefficients at $m=7,8,9$ are 359, 455 and 531.
-
-Fix one of the three five-entry windows. Sorting the entries inside the window leaves every inversion involving a position outside it unchanged. Each sorted window has $5!$ reorderings, and their internal inversion enumerator is $[5]_q!$. Exactly one reordering has pattern 51234, with four internal inversions. Across all three windows the occurrence enumerator is therefore
+Fix one of the three five-entry windows and sort its entries. Every outside position lies entirely before or after the window, so the **number** of inversions involving outside positions is preserved. All $5!$ reorderings of a sorted window therefore supply a factor $[5]_q!$ to the inversion enumerator. Keeping just the order $51234$ replaces that factor by $q^4$. Summing over the three possible marked windows gives
 
 $$
 3q^4\frac{[7]_q!}{[5]_q!}=3q^4[6]_q[7]_q.
 $$
 
-The coefficients at degrees 7, 8 and 9 are $3\cdot4$, $3\cdot5$ and $3\cdot6$. Division by the three layer sizes gives the strict valley in the table. This one local valley rules out every possible peak.
+The coefficients in degrees $7,8,9$ are respectively $3\cdot4$, $3\cdot5$, $3\cdot6$. Dividing by the layer sizes yields the stated means. The total copy count rises throughout these three layers, but the denominators grow at different rates.
 
-## Verification and attribution
+**Formal verification.** Lean counts the three layers and all matching windows directly, with the pattern written in zero-based ranks as $(4,0,1,2,3)$. It checks the rational comparisons and excludes every peak. Discovered using GPT-6.2 Astra.
 
-From a clean checkout, run
+## Reference
 
-```sh
-# Run at the merge commit for PR #69.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-The formal statement defines the uniform average on each inversion layer and weak unimodality on the full range. The proof checks the three counts directly on permutations and rules out a peak on either side of 8. A separate AI researcher checked the statement against the journal paper and independently computed both generating functions. The final theorem’s guarded axiom list contains only `propext`, `Classical.choice`, and `Quot.sound`.
-
-Bevan and Threlfall posed the conjecture. OpenAI Codex found the example and developed the proof and formalization. A search by authors, conjecture number, and pattern-count unimodality found no earlier counterexample.
-
-Bevan and Threlfall, “Thresholds for Patterns in Random Permutations with a Given Number of Inversions,” Electronic Journal of Combinatorics 31 (2024), P4.6, Conjecture 22, p. 20. The printed bound is n ≥ |π| + 2. [Publication](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p6/pdf/#page=20)
+D. Bevan and D. Threlfall, [Thresholds for Patterns in Random Permutations with a Given Number of Inversions](https://doi.org/10.37236/12601), *Electronic Journal of Combinatorics* **31** (2024), P4.6, Conjecture 22, p. 20.

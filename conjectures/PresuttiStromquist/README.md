@@ -1,55 +1,93 @@
 # Disproof of Presutti and Stromquist’s Conjecture 10.1 on the proposed packing-density optimizer for 2413
 
-Four entries form 2413 when their ranks from left to right are $2,4,1,3$. A weighted permutation of 544 points gives the lower bound
+**Abstract.** No member of Presutti and Stromquist's two-bubble family maximizes the packing rate of $2413$. At the southeast corner of a recursive rectangle a sampled point loses all opportunities to participate in copies internal to that rectangle. A first variation shows that an optimal measure cannot have such a corner. Independently, an explicit rational measure has rate at least $118609967629/1132462080000$, exceeding the proposed numerical estimate.
 
-```math
-\delta(2413)\;\ge\;\frac{118609967629}{1132462080000}
-=0.104736370182920385\ldots
-```
+## The packing experiment
 
-This exceeds the estimate $0.10473602526603545\ldots$ in Presutti and Stromquist’s Conjecture 10.1. A separate argument disproves the proposed optimizer for every choice of its two bubble sizes. [Original chapter, pp. 315–316](https://doi.org/10.1017/CBO9780511902499.015)
-
-The obstruction is a corner of the last bubble. Points inside the bubble can form a copy of 2413 together. At its southeast corner, that opportunity disappears. An optimal arrangement must give the same chance of participating in a copy at almost every sampled point.
-
-![A schematic isolated rectangle. Four points inside form 2413. At its southeast corner a continuing segment approaches the rectangle from outside.](diagram.svg)
-
-## The finite construction
-
-Place 32 points on each of four subsegments of a descending line and put a four-point copy of 2413 into each of two gaps. Take all four quarter-turns of this configuration. The result has $(4\cdot32+2\cdot4)\cdot4=544$ points with distinct horizontal and vertical coordinates. Each point has a positive integer weight. Their sum is $`W=30\,720`$. [Coordinates and weights](RationalWitness.lean)
-
-Fix the first and last points of a potential copy in horizontal order. The first must lie below the last. Scan the points between them from left to right. Each time a point lies below the first endpoint, multiply its weight by the total weight of earlier points above the last endpoint. The product counts the possible middle pair. Multiplication by the endpoint weights and summation gives $`S=3\,886\,611\,419\,267\,072`$. Four independent samples therefore form 2413 with probability $24S/W^4$. Replacing each point by a small increasing segment of the same mass preserves all these copies. A separate proof certifies the lower bound with enclosing rectangles. It discards boxes that cannot contain the pattern and splits the wider interval in the first comparison that remains undecided. If all six inequalities hold throughout the boxes, it adds the product of the four box weights. [Counting proof](RangeCount.lean) · [Probability theorem](Quantitative.lean)
-
-## Why the corner matters
-
-Model the arrangement by a probability measure $\mu$ on the unit square. Let $D$ be the probability that four independent samples form 2413. For a fixed point $p$, let $H(p)$ be the probability that $p$ and three fresh samples form 2413. Replacing a fraction $\epsilon$ of the measure by mass at $p$ changes the packing rate to
+Let $\mu$ be a Borel probability measure on the unit square. Sample four points independently and order them by increasing horizontal coordinate. A copy of $2413$ requires strict horizontal inequalities and vertical coordinates satisfying
 
 $$
-D+4\epsilon\bigl(H(p)-D\bigr)+O(\epsilon^2).
+y_3<y_1<y_4<y_2.
 $$
 
-At a maximum, $H(p)\le D$ for every $p$. Also $`\int H\,d\mu=D`$, so $H(p)=D$ for almost every sampled point. At a point $c$ whose horizontal and vertical lines have zero mass, $H$ is continuous. Moving $c$ slightly preserves all comparisons with almost every triple of other samples. If every neighborhood of $c$ has positive mass, then $H(c)=D$ as well.
+Ties fail the test. Write $D(\mu)$ for the probability of a copy. Equivalently it is 24 times the probability that the four labeled samples already occur in this order. Conjecture 10.1 of Presutti and Stromquist proposes that an optimizer within a particular recursive family is optimal among all such measures.
 
-Now suppose a rectangle $R$ contains a copy of the entire arrangement. Suppose also that almost every point outside $R$ lies outside both its horizontal and its vertical coordinate intervals. Let $c$ be its southeast corner and $q$ a point inside. Compare the pattern made with three other samples.
+**Theorem.** Every probability measure satisfying the two-bubble recurrence below, with $0<u<v<1/2$ and $J\ge0$, fails to maximize $D$. Moreover there is a probability measure on the square with
 
-- With all three outside, $c$ and $q$ have the same order relative to every sample.
-- With one or two inside, the points in the rectangle, including the distinguished point, occupy consecutive positions and consecutive ranks. The pattern 2413 has no block of two or three such entries.
-- With all three inside, $c$ has the greatest horizontal coordinate and the least vertical coordinate. The last entry of 2413 has rank three, so $c$ cannot complete the pattern. An interior point sometimes can.
+$$
+D(\mu)\ge\frac{118609967629}{1132462080000}
+=0.104736370182920385\ldots.
+$$
 
-If $R$ contains 2413 with positive probability, these cases give $H(q)\ge H(c)$ throughout $R$ and strict inequality on a set of positive mass. Thus $H(c)=D$ is impossible at a maximum.
+The rational bound exceeds the estimate $0.10473602526603545\ldots$ in the body of the chapter. The disproof of optimality for the whole family is independent of numerical estimates.
 
-## The published construction
+## A necessary condition at a support point
 
-On the bottom segment, use the parameterization $b(t)=(1/4+t/2,(1-t)/4)$. The second bubble occupies the rectangle spanned by $b(t_1)$ and $b(t_2)$, where $0<t_1<t_2<1/2$. It has mass $(t_2-t_1)/2$ and contains a rescaled copy of $\mu$. The parenthesis on printed page 315 squares the box masses. The CDF in equation (34) gives the linear masses, whose fourth powers appear in the packing formula on page 316. Its southeast corner is exactly $b(t_2)$. From there the central segment continues with strictly positive density. Thus every neighborhood of the corner has positive mass. The other segments and recursive bubbles lie outside both coordinate intervals, and the boundary lines have zero mass.
+For fixed $p$ let $H(p)$ be the probability that $p$ together with three independent samples forms a copy. For $\mu_\epsilon=(1-\epsilon)\mu+\epsilon\delta_p$, conditioning on the number of samples taken from the point mass gives
 
-Any maximizing measure has positive packing rate, since even four atoms arranged as 2413 have positive rate. Its copy inside the second bubble would therefore satisfy every hypothesis of the corner obstruction. This rules out the whole two-bubble family and leaves the value of the packing density open.
+$$
+D(\mu_\epsilon)=(1-\epsilon)^4D(\mu)+4\epsilon(1-\epsilon)^3H(p).
+$$
 
-## Source and verification
+Two or more samples from the point mass force ties. Thus at a maximum the right derivative at zero gives $H(p)\le D(\mu)$ for every $p$ in the square. Since $\int H\thinspace d\mu=D(\mu)$, equality holds almost everywhere.
 
-Cathleen Battiste Presutti and Walter Stromquist published the conjecture in *Permutation Patterns* (2010). The chapter abstract gives approximately $0.10472423$ and the body gives approximately $0.10473603$ for the proposed rate. The argument tests the specified measure for every admissible parameter choice. Section 11 discusses an infinite sequence of bubbles as an alternative. Searches of the chapter’s citations and subsequent work on four-point packing found upper bounds and no earlier disproof of the proposed optimizer. OpenAI Codex developed and formalized this proof. [Cambridge chapter](https://doi.org/10.1017/CBO9780511902499.015) · [Full volume, pp. 287 and 315–316](https://ndl.ethernet.edu.et/server/api/core/bitstreams/a49fe666-c981-440f-b0d3-0b73b40574c6/content)
+If both coordinate lines through $c$ have zero mass, $H$ is continuous at $c$. For almost every triple, all comparisons with $c$ persist under small movements of $c$, and dominated convergence applies. Thus $H(c)=D(\mu)$ whenever $c$ also lies in the support.
 
-The proof uses the Borel probability experiment directly. [Statement and recursive construction](Statement.lean) · [First variation](Density.lean) · [Constancy on the support](Variation.lean) · [Corner obstruction](Block.lean) · [Final theorem](Solution.lean)
+## The corner obstruction
 
-~~~sh
-# Run at the merge commit for PR #84.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-~~~
+Suppose an open rectangle $R$ has the property that almost every sample either lies in $R$ or lies strictly outside both closed coordinate projections of $R$. Let $c$ be its southeast corner. The coordinate lines through $c$ have zero mass. Suppose also that $c$ lies in the support and four samples have positive probability of forming a copy entirely inside $R$.
+
+![A copy of 2413 inside an isolated rectangle and an exterior segment approaching its southeast corner.](diagram.svg)
+
+For $q\in R$ compare the contributions to $H(q)$ and $H(c)$ from the same three samples.
+
+* If all are outside, comparisons with $q$ and $c$ agree.
+* If one or two are inside, the points in the closed rectangle form a block of two or three consecutive positions with consecutive ranks. Inspection of $2413$ shows it has no such block.
+* If all are inside, $c$ comes last horizontally and first vertically, whereas the last entry of $2413$ has rank three. Thus $c$ contributes nothing. The corresponding contribution for $q$ has strictly positive integral over $R$ by hypothesis.
+
+Hence $H(q)\ge H(c)$ on $R$, with strict inequality on a set of positive measure. This contradicts the necessary condition for an optimum.
+
+## The two-bubble recurrence
+
+Write $b(t)=(1/4+t/2,(1-t)/4)$. For $l<r$ let $R(l,r)$ be the open rectangle with opposite corners $b(l),b(r)$, and insert a copy of $\mu$ there by increasing affine rescaling in each coordinate. The recurrence takes the following three contributions and adds their four quarter-turns about the center of the square, including the original orientation.
+
+* On $b(t)$, $v<t<1-v$, use density with respect to $dt$ equal to
+
+$$
+\frac14\left(1+\frac{t-1/2}{\sqrt{(t-1/2)^2+3/2+4J}}\right).
+$$
+
+* Insert a rescaled copy of mass $u/2$ at $R(1-u,1)$.
+* Insert a rescaled copy of mass $(v-u)/2$ at $R(u,v)$.
+
+These linear masses follow from the distribution function in equation (34) and the fourth powers in the packing formula on p. 316. The parenthesis on p. 315 squares the masses. The argument requires only this recurrence with the linear masses, so it also applies with the chapter's extra joining and integral conditions.
+
+The central lines lie inside the open square and the total recursive mass is $2v<1$. Thus the boundary mass is at most $2v$ times itself, hence zero. Consequently the copies give full mass to their open rectangles. For $R=R(u,v)$ the other pieces avoid both coordinate projections. On the bottom side their parameters exceed $v$, placing them to the right and below. The two side rotations lie outside the middle half horizontally and inside it vertically. The top rotation lies above the middle half vertically, and its reflected parameter intervals $(v,1-v)$, $(0,u)$ and $(1-v,1-u)$ miss $(u,v)$.
+
+The southeast corner $b(v)$ belongs to the support because the central density is strictly positive just beyond $v$. An optimal measure must have positive rate, as four equal atoms in order $2413$ already do. The copy in $R$ would then supply a positive internal contribution of at least $((v-u)/2)^4D(\mu)$. The corner obstruction excludes optimality.
+
+## A rational lower bound
+
+The following integer data specify the measure completely. Use a square of side $M=230400$, include all four rotations of each listed point with its weight, and divide both coordinates by $M$. The quarter-turn is $(x,y)\mapsto(M-y,x)$.
+
+For each triple $(l,h,w)$ in
+
+$$
+(21,38,28),\quad(38,60,40),\quad(60,82,48),\quad(82,99,40),
+$$
+
+take $j=0,\ldots,31$, put $b=96l+(h-l)(3j+1)$ and give $(57600+10b,5(11520-b))$ weight $w$. For each $(l,h)=(20,21),(100,120)$ and each $(i,j)=(1,2),(2,4),(3,1),(4,3)$ add the point
+
+$$
+\bigl(57600+960l+192(h-l)i,\ 480(120-h)+96(h-l)j\bigr)
+$$
+
+of weight $32(h-l)$. This gives 544 points of total weight $W=30720$. The 544 horizontal coordinates are distinct, as are the 544 vertical coordinates. Normalize the weights by $W$.
+
+For a reproducible count, sort by horizontal coordinate and fix the first and fourth points of a potential copy, with heights $y_1<y_4$. Scan the intervening points from left to right, accumulating the weight above $y_4$. Each time a point lies below $y_1$, multiply its weight by this accumulated weight. Sum these products and multiply by both endpoint weights. Summing over endpoints gives $S=3\thinspace 886\thinspace 611\thinspace 419\thinspace 267\thinspace 072$. Accounting for the 24 labelings gives the asserted lower bound $24S/W^4$. The exact optimal rate remains undetermined.
+
+**Formal verification.** Lean checks the variation, support condition, rectangle separation and failure of optimality. It certifies the rational lower bound independently by subdividing boxes and counting only strict comparisons valid throughout them. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+C. B. Presutti and W. Stromquist, [Packing rates of measures and a conjecture for the packing density of 2413](https://doi.org/10.1017/CBO9780511902499.015), in S. Linton, N. Ruškuc and V. Vatter (eds.), *Permutation Patterns*, Cambridge University Press (2010), §10, pp. 315–316.

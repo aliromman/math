@@ -1,52 +1,75 @@
 # Proof of Butler, Hadaway, Lenius, Martens and Moats’s Conjecture 13 on lucky spots in parking functions
 
-For $n$ cars and $n$ spots, let $G(n,j)$ count the parking functions for which the car in spot $j$ asked for that spot. Put $r=n+1-j$. For every $1\le j\le n$,
+**Abstract.** We count parking functions for which the car occupying a specified spot requested it. The count is a fixed fraction of all parking functions minus an explicit binomial sum. For a fixed spot the correction has the polynomial form predicted by Butler, Hadaway, Lenius, Martens and Moats. The proof counts the preference lists on each side of the specified spot and cancels the terms arising from earlier vacancies.
+
+## The count
+
+Cars arrive in order, each taking the first unoccupied spot at or after its preferred spot. A preference list of length $n$ in $[1,n]$ is a parking function if all cars park. Spot $j$ is lucky if the car occupying it requested $j$. Let $G(n,j)$ count parking functions with this property.
+
+**Theorem.** For $1\le j\le n$, put $r=n+1-j$. Then
 
 $$
 2jG(n,j)=(j+1)(n+1)^{n-1}
 -\sum_{h=0}^{j-2}\binom nh j^h r^{n-1-h}.
 $$
 
-Cars arrive in the order of their preference list. Each takes the first free spot at or after its preference. A list is a parking function if all cars park. There are $(n+1)^{n-1}$ such lists.
-
-Butler, Hadaway, Lenius, Martens and Moats found the counts for the first five spots. Their Conjecture 13 predicts a polynomial correction for each fixed spot and a limiting probability. The formula above gives both. For $j\ge2$, factoring $r^r$ out of the sum gives the polynomial
+For $j=1$ the sum is empty, as the first spot must be lucky. For $j\ge2$, the correction to $(j+1)(n+1)^{n-1}/(2j)$ is $r^r f_j(n)$, where
 
 $$
-f_j(n)=\frac1{2j}\sum_{h=0}^{j-2}\binom nh j^h (n+1-j)^{j-2-h}.
+f_j(n)=\frac1{2j}\sum_{h=0}^{j-2}\binom nh j^h(n+1-j)^{j-2-h}.
 $$
 
-Every summand has degree $j-2$ and positive leading coefficient. The resulting limiting probability is
+Every term has degree $j-2$ and positive leading coefficient. Dividing by the total $(n+1)^{n-1}$ and using $(1-j/(n+1))^{n+1-j}\to e^{-j}$ gives the limiting probability
 
 $$
 \frac{j+1}{2j}-\frac{e^{-j}}{2j}\sum_{h=0}^{j-2}\frac{j^h}{h!}.
 $$
 
-The first spot is always lucky. The formula also answers the authors' Question 15 about the next-to-last spot. Completing the binomial sum leaves just its last three terms and gives $4G(n,n-1)=(n+1)^{n-1}+(5n-1)(n-1)^{n-2}$ for $n\ge2$. The first four counts are $3,11,74,708$. [Original paper, pp. 10–11](https://cs.uwaterloo.ca/journals/JIS/VOL29/Hadaway/had3.pdf#page=10) · [OEIS A374533](https://oeis.org/A374533)
+This proves Conjecture 13 for all spots.
 
-## Proof
+## The lucky last spot
 
-Run any $l\ge j$ preferences on a circle of $j$ spots. The first $j$ cars fill it. At arrival $s$ there are $j-s+1$ free spots, so the expected number of lucky cars is $(j+1)/2$. Rotation makes the chance of luck at any one site $K_j=(j+1)/(2j)$. The last site's luck agrees with its luck on a line because the first wrap can occur only after this site fills.
+Consider a uniform word of length $\ell\ge j$ on $j$ spots arranged in a circle. At arrival $s\le j$ exactly $j-s+1$ spots are free, so the expected number of lucky cars is $(j+1)/2$. By rotation each spot is lucky with probability $K_j=(j+1)/(2j)$. The last spot has the same status on a line, since no car wraps before that spot has filled.
 
-Let $A_j(l)$ count the $l$-letter words that fill the first $j$ spots and make the last one lucky. Write $F_i$ for the number of parking functions on $i$ spots, including $F_0=1$. If the first empty spot is $i+1<j$, exactly $i$ preferences lie to its left. They form a parking function there. The other preferences alone determine the luck of $j$. Thus $A_j(l)=E_j(l)$ for $l\ge j$, where
+Write $F_i$ for the number of parking functions on $i$ spots, with $F_0=1$. On $i+1$ circular spots, $i$ cars leave one vacancy. By rotation the last spot is vacant in $(i+1)^i/(i+1)$ lists, precisely the valid linear lists on $i$ spots. This gives the total used above for $i\ge1$.
 
-```math
-E_j(l)=K_j j^l-\sum_{\substack{0\le i\le j-2\\i\le l}}
-\binom li F_i K_{j-i-1}(j-i-1)^{l-i}.
-```
+For all $\ell$ define $s_i=j-i-1$, $t_i=\binom\ell i F_i s_i^{\ell-i}$ and
 
-For $l<j-1$, there are at least two vacancies. The same first-empty cases partition all $j^l$ words. Write $t_i=\binom li F_i(j-i-1)^{l-i}$ for the size of each case. Counting occurrences of the letter $j$ yields $\sum_i t_i(l-i)/(j-i-1)=lj^l/j$. Substituting this and $\sum_i t_i=j^l$ into the expression for $E_j(l)$ gives $(l-j+1)E_j(l)=j^l/(2j)$.
+$$
+E_j(\ell)=K_j j^\ell-\sum_{i=0}^{\min(\ell,j-2)}t_i K_{s_i}.
+$$
 
-Now let $l$ of the $n$ preferences lie in the first $j$ spots. These must fill that block. The remaining $n-l$ preferences must all park in the $r-1$ higher spots. On a circle of $r$ spots there are $l-j+1$ vacancies after those cars park. Rotation therefore gives $(l-j+1)r^{n-l}/r$ valid higher words. The two subwords can interleave in any order. Multiply this count by $\binom nl E_j(l)$ and sum over $l\ge j$.
+For $\ell\ge j$, this counts words filling the first $j$ spots with spot $j$ lucky, allowing excess cars to pass on. Indeed, if the first vacancy is $i+1<j$, exactly $i$ cars prefer earlier spots and park there. The others prefer the $s_i$ later spots and determine the luck of $j$. This case contributes $t_i K_{s_i}$, since $\ell-i\ge s_i$. A vacancy at $j$ itself contributes nothing to luck.
 
-Extend this sum to $0\le l\le n$. Each fixed $i$ term cancels. After the $i$ left preferences are chosen, the other $n-i$ cars have $n-i$ possible letters each, of which $j-i-1$ are lower letters. The mean of $l$ is therefore $i+(j-i-1)=j-1$. The binomial theorem gives $K_j(n+1)^{n-1}$ for the remaining term. Removing the terms with $l<j-1$ gives the stated formula.
+For $\ell<j-1$ the same expression has a useful algebraic value. There are at least two vacancies, so the first-vacancy cases with $i+1<j$ exhaust all words. Counting words and then occurrences of the letter $j$ gives
 
-## Sources and verification
+$$
+\sum_i t_i=j^\ell,\qquad
+\sum_i t_i\frac{\ell-i}{s_i}=\ell j^{\ell-1}.
+$$
 
-Steve Butler, Kimberly Hadaway, Victoria Lenius, Preston Martens and Marshall Moats, “Lucky Cars and Lucky Spots in Parking Functions,” *Journal of Integer Sequences* **29** (2026), Article 26.1.1. The preprint labels this claim Conjecture 3.1. The authors use Pollak's rotation argument for lucky cars. Searches by title, conjecture, authors, statistic, and OEIS entries found no prior formula for every lucky spot. OpenAI Codex derived the count and formalized the proof. [Published article](https://cs.uwaterloo.ca/journals/JIS/VOL29/Hadaway/had3.pdf#page=10) · [Preprint](https://arxiv.org/abs/2412.07873) · [Lucky-spot count table](https://oeis.org/A374756)
+Since $\ell-i=(\ell-j+1)+s_i$, substituting $K_s=(1+1/s)/2$ yields
 
-Lean checks the original parking process, the finite count, the polynomial degree, and the probability limit. [Statement](Statement.lean) · [Final theorems](Solution.lean)
+$$
+(\ell-j+1)E_j(\ell)=j^\ell/(2j). \tag{1}
+$$
 
-```sh
-# Run at the merge commit for PR #80.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## Interleaving and cancellation
+
+Suppose $\ell$ preferences are at most $j$. Their subword must fill the lower block, with $\ell-j$ cars passing into the upper block at its first spot. Success there is independent of arrival order. Indeed, exchanging two successive requests either leaves their first available choices distinct or swaps which car receives the common first choice and which takes the next vacancy. Thus the upper preferences need only park successfully on their own, since the overflow cars can be inserted last and take any free spots.
+
+Of $r^{n-\ell}$ words on a circle of $r$ spots, a fraction $(\ell-j+1)/r$ leave its last spot free, again by rotation. This counts precisely the valid upper subwords on $r-1$ spots. Interleaving gives
+
+$$
+G(n,j)=\sum_{\ell=j}^n\binom n\ell E_j(\ell)(\ell-j+1)r^{n-\ell}/r.
+$$
+
+Extend the sum to $\ell=0$. Every fixed $i$ term from the subtraction in $E_j$ cancels. After choosing its $i$ positions, the remaining $n-i$ letters have weights $s_i$ and $r$ for the two blocks, with $s_i+r=n-i$. Under these binomial weights the mean of $\ell$ is $i+s_i=j-1$, annihilating $\ell-j+1$.
+
+For the leading term the weights are $j,r$, giving mean $nj/(n+1)$. The extended sum therefore equals $K_j(n+1)^{n-1}$. The term $\ell=j-1$ vanishes. Removing the remaining extra terms by (1) proves the formula.
+
+**Formal verification.** Lean checks the parking process, the count, the rational polynomial of exact degree and the probability limit. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+S. Butler, K. Hadaway, V. Lenius, P. Martens and M. Moats, [Lucky Cars and Lucky Spots in Parking Functions](https://cs.uwaterloo.ca/journals/JIS/VOL29/Hadaway/had3.pdf#page=10), *Journal of Integer Sequences* **29** (2026), article 26.1.1, Conjecture 13.
