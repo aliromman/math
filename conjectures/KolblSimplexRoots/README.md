@@ -1,4 +1,4 @@
-# Kölbl’s conjecture on canonical-line roots of Ehrhart polynomials
+# Proof of Kölbl’s Conjecture 3 on canonical-line roots of Ehrhart polynomials
 
 **Abstract.** Among reflexive polytopes with unimodal Ehrhart numerator, the standard reflexive simplex maximizes the span of the roots on $\operatorname{Re}z=-1/2$. A summation by parts proves the comparison in every dimension. It requires only a prescribed position of the peak, even for nonsymmetric numerators.
 
@@ -49,10 +49,10 @@ At $y=T$ the endpoint products have equal moduli by reversal and their arguments
 
 In dimension one any root is real and the all-ones polynomial vanishes at $-1/2$. In dimension zero both spans are empty.
 
-**Formal verification.** Lean proves the inclusion for coefficient sequences and applies it to the counting identity at all dilations. The dilation at zero supplies $h_0=1$. The simplex is represented by its explicit all-ones formula.
+**Formal verification.** Lean proves the inclusion for coefficient sequences and applies it to the counting identity at all dilations. The dilation at zero supplies $h_0=1$. The simplex is represented by its explicit all-ones formula. Discovered using GPT-6.2 Astra.
 
 ## References
 
 1. M. Kölbl. [Properties of Ehrhart polynomials whose roots lie on the canonical line](https://math.colgate.edu/~integers/z68/z68.pdf). *Integers* **25** (2025), #A68, Proposition 4 and Conjecture 3.
-2. C. Bey, M. Henk and J. M. Wills. [Notes on the roots of Ehrhart polynomials](https://doi.org/10.1007/s00454-007-1330-y). *Discrete & Computational Geometry* **38** (2007), 620–632.
+2. C. Bey, M. Henk and J. M. Wills. [Notes on the roots of Ehrhart polynomials](https://doi.org/10.1007/s00454-007-1330-y). *Discrete & Computational Geometry* **38** (2007), 81–98.
 3. B. Braun and M. Develin. [Ehrhart polynomial roots and Stanley’s non-negativity theorem](https://arxiv.org/abs/math/0610399). arXiv:math/0610399, Theorem 2.2.

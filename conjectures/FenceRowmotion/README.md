@@ -1,4 +1,4 @@
-# A counterexample to half-average ideal size under rowmotion on constant fences
+# Disproof of Elizalde et al.’s Conjecture 5.4(b) on order-ideal sizes under fence rowmotion
 
 **Abstract.** An orbit on the 32-element fence $\breve F(3^{11})$ has mean ideal size $16-6/79$. This disproves Conjecture 5.4(b) of Elizalde, Plante, Roby and Sagan [1], which predicts a mean of 16.
 
@@ -37,7 +37,7 @@ The 237 masks are distinct and the next mask is 7680. The sizes add to 3774, whe
 
 The deficit also has a local interpretation. Counting shared vertices among the maximal elements of the successive ideals gives 93 peak occurrences and 99 valley occurrences. The identity of Mertin and Poznanović [2, Theorem 14] gives the same total error $3(93-99)=-18$.
 
-**Formal verification.** Lean uses vertex numbers one smaller than those above. It checks ideal membership, distinctness, every transition including the return, and the sum of sizes. The peak and valley identity is unnecessary for the disproof.
+**Formal verification.** Lean uses vertex numbers one smaller than those above. It checks ideal membership, distinctness, every transition including the return, and the sum of sizes. The peak and valley identity is unnecessary for the disproof. Discovered using GPT-6.2 Astra.
 
 ## References
 

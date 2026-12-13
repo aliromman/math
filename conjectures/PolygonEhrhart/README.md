@@ -1,4 +1,4 @@
-# The negative Ehrhart coefficient of the 13-gon face lattice
+# Formalization of Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4
 
 **Abstract.** The linear coefficient of the Ehrhart polynomial of the order polytope of the full face lattice of a 13-gon is $-298495711/35302608$. We give a verified derivation of the counterexample recorded by the Open Problems Catalog [2] and Mantra Patel [3] to Lundström and Saud Maia Leite’s Question 6.4 [1].
 
@@ -31,7 +31,7 @@ $$
 
 This single coefficient rules out nonnegativity. It requires no assertion of minimality or classification of other polygons.
 
-**Formal verification.** Lean derives the counts from the face incidences, verifies the 29 samples, and proves the coefficient identity for every rational polynomial agreeing with the counts at all nonnegative integers.
+**Formal verification.** Lean derives the counts from the face incidences, verifies the 29 samples, and proves the coefficient identity for every rational polynomial agreeing with the counts at all nonnegative integers. The Lean formalization used GPT-6.2 Astra.
 
 ## References
 

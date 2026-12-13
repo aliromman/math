@@ -1,4 +1,4 @@
-# No fixed prefix determines the face vector of a matroid base polytope
+# Solution to Ferroni and Schröter’s Problem 3.5 on prefixes of matroid face vectors
 
 **Abstract.** For every nonnegative integer $c$ there are two connected rank-two matroids on equally many elements whose base polytopes agree in the first $c$ face counts and differ by one facet. The construction hides a parity distinction from all faces with small support.
 
@@ -31,8 +31,8 @@ The full polytope has dimension $n-1$. A facet of the first shape omits exactly 
 
 For $m=4$ the even class sizes are six fours and one eight, and the odd sizes are four twos and four sixes. Both matroids have 32 elements and 432 bases, but the facet counts are 39 and 40.
 
-**Formal verification.** Lean proves basis exchange, the common-partner property, the face descriptions and their real affine dimensions. It verifies the parity bijection and the exact facet difference.
+**Formal verification.** Lean proves basis exchange, the common-partner property, the face descriptions and their real affine dimensions. It verifies the parity bijection and the exact facet difference. Discovered using GPT-6.2 Astra.
 
 ## Reference
 
-1. L. Ferroni and B. Schröter. [Face enumeration for split matroid polytopes](https://doi.org/10.1017/S0963548325000021). *Combinatorics, Probability and Computing*, Corollary 2.12 and Problem 3.5. [Preprint](https://arxiv.org/abs/2310.05487).
+1. L. Ferroni and B. Schröter. [Face enumeration for split matroid polytopes](https://doi.org/10.1017/S0963548325000021). *Combinatorics, Probability and Computing* **34** (2025), 528–544, Corollary 2.12 and Problem 3.5. [Preprint](https://arxiv.org/abs/2310.05487).

@@ -1,4 +1,4 @@
-# Equal face vectors and unequal flag vectors for connected split matroids
+# Solution to Faustini and Vargas’s Problem 6.7 on flag vectors of connected split matroids
 
 **Abstract.** Two rank-three connected split matroids on eleven elements have the same number of faces in every dimension. Yet their base polytopes have 75,887 and 75,888 incidences of a vertex with a four-face. The difference comes from a single change in the distribution of four-face sizes. This answers Faustini and Vargas [1, Problem 6.7] in the negative.
 
@@ -47,7 +47,7 @@ For the four-faces, group the retained sets by cardinality.
 
 One eight-vertex face in the first distribution becomes a nine-vertex face in the second. Weighting the columns by their sizes gives the two different flag entries claimed above.
 
-**Formal verification.** Lean verifies the connected split presentations and counts faces using tight exchanges at each basis. Counting at the least basis gives ordinary face counts. Counting at every incident basis gives the vertex–four-face flags.
+**Formal verification.** Lean verifies the connected split presentations and counts faces using tight exchanges at each basis. Counting at the least basis gives ordinary face counts. Counting at every incident basis gives the vertex–four-face flags. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

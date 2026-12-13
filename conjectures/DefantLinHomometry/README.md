@@ -1,4 +1,4 @@
-# Down-degree homometry fails for rowmotion on a ν-Tamari lattice
+# Disproof of Defant and Lin’s Conjecture 10.2 on down-degree homometry in ν-Tamari lattices
 
 **Abstract.** For $\nu=EENENENNEEEEEN$, two rowmotion orbits have length six but total down-degrees 18 and 17. This disproves Defant and Lin’s Conjecture 10.2 [1]. We give both cycles and a direct check using only the order on bracket vectors.
 
@@ -33,7 +33,7 @@ For each row vector $x$, list its strict predecessors and discard any lying belo
 
 The six entries in each orbit are distinct. Their degree sums are $3+3+4+3+2+3=18$ and $3+2+4+2+4+2=17$, as required.
 
-**Formal verification.** Lean generates the bracket lattice, checks the lower covers and greatest-element tests, and proves the two cycles have equal lengths and unequal sums.
+**Formal verification.** Lean generates the bracket lattice, checks the lower covers and greatest-element tests, and proves the two cycles have equal lengths and unequal sums. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

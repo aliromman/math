@@ -1,4 +1,4 @@
-# A generalized permutohedron with a non-real-rooted Narayana sum
+# Disproof of real-rootedness for Narayana sums of generalized permutohedra in Defant’s Question 6.1
 
 **Abstract.** A translate of the Fano matroid base polytope has 28 lattice points and a Narayana sum with four nonreal roots. This answers the generalized-permutohedron part of Defant’s Question 6.1 [1]. The separate question about nestohedra is unaffected.
 
@@ -33,7 +33,7 @@ $$
 
 The identity $28Q(x)=(14x^2+37x+14)^2+3x^2$ makes $Q$ strictly positive on the real line. Hence all four of its roots, counted with multiplicity, are nonreal.
 
-**Formal verification.** Lean checks positivity of coordinates, equal coordinate sums, distinctness and symmetric exchange for the 28 points. It verifies the polynomial identity and proves the existence of a nonreal zero.
+**Formal verification.** Lean checks positivity of coordinates, equal coordinate sums, distinctness and symmetric exchange for the 28 points. It verifies the polynomial identity and proves the existence of a nonreal zero. Discovered using GPT-6.2 Astra.
 
 ## References
 

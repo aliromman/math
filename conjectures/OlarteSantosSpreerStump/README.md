@@ -1,4 +1,4 @@
-# Dual pairs in flag complexes need more vertices than the cross-polytope provides
+# Disproof of Olarte, Santos, Spreer and Stump’s Conjecture 3.5 on dual pairs in flag complexes
 
 **Abstract.** In a two-dimensional flag complex without boundary, three rows and three columns of a grid form a dual pair with nine essential vertices. The boundary of the octahedron has only six vertices. This disproves Conjecture 3.5 of Olarte, Santos, Spreer and Stump [1].
 
@@ -20,7 +20,7 @@ Consequently the facets are the six grid lines and the eighteen triangles obtain
 
 A face meeting the three rows must contain one cell from each. Pairwise adjacency forces all three into one column. No larger face exists, and every column meets all rows. The converse follows by interchanging rows and columns. All nine cells are essential since the rows are minimal members. A bijection to essential vertices among the six vertices of the octahedron is impossible. This argument concerns dual pairs only and leaves the broader question on intersecting families of facets separate.
 
-**Formal verification.** Lean checks purity, the existence of two distinct facets through each ridge, both dual equalities and the nine essential vertices. It rules out the required bijection even with an interchange of sides.
+**Formal verification.** Lean checks purity, the existence of two distinct facets through each ridge, both dual equalities and the nine essential vertices. It rules out the required bijection even with an interchange of sides. Discovered using GPT-6.2 Astra.
 
 ## Reference
 
