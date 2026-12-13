@@ -18,7 +18,7 @@ $$
 (0,k,0,-k),\qquad (k,0,-k,0)\qquad(k\in\mathbb Z).
 $$
 
-For $q=5$, $\lambda=(1+\sqrt5)/2$. This is the conjecture following [1, Proposition 3.9]. Mabilat proved irreducibility of the constant examples and the classifications for $q=4,6$. The uniform argument allows both signs, in contrast to the positivity hypothesis in frieze classifications such as [2]. The transformations of slopes below are related to Rosen continued fractions [3].
+For $q=5$, $\lambda=(1+\sqrt5)/2$. This is the conjecture following [1, Proposition 3.9]. Mabilat proved irreducibility of the constant examples and the classifications for $q=4,6$. For friezes with a positivity condition, see [2]. The transformations of slopes below are related to Rosen continued fractions [3].
 
 ## A forced block
 

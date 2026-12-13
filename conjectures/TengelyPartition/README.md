@@ -47,7 +47,7 @@ The exponents of each prime in $a$ and $b$ have the same parity. Thus $a=gA^2$ a
 
 For $a=2h+1$ the possible values of $c$ are all integers from $1-h$ to $h+1$. For $a=2h$ they run from $2-h$ to $h$ in steps of two. These ranges follow directly from the two floors above.
 
-If $g\not\equiv2\pmod4$, both $a$ and $b$ are odd or divisible by four, in either case permitting $c=d=0$. Otherwise write $g=2e$ with $e$ odd. Then $h=eA^2\ge A$ and $h\equiv A\pmod2$. Since $a\ge3$ we have $h\ge2$, so $c=A$ occurs. Likewise $d=B$ occurs. This proves the required equality for every $j$.
+If $g\not\equiv2\pmod4$, each of $a$ and $b$ is either odd or divisible by four, in either case permitting $c=d=0$. Otherwise write $g=2e$ with $e$ odd. Then $h=eA^2\ge A$ and $h\equiv A\pmod2$. Since $a\ge3$ we have $h\ge2$, so $c=A$ occurs. Likewise $d=B$ occurs. This proves the required equality for every $j$.
 
 For instance $a=6$, $b=24$ permit $c=1$, $d=2$, giving
 
