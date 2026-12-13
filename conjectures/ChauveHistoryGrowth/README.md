@@ -26,7 +26,7 @@ $$
 In particular, increasing the input increases the output. If $Q_b=Q_a(1+D)$, then
 
 $$
-\frac{1+b}{1+a}-1=D\,M(a,b),\qquad
+\frac{1+b}{1+a}-1=D\thinspace M(a,b),\qquad
 M(a,b)=1+\frac{a+b+ab}{1-a^2-b-ab}.
 $$
 

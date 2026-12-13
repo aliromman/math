@@ -20,7 +20,7 @@ $$
 a^{|E|-|F|}(1-a)^{|F|}\prod_C(1+z^{|C|}).
 $$
 
-Stanley’s power-sum expansion [1, Theorem 2.5] has one term $(-1)^{|F|}\prod_C p_{|C|}$ per $F$, with $p_j$ the $j$th power sum. For a tree, $|F|=|V|-\#\lbrace C\rbrace$ is fixed by the component sizes. Consequently each power-sum coefficient determines how many edge sets have those sizes.
+Stanley’s power-sum expansion [1, Theorem 2.5] has one term $(-1)^{|F|}\prod_C p_{|C|}$ per $F$, with $p_j$ the power sum of degree $j$. For a tree, $|F|=|V|-c$ where $c$ is the number of components, so the sizes determine the sign. Consequently each power-sum coefficient determines how many edge sets have those sizes.
 
 Choose distinct sites $u,v$ in a tree $H$. Identify the roots of $A,B$ with $u,v$, respectively, to form $T$, and exchange them to form $T'$. Assignments with the same sign at both sites cancel. For opposite signs the product of three rooted contributions counts the plus site twice. Separating the two orders of the signs yields
 
@@ -32,15 +32,15 @@ $$
 
 ## Why either vanishing factor gives an isomorphism
 
-We recall the rooted reconstruction argument of Law and Scott [3]. For each child subtree $D$ put $F_D=P_D^++aP_D^-$ and $F_D^*=z^{|D|}F_D(1/z)$. Reversing all signs gives
+We recall the rooted reconstruction argument of Law and Scott [3]. For each child subtree $D$ put $F_D=P_D^++aP_D^-$ and $F_D^{\ast}=z^{|D|}F_D(1/z)$. Reversing all signs gives
 
 $$
-P_S^+=z\prod_D F_D,\qquad P_S^-=\prod_D F_D^*.
+P_S^+=z\prod_D F_D,\qquad P_S^-=\prod_D F_D^{\ast}.
 $$
 
 In $\mathbb Z[a][z]$, $F_D$ is monic with constant term $a$ and reduces to $z^{|D|}$ modulo $a$, since only constant sign assignments survive. Eisenstein’s criterion makes it irreducible. Its reciprocal is irreducible too, with constant term one and leading coefficient $a$. Thus no numerator factor divides the denominator.
 
-Moreover, factoring $P_S^+/z$ recovers the multiset of $F_D$. Writing $F_D^*=P_D^-+aP_D^+$ shows that $F_D-aF_D^*=(1-a^2)P_D^+$. Induction recovers every child subtree and hence $S$.
+Moreover, factoring $P_S^+/z$ recovers the multiset of $F_D$. Writing $F_D^{\ast}=P_D^-+aP_D^+$ shows that $F_D-aF_D^{\ast}=(1-a^2)P_D^+$. Induction recovers every child subtree and hence $S$.
 
 If the second factor in the exchange identity vanishes, the reduced fractions $P_A^+/P_A^-$ and $P_B^+/P_B^-$ agree. Both denominators have constant term one, so the numerators agree and $A,B$ are rooted-isomorphic. If the first factor vanishes, an automorphism of $H$ takes $u$ to $v$. It can be chosen to interchange them. Root $H$ at its center, subdividing a central edge if necessary. The automorphism fixes the last common ancestor of $u,v$ because it preserves depth and takes the path to $u$ onto the path to $v$. Swap the two relevant child branches using the induced isomorphism and its inverse. Undo the subdivision if necessary.
 

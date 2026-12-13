@@ -8,7 +8,7 @@ $$
 
 ## Static and mobile guards
 
-The distance-$k$ domination number $\gamma_k$ is the least number of stationary guards needed to place every vertex within distance $k$ of a guard. For eternal domination, fix an initial placement that admits a response sequence to every finite list of vertex attacks. After each attack all guards may move up to $k$ edges and at least one must reach the attacked vertex. Guards may share vertices. Write $\gamma^\infty_{\mathrm{all},k}$ for the minimum number of guards. A single attack at an arbitrary vertex shows that the initial placement must dominate at range $k$.
+The domination number at distance $k$ $\gamma_k$ is the least number of stationary guards needed to place every vertex within distance $k$ of a guard. For eternal domination, fix an initial placement that admits a response sequence to every finite list of vertex attacks. After each attack all guards may move up to $k$ edges and at least one must reach the attacked vertex. Guards may share vertices. Write $\gamma^\infty_{\mathrm{all},k}$ for the minimum number of guards. A single attack at an arbitrary vertex shows that the initial placement must dominate at range $k$.
 
 Clow and van Bommel conjectured that for any finite tree and integer $k>2$,
 
