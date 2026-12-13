@@ -244,7 +244,7 @@ $$
 nT(n)\le\log(n!)+\theta(n)+k\log n+n(\log n)/k.
 $$
 
-For $p\le k$, the base-$p$ digit formula gives $n/(p-1)-v_p(n!)\le1+\log n/\log p$. For $p>k$, retaining just the first floor in $v_p(n!)$ bounds the difference by $1+n/(p(p-1))$. Sum after multiplication by $\log p$ and use $\sum_{j>k}1/(j(j-1))=1/k$. The preceding factorial and $\theta$ bounds, with $\log n\le2\log(k+1)\le k/20$ for $k\ge256$, give $T(n)\le\log n+1/2$.
+For $p\le k$, the digit formula in base $p$ gives $n/(p-1)-v_p(n!)\le1+\log n/\log p$. For $p>k$, retaining just the first floor in $v_p(n!)$ bounds the difference by $1+n/(p(p-1))$. Sum after multiplication by $\log p$ and use $\sum_{j>k}1/(j(j-1))=1/k$. The preceding factorial and $\theta$ bounds, with $\log n\le2\log(k+1)\le k/20$ for $k\ge256$, give $T(n)\le\log n+1/2$.
 
 At $b=65536$, direct summation gives $H(b)-T(b)/\log b\le2.506$. An integer check sums
 
