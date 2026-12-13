@@ -32,7 +32,7 @@ Score $M$ contributes two, so any even balance is possible. If $R$ is odd then $
 
 Finally take $S=\lbrace M\rbrace$. If $2n\le M$, every left vertex would need at least all available points to attain $M$. This leaves none for the right vertices, a contradiction. Thus $n\ge\lfloor M/2\rfloor+1$ in this case.
 
-Lean verifies the cyclic allocation, both parity cases, the uniform right scores and the singleton lower bound. AI assistance contributed to the construction and formal proof.
+Lean verifies the cyclic allocation, both parity cases, the uniform right scores and the singleton lower bound. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

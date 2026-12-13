@@ -38,7 +38,7 @@ $$
 
 This contradiction proves the theorem.
 
-Lean verifies the exact indices and the unbounded gap, including connectivity and both labellings. OpenAI Codex assisted with the construction, counting argument and formal proof.
+Lean verifies the exact indices and the unbounded gap, including connectivity and both labellings. Discovered using GPT-6.2 Astra.
 
 ## References
 

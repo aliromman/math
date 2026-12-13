@@ -45,7 +45,7 @@ $$
 
 with convergence to the right side as $m\to\infty$. The gap exceeds $1/2500$ for every $m$, contradicting the conjecture for arbitrarily large orders.
 
-Lean checks the finite counts, limit, carousel constant and uniform separation. The argument supplies an upper bound on the minimum at triangle density $1/9$ without asserting optimality. OpenAI Codex assisted with the example and proof.
+Lean checks the finite counts, limit, carousel constant and uniform separation. The argument supplies an upper bound on the minimum at triangle density $1/9$ without asserting optimality. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

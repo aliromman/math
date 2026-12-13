@@ -36,7 +36,7 @@ $$
 
 Substituting the table and $d=h+2$ gives $h$ in every nonsink position. For example, in block zero with an interior sink the middle entry, when present, is $3h(d-h+1)-8h=h$. This proves the identity property for all $d\ge3$.
 
-Lean verifies the potential for every sink and the graph hypotheses for the odd family. Its algebraic identity also covers $h=0$, where the graph is three disjoint edges and lies outside the biconnected setting. OpenAI Codex assisted with the construction, potentials and formal proof.
+Lean verifies the potential for every sink and the graph hypotheses for the odd family. Its algebraic identity also covers $h=0$, where the graph is three disjoint edges and lies outside the biconnected setting. Discovered using GPT-6.2 Astra.
 
 ## References
 

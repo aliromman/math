@@ -48,7 +48,7 @@ $$
 
 For the all-ones configuration every folded face has all ones and $C=2^m$. Induction now bounds each term by its all-ones counterpart. The base case $m=0$ is the attachment inequality itself.
 
-Lean constructs legal moves for both of Chung’s bounds and verifies the distance formula and averaging identity for an arbitrary attachment. OpenAI Codex assisted with the face argument and formal proof.
+Lean constructs legal moves for both of Chung’s bounds and verifies the distance formula and averaging identity for an arbitrary attachment. Discovered using GPT-6.2 Astra.
 
 ## References
 

@@ -46,7 +46,7 @@ A layer of size $w$ has occupancy probability at most $wp$ by the union bound, a
 
 The intervals $(B^{-12q},B^{-3q})$ are disjoint because consecutive values of $q$ decrease by a factor of 16. Each contains a fixed point.
 
-Brown’s earlier unboundedness theorem [2] concerns intervals of decrease and inflection points. Here the signs compare the reliability curve directly with the diagonal. Lean checks the four rational signs by summing over occupied intervals, the cut vertices, and the unbounded family. OpenAI Codex assisted with both constructions and the proofs.
+Brown’s earlier unboundedness theorem [2] concerns intervals of decrease and inflection points. Here the signs compare the reliability curve directly with the diagonal. Lean checks the four rational signs by summing over occupied intervals, the cut vertices, and the unbounded family. Discovered using GPT-6.2 Astra.
 
 ## References
 

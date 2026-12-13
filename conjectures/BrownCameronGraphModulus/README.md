@@ -42,7 +42,7 @@ Put $R=F(n-1)$. The coefficients $b_j=a_jR^j$ of $I_G(Rx)$ are nondecreasing. In
 
 To evaluate $R$, merge each one into another part. The product rises by at least one, compensating for the loss of one part. Split any part $u\ge4$ into $2$ and $u-2$, since $2(u-2)\ge u$. Finally replace three twos by two threes, gaining at least one in the product. Only threes and at most two twos remain. The residue of $n-1$ determines the number of twos and gives the table.
 
-Lean verifies the counting bound, the optimization and the root estimate for every such graph. OpenAI Codex assisted with the argument and formalization.
+Lean verifies the counting bound, the optimization and the root estimate for every such graph. Discovered using GPT-6.2 Astra.
 
 ## References
 

@@ -36,7 +36,7 @@ $$
 
 The complement therefore realizes $-p/q$.
 
-George gave the complement identity and the odd-order constructions. Brown and George [2] subsequently listed the general classification among their questions. Lean verifies both directions for $p,q>0$. It also verifies George’s divisibility prediction $p+q\mid n$ for the reduced fraction $0/1$, where it is immediate. OpenAI Codex assisted with the classification and the formal proof.
+George gave the complement identity and the odd-order constructions. Brown and George [2] subsequently listed the general classification among their questions. Lean verifies both directions for $p,q>0$. It also verifies George’s divisibility prediction $p+q\mid n$ for the reduced fraction $0/1$, where it is immediate. Discovered using GPT-6.2 Astra.
 
 ## References
 

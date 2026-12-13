@@ -37,7 +37,7 @@ Every edge of old sum $a_i$ has digit one at position $i$ at both ends, so its n
 
 Each of the $s$ blocks has one prescribed digit and $s-1$ free digits. This gives the claimed bound.
 
-Lean verifies the ternary arithmetic, both directions of the adjacency criterion and the uniform bound over finite simple graphs. OpenAI Codex assisted with the encoding and formal proof.
+Lean verifies the ternary arithmetic, both directions of the adjacency criterion and the uniform bound over finite simple graphs. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

@@ -36,7 +36,7 @@ $$
 
 as claimed.
 
-Lean checks the edge-set decomposition and the multiplicity bound over $\mathbb C$. It counts each root once. If an isolated vertex makes $P$ the zero polynomial, the formal root list is empty and the minimum degree is zero. OpenAI Codex assisted with the differential argument and the formal proof.
+Lean checks the edge-set decomposition and the multiplicity bound over $\mathbb C$. It counts each root once. If an isolated vertex makes $P$ the zero polynomial, the formal root list is empty and the minimum degree is zero. Discovered using GPT-6.2 Astra.
 
 ## References
 

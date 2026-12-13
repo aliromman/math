@@ -42,7 +42,7 @@ $$
 =(m)_2-m^2=-m.
 $$
 
-Lean checks the uniform ordering multiplicity, the four-vertex counts in ordered form, the general limit and eventual negativity for $m>0$. AI assistance contributed to the example, the sparse counting argument and the formal proof.
+Lean checks the uniform ordering multiplicity, the four-vertex counts in ordered form, the general limit and eventual negativity for $m>0$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

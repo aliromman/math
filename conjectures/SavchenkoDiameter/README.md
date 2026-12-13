@@ -39,7 +39,7 @@ $$
 
 The model has $7+13+24=44$ cycles. Shrinking the last block removes eleven. Doubling the middle block adds five choices on five blocks and four on four blocks, giving 42.
 
-Lean counts cycles independently by fixing the least vertex first and extending through unused vertices. It verifies all four counts and both competitors’ exact diameters. These examples refute the inequality itself and do not address the separate equality condition in its restricted range. OpenAI Codex assisted with the examples and formal proof.
+Lean counts cycles independently by fixing the least vertex first and extending through unused vertices. It verifies all four counts and both competitors’ exact diameters. These examples refute the inequality itself and do not address the separate equality condition in its restricted range. Discovered using GPT-6.2 Astra.
 
 ## References
 

@@ -97,7 +97,7 @@ $$
 
 The seven-vertex inequality finishes the proof because $\binom n2-14-\binom{n-4}2=4(n-6)$.
 
-Lean verifies the enumeration, averaging, walk correction and trace identities. It counts all six choices of starting vertex on both sides of the inequality. OpenAI Codex assisted with the local inequality, cycle identity and formal proof.
+Lean verifies the enumeration, averaging, walk correction and trace identities. It counts all six choices of starting vertex on both sides of the inequality. Discovered using GPT-6.2 Astra.
 
 ## References
 
