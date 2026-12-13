@@ -1,105 +1,100 @@
 # Disproof of the Aliste-Prieto–de Mier–Zamora conjecture on the smallest trees with the same restricted U-polynomial
 
-Aliste-Prieto, de Mier, and Zamora predicted that the smallest such pair has 34 vertices. The two trees below have 32. For each way to delete up to five edges, record the sizes of the resulting components in any order. Every list of sizes occurs equally often in both trees. More generally, the proposed formula overestimates the minimum at **every cut depth $m\ge5$**, and the minimum has a quadratic upper bound.
+Two nonisomorphic trees on 32 vertices give identical component-size distributions after deletion of any number of edges up to five. Aliste-Prieto, de Mier and Zamora [1] predicted that 34 vertices were necessary. We show that their proposed minimum is too large at every cut depth $m\ge5$, and give a quadratic upper bound in place of the conjectured exponential growth.
 
-![Two trees on 32 vertices. Only the right tree has an edge joining vertices of degrees six and four.](trees.svg)
+## The extremal question
 
-The trees are nonisomorphic. In the right tree, the degree-six vertex has two neighbors of degree four. In the left tree it has none. A direct enumeration separates the trees at six cuts. The component orders $(16,4,3,3,2,2,2)$ occur three times on the left and once on the right.
-
-## The conjecture
-
-Write $U_m(T)$ for the polynomial in which each set of at most $m$ deleted edges contributes one monomial $\prod_C x_{|C|}$. Here $C$ runs over the components left by those deletions. Let $\Phi(m)$ be the least common order of two nonisomorphic finite unrooted trees with equal $U_m$. Conjecture 15 asserts, for $m\ge2$,
+For a finite tree $T$, each choice of at most $m$ edges to delete contributes a monomial $\prod_C x_{|C|}$ to $U_m(T)$, with $C$ ranging over the components left after deletion. Write $\Phi(m)$ for the least common order of two nonisomorphic unrooted trees with equal $U_m$. Conjecture 15 of [1] predicts, for $h\ge1$,
 
 $$
-\Phi(m)=
-\begin{cases}
-6\cdot 2^{m/2}-2,&m\ \text{even},\\
-18\cdot 2^{\lfloor m/2\rfloor-1}-2,&m\ \text{odd}.
-\end{cases}
+\Phi(2h)=6\cdot2^h-2,\qquad
+\Phi(2h+1)=18\cdot2^{h-1}-2.
 $$
 
-The predicted minima are known for $m=2,3,4$. The pair in the figure gives $\Phi(5)\le32<34$. Its exact minimum remains open. For the full chromatic symmetric function, Stanley asked whether any two nonisomorphic trees can agree at *every* cut depth. That question remains open as well. [Aliste-Prieto, de Mier and Zamora, *Discrete Mathematics* 344 (2021), 112255, Conjecture 15 and Proposition 16](https://doi.org/10.1016/j.disc.2020.112255) · [Accepted manuscript, section 4](https://upcommons.upc.edu/server/api/core/bitstreams/d37478c0-b2df-4e6e-a862-358d205545a4/content#page=12) · [Smith, Smith and Tian, small cases](https://arxiv.org/abs/1505.01889)
+We prove $\Phi(m)\le3(m+1)^2$ for $m\ge1$. The following pair gives the first failure of the proposed formula beyond the known cases $m=2,3,4$.
 
-## Why five cuts agree
+![Two trees of order 32. Only the right tree has adjacent vertices of degrees six and four.](trees.svg)
 
-In a rooted tree, keep the size of the component containing the root separate from all other component sizes. Let $t$ count deleted edges. Two rooted polynomials whose difference is divisible by $t^h$ agree through $h-1$ cuts.
+## Two exchanges of branches
 
-Let $X,Y$ be the path on three vertices, rooted at its middle or at an end. Their rooted polynomials $x,y$ agree at zero cuts. Forgetting the root gives the same unrooted polynomial. Write $uv$ for identifying the roots of two trees and $H(u)$ for attaching a new root by one edge. On rooted polynomials,
+Use the rooted polynomial of [1], keeping a variable $t$ for each cut and replacing the factor for the root component of size $s$ by $z^{s-1}$. Thus the one-vertex tree has polynomial one. The linear operation $L(z^j)=x_{j+1}$, with coefficients in the ordinary component variables and $t$, forgets the root. Equality through $m$ cuts means equality modulo $t^{m+1}$ after applying $L$.
 
-$$
-H(u)=zu+tL(u).
-$$
-
-Here $z$ adds a vertex to the root component, and $L$ records the size of that component as an ordinary part. The variable $z$ records the root component order minus one. Thus root identification multiplies polynomials, and $L$ is linear over the ring of cut counts and ordinary components.
-
-The construction uses four rooted trees with polynomials $a,b,c,d$.
-
-| Pieces | Construction | First possible difference |
-|---|---|---|
-| $a,b$, six vertices each | Join $X$ and $Y$ by an edge; choose either endpoint of that edge as the root. | $t^2$ |
-| $c,d$, eleven vertices each | $c=H(x^2)H(y^2)$ and $d=H(xy)^2$. | $t^3$ |
-
-For the first row, keeping the joining edge gives the same contribution. Cutting it gives the common unrooted polynomial times $t(x-y)$. For the second row, write $x=y+\delta$. Linearity gives
+Use the same symbol for a rooted tree and its polynomial. Identifying two roots gives the product $ab$. The cuts in the two trees are independent, and root components of sizes $r,s$ merge into one with exponent $(r+s-1)-1=(r-1)+(s-1)$. Adding a new root by an edge gives
 
 $$
-H(x^2)H(y^2)-H(xy)^2
-=H(\delta^2)H(y^2)-H(\delta y)^2.
+H(a)=za+tL(a),
 $$
 
-Two factors of $\delta$ supply $t^2$. The terms with no further cut cancel because $(z\delta^2)(zy^2)=(z\delta y)^2$. This supplies one more factor of $t$.
+according as the edge is kept or cut. Write $J(a,b)=aH(b)$ for joining the two roots by an edge and retaining the first root.
 
-Finally, connect $ac$ to $bd$ by one edge in the first tree, and $ad$ to $bc$ in the second. Keeping this edge gives the same product. When it is cut, the difference is
+These operations generate every finite tree. Choose a root, apply $H$ to each child subtree and identify the new roots.
 
-```math
-t\,[L(ac)L(bd)-L(ad)L(bc)].
-```
-
-The determinant is linear in each of $a-b$ and $c-d$. The total difference is divisible by $t^{1+2+3}=t^6$, as required.
-
-## A quadratic upper bound
-
-Start with $x,y$ above. Replace any pair of rooted polynomials $u,v$ by
+Suppose $P=(a,b)$ and $Q=(c,d)$ satisfy $t^i\mid a-b$ and $t^j\mid c-d$. Consider first the pair
 
 $$
-H(u^2)H(v^2),\qquad H(uv)^2.
+E(P,Q)=\big(J(ac,bd), J(ad,bc)\big).
 $$
 
-If $t^h$ divides $u-v$, the same determinant calculation gives a factor $t^{2h+1}$ after one step. If the inputs have order $n$, the outputs have order $4n-1$. After $k$ steps the trees have order $(8\cdot4^k+1)/3$ and agree through $2^{k+1}-2$ cuts.
-
-To see why the new trees are nonisomorphic, remove their common top root. The two components each have $(n_{\rm new}-1)/2$ vertices, so this root is the unique centroid and any isomorphism must fix it. In the first tree the two child branches have rooted types $u^2$ and $v^2$. In the second they both have rooted type $uv$. A rooted tree is determined by the multiset of its child branches. Cancellation in that multiset gives $u^2=uv$ only when $u=v$. The two starting rootings of the path are different, so induction separates every pair from the first step onward.
-
-For $m\ge1$, take $k=\lfloor\log_2(m+1)\rfloor$. Then $k\ge1$, $2^k\le m+1<2^{k+1}$, and the construction gives
+Keeping the joining edge gives the same product $zabcd$. Cutting it gives the unrooted difference
 
 $$
-\boxed{\Phi(m)\le 3(m+1)^2.}
+t\big[L(ac)L(bd)-L(ad)L(bc)\big].
 $$
 
-This bound replaces the conjectured exponential growth with a quadratic upper bound. Whether $\Phi(m)$ tends to infinity remains open. [Relation to Stanley's question, Proposition 16](https://arxiv.org/pdf/2002.08186#page=11)
+Subtracting the second row from the first and the second column from the first in this determinant supplies factors $t^i$ and $t^j$. Thus the unrooted trees agree through $i+j$ cuts.
 
-## Where the proposed formula fails
+We can also retain a new root between the two sides, forming
 
-| Maximum cuts $m$ | 5 | 6 | 7 | 8 | 9 |
-|:--|--:|--:|--:|--:|--:|
-| Proposed minimum | 34 | 46 | 70 | 94 | 142 |
-| Order of a verified pair | 32 | 42 | 54 | 66 | 78 |
+$$
+A(P,Q)=\big(H(ac)H(bd),H(ad)H(bc)\big).
+$$
 
-The construction also permits two different pairs of branches. If their first possible differences have degrees $i$ and $j$, exchanging the branches across a joining edge gives agreement through $i+j$ cuts. Planting both sides at a common root gives a new rooted pair whose first possible difference has degree $i+j+1$. Starting from degrees 1, 2, and 3 above gives rooted pairs of degrees at least 4 and 5 on 17 and 23 vertices. Joining pairs of degrees $(3,3),(3,4),(4,4),(4,5)$ gives the last four columns. A two-spin sum distinguishes each pair as unrooted graphs.
+The rooted difference is the analogous determinant with $H$ in place of $L$. After the same subtractions and division by $t^{i+j}$, one obtains the determinant with $a,c$ replaced by $(a-b)/t^i,(c-d)/t^j$. Modulo $t$, the operation $H$ is multiplication by $z$, so this determinant vanishes. The new rooted difference is divisible by $t^{i+j+1}$.
 
-The third iterate of the quadratic construction has 171 vertices and agrees through 14 cuts, so it also beats the proposed values for $10\le m\le13$. For $m\ge14$, $3(m+1)^2$ is already strictly smaller than the proposed value. This follows at $m=14,15$ by substitution and then by induction in steps of two.
+## The small pairs
 
-## Verification and provenance
+Let $P_1=(x,y)$ consist of the three-vertex path rooted at its middle and at an end. Its polynomials agree modulo $t$, and $L(x)=L(y)$. Set $P_2=(J(x,y),J(y,x))$. Its difference is $tL(x)(x-y)$, divisible by $t^2$. Now put
 
-From this branch, run the following commands with Elan. The project pins Lean 4.36.0 and Mathlib 4.36.0, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+$$
+P_3=A(P_1,P_1),\qquad P_4=A(P_1,P_2),\qquad P_5=A(P_2,P_2).
+$$
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
+The two members of $P_i$ have equal order, respectively $3,6,11,17,23$, and their difference is divisible by $t^i$. The picture shows $E(P_2,P_3)$. Only its second tree has adjacent vertices of degrees six and four.
 
-The statement quantifies over finite tree presentations. Any finite tree admits one by choosing a root and assembling its child subtrees. Isomorphism uses the underlying unrooted simple graph. The cut expansion sums over actual edge choices and records the component sizes. The formal proof of the quadratic bound distinguishes the two unrooted graphs by an independent integer-valued two-spin sum.
+To check all the pairs for nonisomorphism, sum over two-colorings of the vertices, weighting each red vertex by 17 and each edge between different colors by 2. Call this unrooted invariant $Z$. Store the two sums $(a,b)$ with root red or blue, omitting the root’s own weight. Then $Z=17a+b$. The one-vertex tree has pair $(1,1)$, root identification multiplies componentwise, and planting sends
 
-The main theorems are `counterexample`, `quadratic_bound`, and `pointwise_counterexample` in the `RestrictedUMinimum` namespace. The build checks their transitive axiom lists. Each uses only `propext`, `Classical.choice`, and `Quot.sound`.
+$$
+(a,b)\longmapsto(17a+2b,34a+b).
+$$
 
-OpenAI Codex agents developed the construction and the formal proofs. The rooted polynomial product rules and the original extremal family are due to Aliste-Prieto, de Mier, and Zamora. An independent agent rebuilt the two pictured trees and enumerated all 206,368 deletions of zero through five edges in each. The 372 nonzero partition counts agree. Extending that check through six cuts took less than one CPU minute. A search of the original paper's forward citations and of the literature for five-cut examples and polynomial upper bounds found no earlier refutation.
+These rules follow by conditioning on the old root color. They give the last column below, where unequal residues suffice.
 
-The initial approach combined the authors' 2017 construction with the classical counting argument for equal sums of powers. For $N$ of order $m^2\log(m+2)$, there are more subsets of $`\{1,\ldots,N\}`$ than vectors of power sums of degrees $0$ through $m-1$. Two subsets with the same vector give trees of order $O(N^2)$ by their Theorem 3.5. This yields the weaker bound $O(m^4\log^2(m+2))$ from prior methods. The smaller examples and the quadratic construction came from tracking the first unequal cut coefficient under root identification. [Aliste-Prieto, de Mier and Zamora (2017)](https://arxiv.org/abs/1509.09210) · [Borwein and Mossinghoff, classical counting bound](https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf)
+| $m$ | Pair | Order | Predicted minimum | Two values of $Z$ modulo 101 |
+|---:|---|---:|---:|---|
+| 5 | $E(P_2,P_3)$ | 32 | 34 | $60,1$ |
+| 6 | $E(P_3,P_3)$ | 42 | 46 | $69,81$ |
+| 7 | $E(P_3,P_4)$ | 54 | 70 | $84,54$ |
+| 8 | $E(P_4,P_4)$ | 66 | 94 | $2,77$ |
+| 9 | $E(P_4,P_5)$ | 78 | 142 | $39,28$ |
+
+## Quadratic growth of the upper bound
+
+Starting at $P_1$, iterate $P\mapsto A(P,P)$. The order changes from $n$ to $4n-1$ and the exponent of guaranteed divisibility from $i$ to $2i+1$. After $k$ steps the order is $(8\cdot4^k+1)/3$ and the trees agree through $2^{k+1}-2$ cuts.
+
+To see that each step gives different unrooted trees, suppose the two input color sums are $(a,b)$ and $(c,d)$, with positive entries, $b<4a$, $d<4c$ and $ad\ne bc$. The initial pairs $(361,1225)$ and $(393,681)$ satisfy these conditions. In each output the second coordinate is less than four times the first, since planting makes the ratio less than two. Substitution shows that the first output exceeds the second by $34(ad-bc)^2$ in **each** coordinate. Hence their totals $Z$ differ. They remain nonproportional because the second output
+
+$$
+\big((17ac+2bd)^2,(34ac+bd)^2\big)
+$$
+
+has unequal coordinates by $bd<16ac$. This proves the induction.
+
+Take $k=\lfloor\log_2(m+1)\rfloor$ for $m\ge1$. Then $k\ge1$ and $2^k\le m+1<2^{k+1}$. The agreement reaches $m$ cuts and the order is at most $3(m+1)^2$.
+
+For $10\le m\le13$ the third iterate already suffices, with order 171 and agreement through 14 cuts. For $m=14,15$ the quadratic bound is strictly below the prediction by substitution. The inequality persists in steps of two, since the prediction more than doubles while $(m+3)^2<2(m+1)^2$.
+
+Lean verifies the polynomial expansion over graph edge subsets, nonisomorphism as unrooted graphs, the quadratic bound and the pointwise counterexamples. The bounds leave the exact value at five cuts undetermined and give no pair agreeing at every cut depth. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+1. J. Aliste-Prieto, A. de Mier and J. Zamora. [On the smallest trees with the same restricted U-polynomial and the rooted U-polynomial](https://doi.org/10.1016/j.disc.2020.112255). *Discrete Mathematics* **344** (2021), article 112255, §4, Conjecture 15 and Proposition 16.
