@@ -44,9 +44,9 @@ $$
 
 In either case $A\le9e$. Division by $T$ gives the bound $1/[9(2n-1)]\ge1/(18n)$.
 
-Lean verifies the complete-game bound and the weighted specialization. The formal complete-rule theorem also covers constant monotone rules, assigning zero normalized entries when $T=0$. Discovered using GPT-6.2 Astra.
+Lean verifies the complete-game bound and the weighted specialization. The formal complete-rule theorem also covers constant monotone rules, assigning zero normalized entries when $T=0$. In that case the distance is one because the target entries sum to one. Discovered using GPT-6.2 Astra.
 
 ## References
 
-1. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 8. See also [preprint, Conjecture 15](https://arxiv.org/pdf/1405.0823#page=7).
+1. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 8. See also [preprint, Conjecture 15](https://arxiv.org/pdf/1405.0823#page=6).
 2. S. Kurz and S. Napel. [Heuristic and exact solutions to the inverse power index problem for small voting bodies](https://doi.org/10.1007/s10479-012-1293-0). *Annals of Operations Research* **215** (2014), 137–163, [preprint, §5.3 and Appendix B](https://arxiv.org/pdf/1202.6245#page=16).

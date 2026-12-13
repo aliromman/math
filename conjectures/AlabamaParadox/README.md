@@ -15,11 +15,11 @@ $$
 
 Write $\langle x\rangle=x-\lfloor x\rfloor$. We use the fact that the fractional parts of $n v$ are uniformly distributed on the unit cube when no nonzero integer vector $b$ has $b\cdot v\in\mathbb Z$. Indeed, the averages of $\exp(2\pi i n b\cdot v)$ tend to zero by geometric summation. Approximation by trigonometric polynomials gives the assertion for continuous functions on the torus and then for sets with boundary of measure zero.
 
-Apply this to $(p_1,\ldots,p_{m-1})$. An integer relation with an integer constant would give a relation among all shares by replacing one by their sum. The last remainder is determined modulo one by the others, as their total is integral. Adding $p_j$ to each old remainder determines the floor increments and the new remainders. Away from finitely many hyperplanes of wraps and ties, these increments, the numbers of extra seats and the two rankings are locally constant. Thus the loss event has boundary of measure zero and its frequency has a limit.
+Apply this to $(p_1,\ldots,p_{m-1})$. An integer relation with an integer constant would give a relation among all shares by substituting $1=\sum_j p_j$. The last remainder is determined modulo one by the others, as their total is integral. Adding $p_j$ to each old remainder determines the floor increments and the new remainders. Away from finitely many hyperplanes of wraps and ties, these increments, the numbers of extra seats and the two rankings are locally constant. Thus the loss event has boundary of measure zero and its frequency has a limit.
 
 ## Keep the old cutoff
 
-Let $i$ be the last state awarded an extra seat and put $c=\langle np_i\rangle$. Then
+Since the remainders are positive and sum to an integer, at least one extra seat is awarded. Call the last state to receive one the *flag* $i$ and put $c=\langle np_i\rangle$. Then
 
 $$
 a_j(n)=\lfloor np_j+1-c\rfloor.
@@ -43,7 +43,7 @@ Indeed, the provisional total at size $n$ is the sum on the left plus $m(\lfloor
 
 Choose an integer vector $e$ with one coordinate one and the rest zero. The vector $(y-e)/m$ satisfies the uniform distribution criterion. Otherwise an integer combination of the $y_j$ would be integral. As a combination of the shares its coefficients sum to zero, whereas an integer constant represented using $\sum p_j=1$ has all coefficients equal. Independence forces them all to vanish.
 
-Divide each coordinate of the uniform cube for $n(y-e)/m$ modulo one into $m$ equal intervals. The interval indices are independent uniform residues. Within the intervals the rescaled positions are $\langle ny_j\rangle$, independent uniforms independent of the indices. The congruence requires just that the indices sum to zero modulo $m$. Hence the limiting weight of flag $i$ is $1/m$, and conditional on it the other gains are independent Bernoulli trials of probabilities $p_j$.
+Divide each coordinate of the uniform cube for $n(y-e)/m$ modulo one into $m$ equal intervals. The interval indices are independent uniform residues. Rescaling each interval to unit length gives positions $\langle ny_j\rangle$. Their joint distribution is uniform on the cube for every choice of the indices. The congruence requires just that the indices sum to zero modulo $m$. Hence the limiting weight of flag $i$ is $1/m$, and conditional on it the other gains are independent Bernoulli trials of probabilities $p_j$.
 
 ## The probability of at most one gain
 

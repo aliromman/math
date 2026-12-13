@@ -6,7 +6,7 @@ $$
 \frac{(2,\ldots,2,1)}{2n-1}.
 $$
 
-Kurz and Napel [1] verified the cases $6\le n\le18$ and conjectured existence beyond that range. The construction below adds two ordinary voters at a time. It preserves the desired power ratio provided the number of losing coalitions is six times the last voter’s swing count.
+Kurz and Napel [1] verified the cases $6\le n\le18$ and conjectured existence beyond that range. Kurz [2] restated the conjecture for all $n\ge6$. The construction below adds two ordinary voters at a time. It preserves the desired power ratio provided the number of losing coalitions is six times the last voter’s swing count.
 
 ## Adding a pair of voters
 
@@ -49,4 +49,4 @@ Lean checks all five finite games, the extension and normalization. The construc
 ## References
 
 1. S. Kurz and S. Napel. [Heuristic and exact solutions to the inverse power index problem for small voting bodies](https://doi.org/10.1007/s10479-012-1293-0). *Annals of Operations Research* **215** (2014), 137–163, [preprint, §5.3](https://arxiv.org/pdf/1202.6245#page=15).
-2. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 9. See also [preprint, Conjecture 16](https://arxiv.org/pdf/1405.0823#page=7).
+2. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 9. See also [preprint, Conjecture 16](https://arxiv.org/pdf/1405.0823#page=6).

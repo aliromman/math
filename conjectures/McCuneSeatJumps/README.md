@@ -4,7 +4,7 @@ For three states with uniformly distributed population shares, we give the exact
 
 ## The formula and its consequences
 
-Draw $(p_1,p_2)$ uniformly from the open triangle $p_1,p_2>0$, $p_1+p_2<1$, and set $p_3=1-p_1-p_2$. At house size $H$, allocate $\lfloor Hp_i\rfloor$ seats to each state and give the remaining seats to the largest fractional remainders, one per state. Let $p_k(H)$ be the probability that at least one allocation decreases when the house grows from $H$ to $M=H+k$. Ties may be resolved in any way that gives a loss. They lie on finitely many lines and have probability zero.
+Draw $(p_1,p_2)$ uniformly from the open triangle $p_1,p_2>0$, $p_1+p_2<1$, and set $p_3=1-p_1-p_2$. At house size $H$, allocate $\lfloor Hp_i\rfloor$ seats to each state and give the remaining seats to the largest fractional remainders, one per state. Let $p_k(H)$ be the probability that at least one allocation decreases when the house grows from $H$ to $M=H+k$. At a tie we count a loss if some pair of legal allocations gives one. Ties lie on finitely many lines and have probability zero.
 
 **Theorem.** For positive integers $H,k$, write $g=\gcd(H,k)$ and $t_\ell=\max(0,H+2k-3k\ell)/g$. Then
 
@@ -14,7 +14,7 @@ $$
 
 The $t_\ell$ are nonincreasing nonnegative integers. Thus the probability is positive precisely when $H-k\ge2g$. For $k<H$ we have $g=\gcd(H,H-k)$, so this is equivalent to $k<H$ and $H-k\nmid H$. For $H\ge3$ the largest jump giving positive probability is $H$ minus the least positive nondivisor of $H$, since $H-1$ is already a nondivisor.
 
-McCune derived the one-seat probability and conjectured nonincrease for odd $H$. For even $H$ he proposed strict decrease to zero at $H/2$, followed by a positive value and another strictly decreasing interval through the last positive jump. The formula gives
+McCune [1] derived the one-seat probability and proved that the largest possible jump is at most $H-2$ for $H\ge3$, with equality for odd $H$. He conjectured that $p_k(H)$ is nonincreasing in $k$ for odd $H$. For even $H$ the conjecture predicts a decrease to zero at $H/2$, a positive value at $H/2+1$ and another decrease through the last positive jump. Lean interprets both decreases as strict. The examples below also rule out weak decrease. The formula gives
 
 $$
 p_9(27)=\frac1{648}<\frac{544}{332667}=p_{10}(27),\qquad
@@ -35,7 +35,7 @@ $$
 \frac{B-\ell}{M}<s<\frac{A+1-\ell}{H}.
 $$
 
-The two share differences are independent coordinates. The interval width multiplied by $HM$ is
+The two share differences serve as coordinates on the population plane. The interval width multiplied by $HM$ is
 
 $$
 w(A,B)=H(A+1-B)+k(A+1-\ell).
@@ -67,7 +67,7 @@ $$
 g^3\sum_{j=0}^{t_\ell}j(t_\ell-j)=\frac{g^3}{6}(t_\ell^3-t_\ell).
 $$
 
-This is also zero when $W\le0$. Divide by $H^2M^2$ to obtain area in the two difference coordinates. The change from two shares to these differences has absolute determinant three. The triangle has probability density two, and there are three choices of loser. Multiplying by $2\cdot3/3$ gives the formula.
+This is also zero when $W\le0$. Divide by $H^2M^2$ to obtain area in the two difference coordinates. For loser 3 the two differences are $2p_1+p_2-1$ and $p_1+2p_2-1$, so the change of coordinates has determinant three. Relabelling the states preserves its absolute value. The triangle has probability density two, and there are three choices of loser. Multiplying by $2\cdot3/3$ gives the formula.
 
 Lean checks the area calculation including the treatment of ties, the support, the maximum jump and the rational reversals. Discovered using GPT-6.2 Astra.
 
