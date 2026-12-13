@@ -58,6 +58,8 @@ This is nonnegative and strict in degree two. Thus, within each family, balanced
 
 ## Exponential growth
 
+Chauve, Ponty and Wallner [1, Theorem 3.4] obtained an asymptotic formula for each fixed species tree. To compare growth across tree sizes we need only the exponential factor, which follows directly from the recurrence.
+
 Root duplication gives $h_T(i+j)\ge h_T(i)h_T(j)$ for $i,j\ge1$. Every fixed tree has an exponential upper bound. Recursively solve $H=H^2+Q-1$ by the branch $(1-\sqrt{1-4(Q-1)})/2$, analytic near zero since $Q(0)=1$. Fekete’s lemma applied to the logarithms gives
 
 $$
@@ -77,7 +79,9 @@ The middle inequality follows from $(2x-y)(2y-x)\ge0$. Since $U^2\le U$, substit
 
 ## One limiting slope
 
-Replace each leaf of a tree of growth $r$ by the same tree $B$ of $m$ leaves. This substitutes $Q_B-1$ for $z$ in the outer series. Its linear term is $mz$ and its coefficients are exponentially bounded, so for some $C_B\ge0$,
+Replace each leaf of a tree of growth $r$ by the same tree $B$ of $m$ leaves. This substitutes $Q_B-1$ for $z$ in the outer series. Indeed, the leaf equation then becomes $H=Q_B-1+H^2$, whose unique solution with zero constant term is $H_B$. Every fork above it still obeys the same recurrence.
+
+The series $Q_B-1$ has linear term $mz$ and exponentially bounded coefficients, so for some $C_B\ge0$,
 
 $$
 mz\le Q_B-1\le\frac{mz}{1-C_B z}.

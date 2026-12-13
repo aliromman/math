@@ -20,7 +20,7 @@ At least one larger proper set has density at least $D_G(S)$. Repeat until the c
 
 ## Three maximizers on a double broom
 
-Take the path $0,1,\ldots,10$ and attach three new leaves to each endpoint. The resulting tree has 17 vertices. Its maximum local density is $31/52$, attained exactly at $\lbrace5\rbrace$ and the two subtrees consisting of one end star and the full path from its center to vertex 5. Thus the universal assertion in Wang’s Conjecture 20 fails even on a tree with six leaves.
+Take the path $0,1,\ldots,10$ and attach three new leaves to each endpoint. The resulting tree has 17 vertices. Its maximum local density is $31/52$, attained exactly at $\lbrace5\rbrace$ and the two subtrees consisting of one end star and the full path from its center to vertex 5. Thus the universal reading of Wang’s Conjecture 20, that every maximizer contains a leaf, fails even on a tree with six leaves.
 
 To verify this, orient an edge toward one of the two components $C$ obtained by deleting it. Root $C$ at that end of the edge. Choose uniformly between the empty set and all connected subsets containing the root, giving equal probability to each individual choice. Let $d(C)$ be the expected size divided by $|C|$. The averaging argument expresses $D_T(S)$ as the size-weighted average of these scores over the components outside $S$. Every score occurs by taking the opposite side of an edge for $S$. Consequently $S$ maximizes density precisely when every outside component has maximum score.
 

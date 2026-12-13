@@ -19,13 +19,15 @@ We prove $\Phi(m)\le3(m+1)^2$ for $m\ge1$. The following pair gives the first fa
 
 Use the rooted polynomial of [1], keeping a variable $t$ for each cut and replacing the factor for the root component of size $s$ by $z^{s-1}$. Thus the one-vertex tree has polynomial one. The linear operation $L(z^j)=x_{j+1}$, with coefficients in the ordinary component variables and $t$, forgets the root. Equality through $m$ cuts means equality modulo $t^{m+1}$ after applying $L$.
 
-Use the same symbol for a rooted tree and its polynomial. Identifying two roots gives the product $ab$. Adding a new root by an edge gives
+Use the same symbol for a rooted tree and its polynomial. Identifying two roots gives the product $ab$. The cuts in the two trees are independent, and root components of sizes $r,s$ merge into one with exponent $(r+s-1)-1=(r-1)+(s-1)$. Adding a new root by an edge gives
 
 $$
 H(a)=za+tL(a),
 $$
 
 according as the edge is kept or cut. Write $J(a,b)=aH(b)$ for joining the two roots by an edge and retaining the first root.
+
+These operations generate every finite tree. Choose a root, apply $H$ to each child subtree and identify the new roots.
 
 Suppose $P=(a,b)$ and $Q=(c,d)$ satisfy $t^i\mid a-b$ and $t^j\mid c-d$. Consider first the pair
 
