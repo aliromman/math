@@ -1,32 +1,50 @@
 # Proof of Karlovsky’s Conjecture 3 on attainment of the distinct-factor sum bound
 
-Fix $n\ge4$, put $k=n-2$, and let $K=k!$ and $t=k(k+1)/2$. Among distinct positive integers whose product is $F$ times their sum, Karlovsky’s bound is attained **exactly when $F=Ky-1$ for an integer $y>k$**. For every such $F$, the only maximizing tuple in increasing order is
+**Abstract.** For $n=k+2\ge4$ distinct positive integers whose product is $F$ times their sum, Karlovsky's sum bound is attained exactly when $F+1$ is a multiple of $k!$ exceeding $k\cdot k!$. In each such case the maximizing tuple is unique up to permutation.
 
-```math
-(1,2,\ldots,k,\;y,\;F(t+y)).
-```
+## When can equality occur?
 
-This proves Karlovsky’s Conjecture 3 and identifies every equality case. For five terms the condition is $F\equiv5\pmod6$ and $F\ge23$. At $F=23$, the unique maximizer is $(1,2,3,4,230)$, of sum 240. [Original conjecture, §9](https://doi.org/10.3390/math9212779)
+Let $K=k!$, $t=k(k+1)/2$ and $F$ be a positive integer. Consider increasing positive integer tuples $x_1<\cdots<x_{k+2}$ with product $FS$, where $S$ is their sum. Karlovsky [1, (18)–(19)] conjectured both the bound
+
+$$
+S\le U=\frac{(F+1)(F+1+Kt)}K
+$$
+
+and the multipliers for which it is attained. The condition of distinctness is essential to the argument. Related estimates in [2, 3] allow repetitions.
+
+**Theorem.** An increasing solution with $S=U$ exists if and only if $F=Ky-1$ for some integer $y>k$. In that case the unique maximizing tuple is
+
+$$
+(1,2,\ldots,k,y,F(t+y)).
+$$
+
+For five terms the criterion reads $F\equiv5\pmod6$ and $F\ge23$. The first such multiplier gives $(1,2,3,4,230)$.
 
 ## Proof
 
-Write $z$ for the largest entry, $y$ for the next largest, and $Q,T$ for the product and sum of the entries other than $z$. Then $d=Q-F$ is a positive integer and $dz=FT$. The inequality $T\le(k+1)z$ gives $d\le(k+1)F$. Set $C=Kt$.
+The two possible sources of strictness in the bound can be separated. Denote the last two entries by $y,z$ and let $Q,T$ be the product and sum of all entries except $z$. Set $d=Q-F$. Then $dz=FT>0$, so $1\le d\le(k+1)F$, using $T\le(k+1)z$. Also $S=QT/d$.
 
-Write the smallest $k$ entries as $i+u_i$ with $u_i\ge0$. Expanding their product gives at least $K+\sum_i(K/i)u_i$. As $y>k$, multiplying by $y$ yields $KT\le Q+C$, strictly if any $u_i>0$. For the full sum $S$ it follows that
+Put $C=Kt$ and $E=Q+C-KT$. The number $E$ measures how far the first $k$ entries depart from their least possible values. In fact, writing $u_i=x_i-i\ge0$ and expanding the product gives
 
 $$
-KS=\frac{QKT}d\le\frac{(F+d)(F+d+C)}d\le(F+1)(F+1+C).
+E=y\prod_{i=1}^k(i+u_i)-K\left(y+\sum_{i=1}^k u_i\right)
+\ge K\sum_{i=1}^k\left(\frac yi-1\right)u_i.
 $$
 
-The final inequality, multiplied by $d$, has difference $(d-1)(F(F+C)-d)$. Since $C\ge k+1$ and $d\le(k+1)F$, its second factor is positive. Equality therefore forces $d=1$ and all $u_i=0$. Now $F+1=Q=Ky$ and $z=FT=F(t+y)$. Conversely, these terms are positive and strictly increasing, their product is $F$ times their sum, and both inequalities are equalities. Their sum is a maximum over every other solution.
+Since $y>k$, we have $E\ge0$ with equality precisely when all $u_i=0$. Now substitute $KT=Q+C-E$ and $Q=F+d$ to obtain
 
-## Source and verification
+$$
+Kd(U-S)=(d-1)\bigl(F(F+C)-d\bigr)+QE.
+$$
 
-Petr Karlovsky, *Diophantine Equations Relating Sums and Products of Positive Integers*, Mathematics **9** (2021), 2779, §9, Conjecture 3, equation (19). The author predicted the complete set of multipliers and exhibited numerical examples. We prove necessity, sufficiency and uniqueness. Searches by author, equation and distinct-term equality conditions found no earlier proof. Earlier work on repeated terms gives estimates on their counts or on their largest coordinates. [Karlovsky](https://www.mdpi.com/2227-7390/9/21/2779) · [Bukor, Filakovszky and Tóth](https://journals.us.edu.pl/index.php/AMSIL/article/view/14169) · [Sándor and Zakarczemny](https://arxiv.org/abs/2611.20799)
+The factor $F(F+C)-d$ is positive because $C\ge k+1$. Hence $S\le U$ and equality requires $d=1$ and $E=0$. The first $k$ terms are forced, and the last two must satisfy $F+1=Q=Ky$ and $z=FT=F(t+y)$.
 
-The proof uses the sum bound from Conjecture 2 and its necessary conditions for equality. OpenAI Codex developed and formalized both proofs. [Statement](Statement.lean) · [Shared sum bound](../KarlovskySumBound/Solution.lean) · [Equality and uniqueness](Solution.lean)
+Conversely these choices give $z>y>k$, $Q=F+1$ and $T=t+y$. Thus $Qz=F(T+z)$ and both terms in the displayed difference vanish. This yields a maximizing solution. Its uniqueness follows because $y=(F+1)/K$ is determined by $F$.
 
-```sh
-# Run at the merge commit for PR #78.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Lean checks the equality criterion for each solution and the existence of a maximizer attaining the bound exactly for the multipliers in Conjecture 3. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. P. Karlovsky. [Diophantine equations relating sums and products of positive integers](https://doi.org/10.3390/math9212779). *Mathematics* **9** (2021), article 2779, §9.
+2. J. Bukor, P. Filakovszky and J. T. Tóth. [On the Diophantine equation $x_1x_2\cdots x_n=h(n)(x_1+\cdots+x_n)$](https://journals.us.edu.pl/index.php/AMSIL/article/view/14169). *Annales Mathematicae Silesianae* **12** (1998).
+3. C. Sándor and M. Zakarczemny. [Some notes on Erdős' last equation](https://arxiv.org/abs/2611.20799). arXiv:2611.20799 (2026).

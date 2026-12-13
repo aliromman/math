@@ -1,42 +1,63 @@
 # Proof of Ulas’s Conjecture 4.4 on real zeros of Stern polynomials
 
-For every $n\ge0$, the Stern polynomial with index
+**Abstract.** The Stern polynomials in Ulas's Conjecture 4.4 are strictly positive on the real line. A norm identity also determines all primes dividing their values at integers. They are precisely the primes congruent to one modulo three, and every one already occurs at index $19$.
+
+## The family
+
+The Stern polynomials are defined by
 
 $$
-h_n=\frac23(2^{2n}-1)(2^{2n+1}+1)+1
+B_0=0,\qquad B_1=1,\qquad B_{2j}=tB_j,\qquad B_{2j+1}=B_j+B_{j+1}.
 $$
 
-is strictly positive at every real argument. At integer arguments these same polynomials have an exact prime-divisor classification. A prime divides some $B_{h_n}(t)$, with $n\ge0$ and $t\in\mathbb Z$, **if and only if it is 1 modulo 3**. Every such prime occurs already in $B_{19}(t)=3t^2+3t+1$.
-
-Stern polynomials satisfy $B_0=0$, $B_1=1$, $B_{2j}=tB_j$, and $B_{2j+1}=B_j+B_{j+1}$. Maciej Ulas conjectured the absence of real roots for this family. Their coefficients count hyperbinary representations by the number of digits equal to one. [Ulas, *Strong arithmetic property of certain Stern polynomials*, Conjecture 4.4](https://arxiv.org/pdf/1909.10844#page=16)
-
-## The norm and the real roots
-
-The first quadratic identity in the proof of Ulas’s Theorem 3.1 already gives $B_{h_n}=(t^2+t+1)X^2+(t+2)XY+Y^2$ for a consecutive pair of Stern values $X,Y$ there. Completing the square gives $4B_{h_n}=(2Y+(t+2)X)^2+3t^2X^2$. At $t\ne0$, both binary digit transformations on consecutive Stern values are invertible, so the pair cannot vanish. At $t=0$ every odd-index polynomial has value one. This proves the conjecture directly from Ulas’s identity.
-
-The formal proof also derives a norm identity over any commutative ring, directly from the two binary blocks in $h_n$. Its binary word is $(10)^n(01)^n1$. Reading a block 10 acts on $(B_j,B_{j+1})$ by $`M=\left(\begin{smallmatrix}t&t\\1&1+t\end{smallmatrix}\right)`$, and 01 acts by the matrix with both row and column orders reversed. Write $M^n=aM+bI$, starting from $(a,b)=(0,1)$ and updating to $((2t+1)a+b,-t^2a)$. Multiplication of the two blocks gives
+Ulas [1] conjectured that $B_{h_n}$ has no real zero for
 
 $$
-B_{h_n}(t)=u^2+uv+v^2,\qquad u=b+(t+1)a,\quad v=ta.
+h_n=\frac23(2^{2n}-1)(2^{2n+1}+1)+1,\qquad n\ge0.
 $$
 
-## Which primes occur
+The first quadratic identity in the proof of [1, Theorem 3.1] already suggests positivity. For the consecutive Stern values $X,Y$ used there, completing the square gives $4B_{h_n}=(2Y+(t+2)X)^2+3t^2X^2$. If $t\ne0$, the binary steps on consecutive values are invertible, so $X,Y$ cannot vanish together. At $t=0$ all odd indices give one.
 
-Suppose $p$ divides a value at an integer $t$, and reduce the identity modulo $p$. If $v=0$, the norm forces $u=0$. When $t\ne0$ the recurrence on $(a,b)$ is invertible and forbids this. When $t=0$ it preserves $a+b=1$, again forbidding it. Thus $z=u/v$ satisfies $z^2+z+1=0$. For $p\ne3$, this is an element of multiplicative order three, so $3\mid p-1$.
+We derive a second form that works over any commutative ring and also accounts for the prime divisors.
 
-In characteristic three the norm equals $(a+b)^2$. This equals one throughout the recurrence. One can check the three values of $t$ directly. At both $t=0$ and $t=-1$ the sum stays one. At $t=1$ the recurrence sends $(a,b)$ to $(b,-a)$ and starts at $(0,1)$.
+## The two blocks
 
-Conversely, if $p\equiv1\pmod3$, the multiplicative group of the field has an element $\zeta$ of order three. Set $t=(\zeta-1)^{-1}$. Then $(\zeta-1)^2(3t^2+3t+1)=\zeta^2+\zeta+1=0$. Any integer representative of $t$ proves the assertion at index 19.
+Appending a binary digit to $j$ takes $(x,y)=(B_j,B_{j+1})$ to $(tx,x+y)$ for digit zero and $(x+y,ty)$ for digit one. The binary word for $h_n$ is $(10)^n(01)^n1$, as summing the two geometric progressions of powers of four shows. The block $10$ acts by
 
-## Verification and attribution
+$$
+M(x,y)=(tx+ty,x+(1+t)y),
+$$
 
-From a clean checkout, run
+and $01$ acts by $JMJ$ with $J(x,y)=(y,x)$. The relation $M^2=(2t+1)M-t^2I$ gives $M^n=aM+bI$ where $(a,b)$ starts at $(0,1)$ and undergoes $n$ updates
 
-```sh
-# Run at the merge commit for PR #70.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+$$
+(a,b)\longmapsto((2t+1)a+b,-t^2a).
+$$
 
-The source conjecture is in [Statement.lean](Statement.lean), positivity and the norm are in [Solution.lean](Solution.lean), and the prime classification is in [Arithmetic.lean](Arithmetic.lean). The guarded axiom lists permit only `propext`, `Classical.choice`, and `Quot.sound`.
+Set $u=b+(t+1)a$ and $v=ta$. The first block of $n$ repetitions sends $(0,1)$ to $(v,u)$. Applying $JM^nJ$ and adding the two coordinates for the final digit gives
 
-Ulas posed the conjecture and supplied the first quadratic identity. OpenAI Codex developed the positivity proof, the prime classification, and the formalization. A separate AI researcher checked the original recurrence, both proofs, and their Lean statements. The exported proofs passed both Lean and the independent Nanoda kernel. Searches by author, index family, root condition, and prime divisors found no prior complete result. The prime-index irreducibility theorem treats a different family and question. [Altizio, *Zeros of Stern polynomials in the complex plane*](https://arxiv.org/abs/2511.03847)
+$$
+B_{h_n}(t)=u^2+uv+v^2.
+$$
+
+Over any field $u,v$ cannot vanish together. For $t\ne0$ the update has determinant $t^2$ and $u=v=0$ would force $a=b=0$. For $t=0$ the update preserves $a+b=1$. Over the reals, $4B_{h_n}=(2u+v)^2+3v^2$ therefore proves strict positivity.
+
+## Prime divisors
+
+Suppose a prime $p$ divides $B_{h_n}(t)$ for some integer $t$. In $\mathbb F_p$ the norm identity forces $v\ne0$, since otherwise $u=0$ as well. Thus $z=u/v$ satisfies $z^2+z+1=0$. Unless $p=3$, this means $z$ has order three and $3\mid p-1$.
+
+In characteristic three the norm is $(u-v)^2=(a+b)^2$. At $t=0,-1$ the update preserves $a+b=1$. At $t=1$ it sends $(a,b)$ to $(b,-a)$, cycling through the four signed coordinate vectors. In all cases the norm equals one.
+
+Conversely, if $p\equiv1\pmod3$, take an element $\zeta$ of order three in $\mathbb F_p^\times$. For $t=(\zeta-1)^{-1}$ we have
+
+$$
+(\zeta-1)^2 B_{19}(t)=(\zeta-1)^2(3t^2+3t+1)=\zeta^2+\zeta+1=0.
+$$
+
+As $19=h_1$, any integer representative of $t$ proves the converse within the family.
+
+Lean verifies the norm over commutative rings, positivity over $\mathbb R$ and both prime-divisor equivalences, for the whole family and for index $19$ alone. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+1. M. Ulas. [Strong arithmetic property of certain Stern polynomials](https://arxiv.org/abs/1909.10844). arXiv:1909.10844 (2019), Theorem 3.1 and Conjecture 4.4.
