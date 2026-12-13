@@ -1,48 +1,58 @@
 # Disproof of the quadrilateral case of Straus’s Conjecture 1
 
-The largest quadrilateral in the convex nonagon below occupies exactly two-thirds of its area. In a regular heptagon, an inscribed quadrilateral occupies more than two-thirds. This disproves Conjecture 1 of E. G. Straus (1978), already for four vertices. [Original paper, p. 309](https://page-one.springer.com/pdf/preview/10.1007/BFb0062546#page=2)
+**Abstract.** We construct a convex nonagon with a largest inscribed quadrilateral sharing exactly one boundary side and occupying two thirds of the area. A regular heptagon admits a quadrilateral occupying a strictly larger fraction. This refutes the quadrilateral case of Straus's conjecture.
 
-![A trapezoid in the nonagon and an inscribed quadrilateral in the regular heptagon](diagram.svg)
+## The proposed extremizer
 
-Straus considered a largest-area inscribed $n$-gon that shares a side with its surrounding convex body. He proposed that, for $n\ge 3$, its fraction of the body's area is smallest when the body is a regular $(2n-1)$-gon. The same example refutes the one-shared-side case of his Conjecture 2.
+Fix an integer $n\ge3$ and a compact planar convex body $K$ with interior. Consider positive-area $n$-gons whose distinct vertices lie on $\partial K$ in counterclockwise boundary order, allowing collinear boundary points. Suppose some largest such polygon has an entire side on $\partial K$. Straus [1, Conjecture 1] proposed that the fraction of the area of $K$ occupied by this polygon is smallest when $K$ is a regular $(2n-1)$-gon.
 
-## The nonagon
+For $n=3$ the hexagon of Fleischer et al. [2, Lemma A.4 and Figure 13] already gives a body-to-triangle ratio of $9/4$, exceeding the regular pentagon's $\sqrt5$. We give a separate obstruction at $n=4$.
 
-At horizontal coordinates $0,1,2,3,4$, take points at the following vertical coordinates.
+![The maximizing trapezoid in the nonagon and a comparison quadrilateral in the regular heptagon.](diagram.svg)
 
-| Horizontal coordinate | 0 | 1 | 2 | 3 | 4 |
+## A nonagon with ratio two thirds
+
+Take the convex hull $K$ of the following nine points.
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- | --- |
-| Vertical coordinates | $\pm4$ | $\pm8$ | $\pm9$ | $\pm8$ | $0$ |
+| $y$ | $\pm4$ | $\pm8$ | $\pm9$ | $\pm8$ | $0$ |
 
-The drawing scales the two coordinate axes separately. Their convex hull has area $12+17+17+8=54$, by its four vertical strips. The trapezoid with vertices $(0,\pm4)$ and $(3,\pm8)$ has area $36$. Its vertical side at $x=0$ lies on the boundary. Each of its other three sides has a midpoint in the interior.
+The successive slopes $4,1,-1,-8$ of the upper boundary decrease, and the lower boundary is its reflection. The four vertical strips have areas $12,17,17,8$, so $|K|=54$. The trapezoid on $(0,\pm4)$ and $(3,\pm8)$ has area $3(8+16)/2=36$. Its side at $x=0$ is on the boundary. The other three sides have midpoints $(3,0)$ and $(3/2,\pm6)$, all strictly interior.
 
-Twice a quadrilateral's area is the absolute determinant of its two diagonals. The signed determinant is affine in each vertex separately, so its absolute value attains a maximum at four vertices of the nonagon. For a chord with horizontal displacement of magnitude $j$, the vertical displacement has magnitude at most $D_j$, where
+To prove maximality, use the diagonal formula for a quadrilateral $ABCD$ in boundary order,
+
+$$
+2|ABCD|=|\det(C-A,D-B)|.
+$$
+
+The determinant is affine in each point separately. Therefore its absolute value anywhere on $K^4$ is bounded by the largest absolute value on four vertices of $K$, with no ordering restriction needed for this bound.
+
+For a chord between vertices with absolute horizontal displacement $j$, the largest possible absolute vertical displacement is $D_j$, where the coordinate table gives
 
 $$
 (D_0,D_1,D_2,D_3,D_4)=(18,17,16,12,4).
 $$
 
-Two diagonals with horizontal displacements of magnitudes $i,j$ therefore have absolute determinant at most $iD_j+jD_i$. The five entries give $iD_j+jD_i\le72$ in every case. This proves the trapezoid is maximal.
+The determinant for two such chords is at most $iD_j+jD_i$ in absolute value. For $i=0,1,2,3,4$ the respective maxima over $j$ are $72,72,72,72,72$. Thus every quadrilateral has area at most $36$, and the trapezoid attains the fraction $36/54=2/3$.
 
-## The regular heptagon
+## Comparison with the heptagon
 
-Write $\theta=2\pi/7$. Take the vertices numbered $0,2,4,6$ in counterclockwise order on the unit circle. Their successive angular gaps are $2\theta,2\theta,2\theta,\theta$. The quadrilateral and the heptagon have respective areas $(3\sin(2\theta)+\sin\theta)/2$ and $7\sin\theta/2$. Their ratio is
+It suffices to exhibit one quadrilateral in the regular heptagon. Put $\theta=2\pi/7$ and use vertices $0,2,4,6$ counterclockwise on the unit circle. The angular gaps are $2\theta,2\theta,2\theta,\theta$. Summing the oriented determinants of consecutive radii gives the fraction
 
 $$
-\frac{1+6\cos(2\pi/7)}7 > \frac23 .
+\frac{3\sin(2\theta)+\sin\theta}{7\sin\theta}
+=\frac{1+6\cos\theta}{7}.
 $$
 
-Indeed, $c=\cos(2\pi/7)>1/2$ solves $8c^3+4c^2-4c-1=0$. The polynomial is increasing beyond $1/2$ and is negative at $11/18$. Thus $c>11/18$, as required.
+To compare exactly, set $c=\cos\theta>1/2$. The sum of the seventh roots of unity gives $1+2\cos\theta+2\cos(2\theta)+2\cos(3\theta)=0$, hence $8c^3+4c^2-4c-1=0$. The polynomial is increasing above $1/2$ and negative at $11/18$, so $c>11/18$. The displayed fraction is therefore greater than $2/3$.
 
-## Source and verification
+This disproves the prediction at $n=4$. The single shared side also places the example in the corresponding case of Straus's Conjecture 2. Related sharp-ratio questions appear in Erdős, Purdy and Straus [3, Problem 3.5].
 
-Straus’s Conjecture 1 includes triangles. The 1992 hexagon of Fleischer, Mehlhorn, Rote, Welzl and Yap has body-to-triangle area ratio $9/4$, exceeding the regular pentagon’s $\sqrt5$. One of its largest triangles shares exactly one boundary side. Thus their example already refutes Conjecture 1 and the one-side case of Conjecture 2 at $n=3$. The nonagon here refutes the prediction at $n=4$. We located no earlier example for that case. Erdős, Purdy and Straus later asked for sharp ratios with prescribed boundary sides in Problem 3.5. [Straus, p. 309](https://doi.org/10.1007/BFb0062546) · [Fleischer et al., Lemma A.4 and Figure 13](https://people.mpi-inf.mpg.de/~mehlhorn/ftp/SimultaneousApproximation.pdf#page=21) · [Erdős–Purdy–Straus, p. 52](https://users.renyi.hu/~p_erdos/1982-09.pdf#page=8)
+Lean verifies the exact nonagon ratio, maximality and the unique shared edge. For the heptagon it certifies the strict comparison by showing that the quadrilateral area exceeds $185/100$ while the body area is at most $2753/1000$. The formal conclusion negates the $n=4$ case and hence Conjecture 1. Discovered using GPT-6.2 Astra.
 
-Lean represents compact convex bodies with interior and inscribed polygons in boundary order. It checks maximality of the trapezoid, the nonagon area, the number of shared sides and the strict area comparison. The theorem `quadrilateral_counterexample` refutes the prediction at $n=4$. Its corollary `conjecture1_false` refutes the published conjecture. For the heptagon comparison, it certifies rational enclosures using the displayed cubic and integrates three enclosing trapezoids. [Statement](Statement.lean) · [Proof](Solution.lean)
+## References
 
-```sh
-# Run at the merge commit for PR #75.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-OpenAI Codex found the four-vertex counterexample by optimizing symmetric polygonal sections and produced the proof and Lean formalization.
+1. E. G. Straus. [Some extremal problems in combinatorial geometry](https://doi.org/10.1007/BFb0062546). *Combinatorial Mathematics*, Lecture Notes in Mathematics **686** (1978), 308–312, p. 309.
+2. R. Fleischer, K. Mehlhorn, G. Rote, E. Welzl and C. Yap. [Simultaneous inner and outer approximation of shapes](https://doi.org/10.1007/BF01758852). *Algorithmica* **8** (1992), 365–389.
+3. P. Erdős, G. Purdy and E. G. Straus. [On a problem in combinatorial geometry](https://users.renyi.hu/~p_erdos/1982-09.pdf). *Discrete Mathematics* **40** (1982), 45–52.
