@@ -4,7 +4,7 @@
 
 ## A valley at eight inversions
 
-Bevan and Threlfall's Conjecture 22 concerns a fixed permutation $\pi$ of length $k\ge1$ and $n\ge k+2$. In the uniform distribution on permutations of $n$ letters with exactly $m$ inversions, let $E_m$ be the expected number of length-$k$ windows with relative order $\pi$. Each starting position counts separately. The conjecture says that $E_m$ is weakly increasing up to some peak and weakly decreasing thereafter, for $0\le m\le\binom n2$.
+Bevan and Threlfall's Conjecture 22 concerns a fixed permutation $\pi$ of length $k\ge1$ and $n\ge k+2$. In the uniform distribution on permutations of $n$ letters with exactly $m$ inversions, let $E_m$ be the expected number of windows of length $k$ with relative order $\pi$. Each starting position counts separately. The conjecture says that $E_m$ is weakly increasing up to some peak and weakly decreasing thereafter, for $0\le m\le\binom n2$.
 
 **Counterexample.** Take $k=5$, $n=7$ and $\pi=51234$. The largest entry of a matching window must come first, followed by four increasing entries.
 
@@ -18,7 +18,7 @@ Both neighboring means exceed $3/91$. A peak at or before eight would forbid the
 
 ## Counting marked windows
 
-Write $[j]_q=1+q+\cdots+q^{j-1}$ and $[j]_q!=\prod_{i=1}^j[i]_q$. Inserting the largest letter into a permutation of length $j-1$ adds each number of inversions from zero to $j-1$ once. Thus the layer sizes are the coefficients of $[7]_q!$. Successive multiplication gives $359,455,531$ in degrees $7,8,9$.
+Write $[j]_q=1+q+\cdots+q^{j-1}$ and $\left[j\right]_q!=\prod_{i=1}^j\left[i\right]_q$. Inserting the largest letter into a permutation of length $j-1$ adds each number of inversions from zero to $j-1$ once. Thus the layer sizes are the coefficients of $[7]_q!$. Successive multiplication gives $359,455,531$ in degrees $7,8,9$.
 
 Fix one of the three five-entry windows and sort its entries. Every outside position lies entirely before or after the window, so the **number** of inversions involving outside positions is preserved. All $5!$ reorderings of a sorted window therefore supply a factor $[5]_q!$ to the inversion enumerator. Keeping just the order $51234$ replaces that factor by $q^4$. Summing over the three possible marked windows gives
 

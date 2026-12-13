@@ -7,7 +7,7 @@
 An interior position $i$ of a permutation of $[n]$ is a peak if $\pi_{i-1}<\pi_i>\pi_{i+1}$. A finite set $S$ is admissible if every element is at least two and no two are consecutive. Write $m=\max S$, with $m=0$ for the empty set. The normalization of Billey, Burdzy and Sagan is
 
 $$
-\#\lbrace\pi\in S_n:\operatorname{Peak}(\pi)=S\rbrace
+\lvert\lbrace\pi\in S_n:\operatorname{Peak}(\pi)=S\rbrace\rvert
 =2^{n-|S|-1}p_S(n)\qquad(n>m).
 $$
 
@@ -52,7 +52,7 @@ These are exactly the differences of orders $j$ at $m-1$ of the right side of (1
 Put $b_i=\nabla^i f(m-2)$. Expanding twice by the same telescoping identity gives
 
 $$
-h_j=\sum_{i=0}^{m-2}\min(j,m-j,i+1,m-1-i)\,b_i.
+h_j=\sum_{i=0}^{m-2}\min(j,m-j,i+1,m-1-i)\thinspace b_i.
 $$
 
 Indeed the coefficient of $b_i$ is $i+1$ minus the positive parts of $i+1-j$ and $i+1-(m-j)$. The $b_i$ are nonnegative by induction, since moving the evaluation point one integer to the right replaces each difference by a tail sum. The kernel is symmetric and concave in $j$, proving both properties. At $j=1$ it gives $\sum_i b_i=f(m-1)$, positive by the Newton expansion for $A$ or by $f=1$. Thus every interior coefficient is at least $h_1$, and the degree is exactly $m-1$.

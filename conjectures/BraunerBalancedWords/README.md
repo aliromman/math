@@ -31,7 +31,7 @@ Telescoping on an interval of length $L$ gives either $\lfloor La/p\rfloor$ or $
 
 ## Recovering a putative binary ancestor
 
-Under a sequence of congruence substitutions, a final letter occupies one arithmetic progression among occurrences of its original ancestor. Selecting every $s$th term of an arithmetic progression again gives an arithmetic progression, whatever the phase.
+Under a sequence of congruence substitutions, a final letter occupies one arithmetic progression among occurrences of its original ancestor. Selecting terms of an arithmetic progression at a fixed stride $s$ again gives an arithmetic progression, whatever the phase.
 
 Collapsing all descendants to their binary ancestors gives a word of period $p$. If one descendant occurs $m$ times per period and its ancestor $M$ times, a stride $s$ implies $sm=M$. Indeed, $s$ consecutive periods contain $sM$ consecutive ancestor occurrences, exactly $M$ of which select that descendant.
 

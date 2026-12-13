@@ -22,7 +22,7 @@ Retain $a<L$ with $a\not\equiv1\pmod k$. When $k$ is an odd prime, also require 
 
 Every retained pair gives $N(a,S_n)=n!(1-w(k))$. The exponents of least weight are precisely the maximizers.
 
-For instance $L=840$ at $n=8$. The unique optimum is $421$, fixing everything except eight-cycles, which it pairs with their fifth powers. The count is $40\,320-5\,040/2=37\,800$.
+For instance $L=840$ at $n=8$. The unique optimum is $421$, fixing everything except eight-cycles, which it pairs with their fifth powers. The count is $40\thinspace 320-5\thinspace 040/2=37\thinspace 800$.
 
 ## Why only one length changes
 

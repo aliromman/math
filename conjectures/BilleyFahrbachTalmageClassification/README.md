@@ -21,7 +21,7 @@ Let $A$ be the prefix, $c=\max A$, and $R_c(s)=\prod_{j=1}^c(s+j)$. For $0\le y\
 
 $$
 p_A(c+s)=R_c(s)\langle D_s\rangle,\qquad
-\langle G\rangle=\int_0^1 f(y)G(y)\,dy, \tag{1}
+\langle G\rangle=\int_0^1 f(y)G(y)\thinspace dy, \tag{1}
 $$
 
 where $f$ is nonnegative, nondecreasing and nonzero. For $A=\varnothing$ use $\langle G\rangle=G(1)$ instead.
@@ -35,7 +35,7 @@ $$
 Then $W(1-t)=W(t)$ and $W''\le0$, since the Bernstein coefficients of the second derivative are positive multiples of the second differences. The beta integral applied to each term gives
 
 $$
-sR_c(s)\int_0^1W(t)t^{s-1}\,dt
+sR_c(s)\int_0^1W(t)t^{s-1}\thinspace dt
 =\sum_{j=1}^{c-1}b_j\binom{s+j-1}j=p_A(c+s),
 $$
 
@@ -176,7 +176,7 @@ K(1,y)=8y,\qquad
 |K(z,y)|\le14y\quad(1/2\le y\le1). \tag{5}
 $$
 
-At most one quarter of $\int_0^1yf(y)\,dy$ lies below $1/2$, by monotonicity of $f$. Hence $|\langle K(z,y)\rangle|/\langle K(1,y)\rangle\le33/16$. Also
+At most one quarter of $\int_0^1yf(y)\thinspace dy$ lies below $1/2$, by monotonicity of $f$. Hence $|\langle K(z,y)\rangle|/\langle K(1,y)\rangle\le33/16$. Also
 
 $$
 \left|\frac{R_c(z)}{R_c(1)}\right|^2
