@@ -1,6 +1,6 @@
 # Proof of Borg’s Conjecture 1.4 on intersecting systems of signed sets
 
-**Abstract.** In a family of partially labelled sets, two members intersect if they agree somewhere on their common domain. We prove that a largest intersecting family can always be obtained by prescribing one label at one coordinate. We also characterize the exceptions to uniqueness of this form. They arise only for binary labels, when three coordinates of maximum weighted degree occur together in exactly the same supports.
+**Abstract.** In a family of partially labelled sets, two members intersect if they agree somewhere on their common domain. We prove that a largest intersecting family can always be obtained by prescribing one label at one coordinate. A largest family without a common labelled coordinate exists exactly when the labels are binary and three coordinates of maximum weighted degree occur in exactly the same supports.
 
 ## The problem
 
@@ -54,11 +54,11 @@ Let $D$ be the accepted patterns on $C$. Its density is $1/k$. On a support disj
 
 Here is the full-word argument underlying the theorem of Berge and Livingston discussed in [1, Theorem 1.1]. Arrange $k$ words in rows so each column is a permutation of the alphabet. Exactly one row lies in $D$. Indeed, at most one can, and a uniformly random such array has expected count $k/k=1$.
 
-Choose $x\in D$ for which changing coordinate $i$ from $a$ to $b$ takes it outside $D$. Such a boundary exists by changing one letter at a time on a path from $x$ to a nonzero global shift. Choose any other letters off $i$ that differ everywhere from those of $x$. The word with these letters and value $b$ at $i$ disagrees everywhere with $x$. Include both as rows of an array, filling each column independently. Swap their entries at $i$. The first row has left $D$, so the second must enter. We have reproduced the same boundary at the new letters off $i$.
+Start with a pattern in $D$ and change one letter at a time until reaching a nonzero global shift of it, which lies outside $D$. At the first exit, write $x$ for the last pattern in $D$ and $a\to b$ for the change at coordinate $i$. Choose any other letters off $i$ that differ everywhere from those of $x$. The word with these letters and value $b$ at $i$ disagrees everywhere with $x$. Include both as rows of an array, filling each column independently. Swap their entries at $i$. The first row has left $D$, so the second must enter. We have reproduced the same boundary at the new letters off $i$.
 
-For $k\ge3$, any two assignments off $i$ have an intermediate assignment differing everywhere from both. Two applications of the swap therefore give every word with value $a$ at $i$. This is a full star by cardinality. For $|C|\le2$ at most one swap suffices, even for $k=2$.
+For $k\ge3$, any two assignments off $i$ have an intermediate assignment differing everywhere from both. Two applications of the swap therefore give every word with value $a$ at $i$. This is a full star by cardinality. For $|C|\le2$ there is at most one coordinate off $i$, so at most one swap suffices even for $k=2$. In both cases the description of $\mathcal A$ by all extensions of $D$ makes $\mathcal A$ a star.
 
-Finally suppose three coordinates of maximum degree occur together and $k=2$. Select the words having at least two zeros on those three coordinates. Any two such words share a zero. Exactly four of the eight patterns qualify, giving size $M$. No coordinate has a fixed label throughout the family, so this maximum is not a star.
+Finally suppose $k=2$ and three distinct coordinates of maximum degree belong to exactly the same supports. Select the words having at least two zeros on those three coordinates. Any two such words share a zero. Exactly four of the eight patterns qualify, giving size $M$. No coordinate has a fixed label throughout the family, so this maximum is not a star.
 
 ## Formal verification
 
