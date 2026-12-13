@@ -44,7 +44,7 @@ If voter $i$ belongs to $d_i$ losing coalitions, pairing each with its deletion 
 
 The last two rows satisfy $L=6t$ and cover the two parities by repeated extension. Relabel the exceptional voter last. The total swing count is $(2n-1)t$, giving the claimed vector.
 
-Lean checks all five finite games, the extension and normalization. The construction is for simple games without a weightedness requirement. OpenAI Codex assisted with the initial rules, construction and formal proof.
+Lean checks all five finite games, the extension and normalization. The construction is for simple games without a weightedness requirement. Discovered using GPT-6.2 Astra.
 
 ## References
 

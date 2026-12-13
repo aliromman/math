@@ -69,7 +69,7 @@ $$
 
 This is also zero when $W\le0$. Divide by $H^2M^2$ to obtain area in the two difference coordinates. The change from two shares to these differences has absolute determinant three. The triangle has probability density two, and there are three choices of loser. Multiplying by $2\cdot3/3$ gives the formula.
 
-Lean checks the area calculation including the treatment of ties, the support, the maximum jump and the rational reversals. OpenAI Codex assisted with the derivation and formal proof.
+Lean checks the area calculation including the treatment of ties, the support, the maximum jump and the rational reversals. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

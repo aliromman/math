@@ -61,7 +61,7 @@ $$
 
 Indeed, the difference vanishes at zero and has derivative $\log t-1+1/t\ge0$ for $t=(1-x/2)/(1-x)\ge1$. The parenthesis in $P$ is the weighted mean of $(2-p_j)/(1-p_j)$ with weights $p_j$. Concavity of the logarithm and the scalar inequality therefore give $\log P\ge\log2-1$. Each flag has limiting loss probability at most $1-P\le1-2/e$, proving the result.
 
-Lean verifies the allocation comparison, equidistribution and frequency limit, flag weights and probability inequality. OpenAI Codex assisted with the fixed-cutoff argument, probability estimate and formalization.
+Lean verifies the allocation comparison, equidistribution and frequency limit, flag weights and probability inequality. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

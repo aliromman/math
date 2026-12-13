@@ -44,7 +44,7 @@ $$
 
 In either case $A\le9e$. Division by $T$ gives the bound $1/[9(2n-1)]\ge1/(18n)$.
 
-Lean verifies the complete-game bound and the weighted specialization. The formal complete-rule theorem also covers constant monotone rules, assigning zero normalized entries when $T=0$. OpenAI Codex assisted with the symmetrization and formalization.
+Lean verifies the complete-game bound and the weighted specialization. The formal complete-rule theorem also covers constant monotone rules, assigning zero normalized entries when $T=0$. Discovered using GPT-6.2 Astra.
 
 ## References
 
