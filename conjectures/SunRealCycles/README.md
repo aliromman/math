@@ -1,46 +1,40 @@
 # Disproof of Sun’s Conjecture 3.10(ii) on simultaneous distinct differences and products in a circular order
 
-Place $2,3,4,6$ around a circle. Every order repeats a directed difference or a product of neighboring numbers. More generally, a set of four positive numbers fails exactly when its middle numbers are the harmonic and arithmetic means of its smallest and largest numbers.
+**Abstract.** Four positive numbers can fail to admit a circular order with distinct adjacent products and distinct directed differences. We characterize all failures. The middle two numbers must be the harmonic and arithmetic means of the extremes, in that order. An example is $2,3,4,6$.
 
-Sun conjectured that any set of more than three distinct nonzero real numbers admits an order in which the adjacent differences are pairwise distinct and the adjacent products are also pairwise distinct. The sole stated exception is a set of the form $`\{s,-s,t,-t\}`$. Four positive integers fall outside that exception. The first part of the conjecture asks for distinct sums and products, with three stated exceptions. The journal published the paper in 2019. The author’s version 9 lists the question as Conjecture 3.10(ii) on pp. 12–13. Versions 6 and 8 list it as 3.12(ii). [Zhi-Wei Sun, *Some new problems in additive combinatorics*](https://arxiv.org/pdf/1309.1679v9#page=12)
+## The problem and a counterexample
 
-## Proof
+Sun's Conjecture 3.10(ii) asks for a circular ordering of any $n>3$ distinct nonzero real numbers such that the $n$ products $x_i x_{i+1}$ are pairwise distinct and so are the $n$ differences $x_i-x_{i+1}$, with indices taken modulo $n$. The stated exception is a set $\lbrace s,-s,t,-t\rbrace$.
 
-The two pairs $`\{2,6\}`$ and $`\{3,4\}`$ have equal products:
+For $2,3,4,6$ the equality $2\cdot6=3\cdot4$ rules out placing 2 next to 6, since 3 and 4 would then also be adjacent. This forces the circle $(2,3,6,4)$ up to rotation and reversal. But $6-4=4-2$. Reversal negates both differences, so it cannot help. All four numbers are positive, which excludes Sun's exception.
 
-$$
-2\cdot 6=3\cdot 4=12.
-$$
+## Why exactly two means occur
 
-If one pair occupies opposite points of the circle, so does the other. Distinct adjacent products therefore require both pairs to occupy opposite points. Up to rotation and reversal, this leaves the order $(2,3,6,4)$. Its last two directed differences coincide:
-
-$$
-6-4=4-2=2.
-$$
-
-Reversing the circle changes the signs of both equal differences. Thus every order fails the second part of the conjecture.
-
-## Classification for four positive numbers
-
-Fix $0<a<b<c<d$. Every order fails exactly when
+**Theorem.** For $0<a<b<c<d$, every circular order fails one of the two distinctness conditions if and only if
 
 $$
 b=\frac{2ad}{a+d},\qquad c=\frac{a+d}{2}.
 $$
 
-Equivalently, $ad=bc$ and $a+d=2c$. Under these conditions the equal products force $a,d$ to be opposite and $b,c$ to be opposite. The midpoint $c$ must then lie between $a$ and $d$ along the circle, which repeats a directed difference.
+**Proof.** These identities are equivalent to $ad=bc$ and $a+d=2c$. Under the first equality, distinct products force $a,d$ to be opposite. The path between them through $c$ then repeats a difference by the second equality.
 
-For the converse, suppose every order fails. In $(a,c,b,d)$ the only possible repeated difference requires $a+d=b+c$, and the only possible repeated product requires $ad=bc$. In $(a,b,d,c)$ the products are always distinct. Its differences can repeat only when $a+d=2b$ or $a+d=2c$. Thus $a+d=b+c$ is impossible, since $2b<b+c<2c$, and $ad=bc$ follows. Now $b<\sqrt{bc}=\sqrt{ad}\le (a+d)/2$, so $a+d=2c$.
+Conversely, suppose every order fails. Consider two circles.
 
-Sun also discussed the real-number problem in a 2013 lecture. Searches by conjecture number, adjacent differences and products, and the four witness values found no earlier disproof of this assertion. [Sun’s Zhejiang University lecture, slide 35](https://www.mathnet.ru/PresentFiles/21090/sun.pdf#page=35)
+* In $(a,c,b,d)$, the two negative differences coincide only if $a+d=b+c$. The two positive differences are unequal since $c-b<d-a$. A product can repeat only on disjoint edges, and $ac<bd$, leaving just $bc=ad$.
+* In $(a,b,d,c)$ the products are distinct, since $ab<cd$ and $ac<bd$. A repetition among the two negative differences requires $a+d=2b$, and among the two positive differences it requires $a+d=2c$.
 
-## Verification
+The second circle rules out $a+d=b+c$, since $2b<b+c<2c$. The first now forces $ad=bc$. Consequently
 
-From the repository root run
+$$
+b<\sqrt{bc}=\sqrt{ad}\le\frac{a+d}{2},
+$$
 
-```sh
-# Run at the merge commit for PR #19.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+so only $a+d=2c$ remains. This proves the converse.
 
-The Lean statement includes both parts and all three exceptional forms. The proof checks the classification, the example, and its exclusion from the exceptional forms. OpenAI Codex found the counterexample and classification and wrote the mathematical and Lean proofs.
+The classification concerns positive quadruples. It leaves Sun's sums-and-products assertion in part (i) separate.
+
+**Formal verification.** Lean verifies the equivalence, the numerical counterexample and the failure of the conjecture with its stated exceptions. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+Z.-W. Sun, [Some new problems in additive combinatorics](https://arxiv.org/pdf/1309.1679v9#page=12), *Nanjing University Journal of Mathematical Biquarterly* **36** (2019), 134–155. Conjecture 3.10(ii) in version 9 appears as 3.12(ii) in versions 6 and 8.

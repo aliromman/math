@@ -1,38 +1,52 @@
 # Proof of Kurz’s Conjecture 8 on Banzhaf approximation in weighted voting games
 
-For every weighted voting rule on $n\geq2$ voters, its normalized Banzhaf vector $p$ satisfies
+For every weighted voting game on $n\ge2$ voters, the normalized Banzhaf vector $p$ satisfies
 
-```math
-\left\|p-\frac{(2,\ldots,2,1)}{2n-1}\right\|_1\geq\frac{1}{18n}.
-```
+$$
+\left\lVert p-\frac{(2,\ldots,2,1)}{2n-1}\right\rVert_1\ge\frac1{18n}.
+$$
 
-The bound holds even for complete simple games, in which every two voters can be ranked by their ability to replace each other in a winning coalition. Equal-weight voting gives distance $2(n-1)/(n(2n-1))$, so the minimum distance has order $1/n$.
+This proves Kurz’s Conjecture 8 [1]. In fact the same bound holds for every complete simple game. Equal weights give the uniform vector, at distance $2(n-1)/(n(2n-1))$, so the order $1/n$ is optimal. Kurz and Napel [2] gave weighted examples with distance asymptotic to $1/(2n)$.
 
-Sascha Kurz asked whether a positive constant works in place of $1/18$. Here a coalition wins if its total weight meets the quota. The Banzhaf index counts how often a voter can change a loss into a win, then divides by the total count for all voters. The distance adds the absolute error in each voter's share. [Kurz, *Ready for the design of voting rules?*, Conjecture 8](https://www.researchgate.net/publication/262992098_Ready_for_the_Design_of_Voting_Rules) · [Conjecture 15 in the 2014 preprint](https://arxiv.org/pdf/1405.0823#page=7)
+## Swaps and swing counts
 
-## Proof
+A simple game is a monotone rule $f$ on coalitions with values zero and one, with the empty coalition losing and the full coalition winning. A voter $i$ can replace $j$ if substituting $i$ for $j$ in any winning coalition containing $j$ but not $i$ preserves the win. A game is complete if every pair is comparable in this sense. For nonnegative real weights $w_i$ and quota $0<q\le\sum_i w_i$, the rule declaring a win at weight at least $q$ is complete, since the heavier voter can replace the lighter one.
 
-Call the first $n-1$ voters ordinary and the last voter distinguished. Let $b_i$ be voter $i$'s unnormalized number of decisive switches. Write $T=\sum_i b_i$ and $A=T/(2n-1)$. The ordinary voters would each need $2A$ switches. Their total error is $D=\sum_{i<n}|b_i-2A|$.
+Write $b_i$ for the number of losing coalitions that win upon adding $i$, and $T=\sum_i b_i$. A chain from the empty coalition to the full one contains a swing, so $T>0$ and $p_i=b_i/T$. Call the last voter $d$ distinguished and all others ordinary. Put
 
-**Swapping voters.** In a weighted rule, swapping ordinary voters $i$ and $j$ changes the outcome on exactly $|b_i-b_j|$ coalitions. To see this, suppose $i$ can replace $j$ in any winning coalition. For a coalition $S$ containing neither voter, the difference between their switch counts receives two contributions of $1$ exactly when $`S\cup\{i\}`$ wins and $`S\cup\{j\}`$ loses. Swapping the two voters changes the outcomes of those same two coalitions.
+$$
+A=\frac{T}{2n-1},\qquad D=\sum_{i\ne d}|b_i-2A|,\qquad e=D+|b_d-A|.
+$$
 
-An arbitrary permutation of ordinary voters changes at most $2D$ outcomes. Choose a moved voter $i$ with maximal $|b_i-2A|$. The swap of $i$ with its image costs at most $2|b_i-2A|$ and fixes $i$ in the remaining permutation. The triangle inequality for the number of changed outcomes proves the claim by induction.
+The distance in the theorem is $e/T$.
 
-**Making ordinary voters interchangeable.** Given a coalition, take the majority decision of all the permuted rules, counting a tie as a win. The new rule remains monotone. If it differs from the original on a coalition, at least half of the permuted rules differ there. Summing over coalitions shows that at most $4D$ outcomes have changed. Each individual switch count changes by at most $4D$, since it is the number of winning coalitions containing that voter minus the number of winning coalitions excluding that voter.
+Measure the distance between two rules by the number of coalitions on which they differ. Swapping voters $i,j$ in a complete rule changes exactly $|b_i-b_j|$ outcomes. Indeed, for each $S$ containing neither voter the contribution to $b_i-b_j$ is
 
-In the new rule, either the distinguished voter has zero switches or this voter can replace any ordinary voter. Indeed, if some $k$ ordinary voters lose but win upon adding the distinguished voter, then the same is true of every set of $k$ ordinary voters. A coalition of at most $k-1$ ordinary voters still loses upon adding an ordinary voter. A coalition of at least $k$ ordinary voters wins upon adding the distinguished voter.
+$$
+2\big(f(S\cup\lbrace i\rbrace)-f(S\cup\lbrace j\rbrace)\big).
+$$
 
-Let $e=|b_n-A|+D$. If the new distinguished voter has zero switches, then $A\leq |b_n-A|+4D$. Otherwise compare the distinguished voter with any ordinary voter in the new rule. Their new switch counts are in the reverse weak order from the target values $A$ and $2A$. The triangle inequality gives $A\leq e+8D$. Thus $A\leq9e$ in either case. Dividing by $T$ gives $`\|p-(2,\ldots,2,1)/(2n-1)\|_1\geq1/(9(2n-1))\geq1/(18n)`$.
+All nonzero differences have the same sign by comparability. Each changes two outcomes under the swap.
 
-## Earlier results and verification
+It follows that any permutation of the ordinary voters changes at most $2D$ outcomes. Choose a moved voter $i$ maximizing $|b_i-2A|$ among moved voters. Factoring off the transposition of $i$ with its image leaves a permutation fixing $i$, and the transposition costs at most $2|b_i-2A|$. Repeat. The triangle inequality applies because relabelling both rules preserves distance, and each voter is charged at most once.
 
-Kurz and Napel computed finite optima and constructed weighted voting rules with distance asymptotic to $1/(2n)$. Their analytical construction gives an upper bound on the best attainable error. The original conjecture asks for a lower bound that applies to every weighted rule. A search for the conjecture and the target vector found no earlier universal lower bound. [Kurz and Napel, Section 5.3 and Appendix B](https://arxiv.org/pdf/1202.6245#page=16)
+## A symmetric rule
 
-From the repository root, run
+Let $g$ take the majority decision over all ordinary permutations of $f$, counting a tie as a win. This is monotone and symmetric in the ordinary voters. Wherever $g$ and $f$ differ, at least half the permutations disagree with $f$. Averaging the distance bound shows that $g$ changes at most $4D$ outcomes. Each swing count changes by at most $4D$, since it equals the number of winning coalitions containing the voter minus the number excluding the voter.
 
-```sh
-# Run at the merge commit for PR #58.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+In $g$, either $d$ has no swing or $d$ can replace every ordinary voter. Indeed, given a swing for $d$ at some size $k$, every set of $k$ ordinary voters loses and wins upon adding $d$. With fewer than $k$ ordinary voters, adding another ordinary voter still loses. With at least $k$, adding $d$ wins.
 
-The project pins Lean 4.36.0 and Mathlib. [Statement.lean](Statement.lean) defines the weighted conjecture directly from the vote totals and decisive switches. [Solution.lean](Solution.lean) proves it through the stronger result for complete games and checks the axioms. OpenAI Codex developed the symmetrization argument and wrote the Lean proof.
+If $d$ has no swing in $g$, then $A\le |b_d-A|+4D$. Otherwise the new swing count of $d$ is at least that of any ordinary voter $i$, by the same pairwise difference identity. Hence $b_i-b_d\le8D$ and
+
+$$
+A=2A-A\le |2A-b_i|+8D+|b_d-A|\le e+8D.
+$$
+
+In either case $A\le9e$. Division by $T$ gives the bound $1/[9(2n-1)]\ge1/(18n)$.
+
+Lean verifies the complete-game bound and the weighted specialization. The formal complete-rule theorem also covers constant monotone rules, assigning zero normalized entries when $T=0$. In that case the distance is one because the target entries sum to one. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 8. See also [preprint, Conjecture 15](https://arxiv.org/pdf/1405.0823#page=6).
+2. S. Kurz and S. Napel. [Heuristic and exact solutions to the inverse power index problem for small voting bodies](https://doi.org/10.1007/s10479-012-1293-0). *Annals of Operations Research* **215** (2014), 137–163, [preprint, §5.3 and Appendix B](https://arxiv.org/pdf/1202.6245#page=16).

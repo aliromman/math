@@ -1,30 +1,27 @@
 # Disproof of Sun’s Conjecture 3.3(ii) on distinct cyclic differences in finite abelian groups of odd order
 
-In any finite abelian group of odd order $N\ge5$, take any $N-2$ elements. No circular ordering of those elements has distinct directed differences between neighbors. The smallest example is $`\{0,1,2\}`$ modulo $5$.
+**Abstract.** Delete any two elements from a finite abelian group of odd order at least five. No circular ordering of the remaining elements has pairwise distinct directed differences. The obstruction comes from the one nonzero group element that would have to be missing among the differences.
 
-In Conjecture 3.3, Sun asked whether every subset of $n>2$ elements of a finite abelian group of odd order has a circular ordering with distinct adjacent sums. He also conjectured that a circular ordering with distinct adjacent differences exists whenever $n\nmid N$. The obstruction concerns the second assertion. [Zhi-Wei Sun, *Some new problems in additive combinatorics*, Conjecture 3.3, p. 9 (2019)](https://arxiv.org/pdf/1309.1679#page=9)
+## The missing difference
 
-## Proof
-
-The directed differences of a circle always sum to zero:
+Let $G$ be a finite abelian group of odd order $N$, and let $A\subseteq G$ have $n>2$ elements. In Conjecture 3.3(ii), Sun asks whether $n\nmid N$ guarantees a circular ordering $a_1,\ldots,a_n$ of $A$ in which the differences
 
 $$
-(a_1-a_2)+(a_2-a_3)+\cdots+(a_n-a_1)=0.
+a_1-a_2,\ a_2-a_3,\ \ldots,\ a_n-a_1
 $$
 
-They are all nonzero. If $n=N-2$ and they were distinct, they would cover all nonzero elements except one element $d$. In a group of odd order, the nonzero elements come in pairs $x,-x$, so their total is zero. The sum of the differences would therefore be $-d\ne0$, a contradiction. Since $N-2>2$ and $N=(N-2)+2$, the divisibility hypothesis holds.
+are pairwise distinct.
 
-Sun cites a sequence about circular orders of $N-1$ elements. Searches by conjecture number, cyclic differences, and the missing-two obstruction found no earlier disproof of Conjecture 3.3(ii). The zero-sum condition for a cycle is classical. [Sun’s OEIS sequence A228762](https://oeis.org/A228762) · [Lev, *Sums and differences along Hamiltonian cycles* (2010)](https://www.sciencedirect.com/science/article/pii/S0012365X09001733)
+**Theorem.** If $N\ge5$ and $n=N-2$, every such ordering has a repeated difference.
 
-## Verification
+**Proof.** All differences are nonzero because the entries are distinct. If the differences were also distinct, they would exhaust $G\setminus\lbrace0\rbrace$ except for a single element $d$.
 
-From the repository root run
+The sum of the nonzero elements of $G$ is zero. Indeed, inversion $x\mapsto-x$ pairs them without fixed points, since a group of odd order has no element of order two. Thus the differences would sum to $-d\ne0$. But in a circular order each entry occurs once with either sign, so the sum telescopes to zero. This contradiction proves the theorem.
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
+Since $N=n+2$ and $n>2$, the required nondivisibility holds. Already $\lbrace0,1,2\rbrace$ in $\mathbb Z/5\mathbb Z$ disproves the assertion. The zero-sum argument applies to directed differences. Sun's separate question in part (i) concerns distinct adjacent sums.
 
-The formal proof establishes the obstruction for every odd-order abelian group and applies it modulo $5$. OpenAI Codex found the counterexample and wrote the argument and Lean proof.
+**Formal verification.** Lean proves the obstruction uniformly for finite abelian groups of odd order and uses the example modulo five to negate the conjecture. Discovered using GPT-6.2 Astra.
 
-Zhi-Wei Sun, “Some new problems in additive combinatorics,” Nanjing University Journal of Mathematical Biquarterly 36 (2019), 134–155. The author’s version arXiv:1309.1679v9 gives Conjecture 3.3(ii), p. 9. [Publication](https://arxiv.org/pdf/1309.1679v9#page=9)
+## Reference
+
+Z.-W. Sun, [Some new problems in additive combinatorics](https://arxiv.org/pdf/1309.1679v9#page=9), *Nanjing University Journal of Mathematical Biquarterly* **36** (2019), 134–155, Conjecture 3.3(ii).
