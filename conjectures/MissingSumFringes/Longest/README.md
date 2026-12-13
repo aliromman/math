@@ -100,7 +100,7 @@ $$
 
 The denominator is the limiting probability of the conditioning event. After division by $(\lfloor k/2\rfloor+1)2^{-k/2}$ it is at least $\min(D_0,D_1)>0$, by the term of matching parity. Each rescaled weight is at most $2^{j/2}$. Subtracting $k/2$ inside the quotient leaves $H_j-jD_j/2$ in place of $aD_j+H_j$. The convergent series above therefore bounds the error uniformly.
 
-**Formal verification.** Lean proves that an admissible rule exists, that one limit works for every rule, and that the error is bounded with limiting slope $1/2$. OpenAI Codex assisted with the argument and formalization.
+**Formal verification.** Lean proves that an admissible rule exists, that one limit works for every rule, and that the error is bounded with limiting slope $1/2$. Discovered using GPT-6.2 Astra.
 
 Green and Morris obtained the critical exponential rate for the one-sided hole count. Mazur proved faster decay with zero occupied. Estimate (1) retains the last-hole position and applies directly to finite windows.
 

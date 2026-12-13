@@ -33,7 +33,7 @@ so only $a+d=2c$ remains. This proves the converse.
 
 The classification concerns positive quadruples. It leaves Sun's sums-and-products assertion in part (i) separate.
 
-**Formal verification.** Lean verifies the equivalence, the numerical counterexample and the failure of the conjecture with its stated exceptions. OpenAI Codex assisted with the example, classification and proof.
+**Formal verification.** Lean verifies the equivalence, the numerical counterexample and the failure of the conjecture with its stated exceptions. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

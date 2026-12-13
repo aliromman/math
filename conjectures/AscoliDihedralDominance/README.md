@@ -91,9 +91,10 @@ taking the quotient as zero when $D_m=0$. In the following ranges replace this e
 
 The least total lower bound is two, at $C_4$. This completes the comparison.
 
-**Formal verification.** Lean checks the moment estimates, the reduction and finite counts, the strict comparison and the quantitative bound. OpenAI Codex assisted with the argument and formalization.
+**Formal verification.** Lean checks the moment estimates, the reduction and finite counts, the strict comparison and the quantitative bound. Discovered using GPT-6.2 Astra.
 
 ## References
 
 1. R. Ascoli, J. Cheigh, G. Z. Dantas e Moura, R. Jeong, A. Keisling, A. Lilly, S. J. Miller, P. Ngamlamai and M. Phang, [Sum and Difference Sets in Generalized Dihedral Groups](https://arxiv.org/abs/2210.00669), 2022, Conjectures 1.6–1.7. [Published chapter](https://doi.org/10.1007/978-3-032-08549-8_1).
 2. Y. Amit, L. Chen, C. Housholder, J. Im, J. Khan, S. J. Miller, M. Palomares and D. Pradhan, [Product and Quotient Set Dominance in Finite Groups](https://arxiv.org/abs/2610.12912), 2026, Theorems 1.5 and 6.2.
+3. S. J. Miller and K. Vissuet, [Most subsets are balanced in finite groups](https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/MillerVissuet_CANT2011_MSTDFiniteGroups_FinalVersion.pdf), in M. B. Nathanson (ed.), *Combinatorial and Additive Number Theory*, Springer (2014), 147–157.

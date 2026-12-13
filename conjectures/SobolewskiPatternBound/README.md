@@ -44,7 +44,7 @@ The low $K$ bits are the complement of the padded expansion of $n-1$. They start
 
 The pattern varies with $j$. This argument leaves open the proposed sharp asymptotic intercept for each fixed pattern.
 
-**Formal verification.** Lean checks the occurrence convention, minimal pair, step threshold and family estimate. It uses $j=5$ to refute the conjecture. OpenAI Codex assisted with the construction and formal proof.
+**Formal verification.** Lean checks the occurrence convention, minimal pair, step threshold and family estimate. It uses $j=5$ to refute the conjecture. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

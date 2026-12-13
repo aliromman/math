@@ -42,10 +42,10 @@ As $|S+S|\ge r$, it suffices to treat $r(M-1)<16$. Together with $rM\ge19$ this 
 
 This proves the ordinary lower bound and completes the disproof. The exact restricted minimum is left undetermined.
 
-**Formal verification.** Lean takes both minima over actual subsets and verifies the construction, the ordinary lower bound and the failure of the formula. OpenAI Codex assisted with the construction, review and formalization.
+**Formal verification.** Lean takes both minima over actual subsets and verifies the construction, the ordinary lower bound and the failure of the formula. Discovered using GPT-6.2 Astra.
 
 ## References
 
-1. B. Bajnok, [On the minimum size of restricted sumsets in cyclic groups](https://doi.org/10.1007/s10474-015-0546-1), *Acta Mathematica Hungarica* (2015), Conjecture 9 and [the construction on p. 4](https://arxiv.org/pdf/1305.2141#page=4).
+1. B. Bajnok, [On the minimum size of restricted sumsets in cyclic groups](https://doi.org/10.1007/s10474-015-0546-1), *Acta Mathematica Hungarica* **148** (2016), 228–256, Conjecture 9 and [the construction on p. 4](https://arxiv.org/pdf/1305.2141#page=4).
 2. B. Bajnok, [Open Problems About Sumsets in Finite Abelian Groups: Minimum Sizes and Critical Numbers](https://doi.org/10.1007/978-3-319-68032-3_2), *Combinatorial and Additive Number Theory II* (2017), 9–23, discussion after Conjecture 5.
 3. B. Bajnok, [A Walk Through Some Newer Parts of Additive Combinatorics](https://doi.org/10.1007/978-3-031-62166-6_2), *Springer Proceedings in Mathematics & Statistics* **462** (2024), 17–33, Problem 9.

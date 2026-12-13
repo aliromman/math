@@ -4,7 +4,7 @@
 
 ## The missing difference
 
-Let $G$ have odd order $N$, and let $A\subseteq G$ have $n>2$ elements. In Conjecture 3.3(ii), Sun asks whether $n\nmid N$ guarantees a circular ordering $a_1,\ldots,a_n$ of $A$ in which the differences
+Let $G$ be a finite abelian group of odd order $N$, and let $A\subseteq G$ have $n>2$ elements. In Conjecture 3.3(ii), Sun asks whether $n\nmid N$ guarantees a circular ordering $a_1,\ldots,a_n$ of $A$ in which the differences
 
 $$
 a_1-a_2,\ a_2-a_3,\ \ldots,\ a_n-a_1
@@ -20,7 +20,7 @@ The sum of the nonzero elements of $G$ is zero. Indeed, inversion $x\mapsto-x$ p
 
 Since $N=n+2$ and $n>2$, the required nondivisibility holds. Already $\lbrace0,1,2\rbrace$ in $\mathbb Z/5\mathbb Z$ disproves the assertion. The zero-sum argument applies to directed differences. Sun's separate question in part (i) concerns distinct adjacent sums.
 
-**Formal verification.** Lean proves the obstruction uniformly for finite abelian groups of odd order and uses the example modulo five to negate the conjecture. OpenAI Codex assisted with the counterexample and proof.
+**Formal verification.** Lean proves the obstruction uniformly for finite abelian groups of odd order and uses the example modulo five to negate the conjecture. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

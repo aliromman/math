@@ -46,7 +46,7 @@ The interval has ordinary integer triple sums from 18 through 33 without gaps, s
 
 A second witness is $A=\lbrace0,1,3,4,5,9\rbrace$ modulo 11. Listing its twenty triples gives $\mathbb F_{11}\setminus\lbrace0\rbrace$, and each nonzero shift retains only three elements. Here $3(6-3)+1=10<11$. Xiao and Li studied the repeated-entry phenomenon for the squares modulo 17, and Zhang and Yang list the order-11 set and its sums. The inverse problem gives these calculations a common interpretation.
 
-**Formal verification.** Lean checks the negation of Conjecture 7, both witnesses, completeness of the normalized enumeration, the affine classification and the orbit sizes. OpenAI Codex assisted with the connection to the conjecture, the classification and the formalization.
+**Formal verification.** Lean checks the negation of Conjecture 7, both witnesses, completeness of the normalized enumeration, the affine classification and the orbit sizes. Discovered using GPT-6.2 Astra.
 
 ## References
 

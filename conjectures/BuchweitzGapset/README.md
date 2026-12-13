@@ -47,7 +47,7 @@ Counting these short intervals and adding $70n-35$ gives the following values.
 
 For $n\ge5$, the inclusion $nG\subseteq[n,71n]$ gives $|nG|\le70n+1\le40(2n-1)$. Therefore $\mathcal B(G)=\lbrace2,4\rbrace$, with a strict valley at order three. The same example settles both the general questions and their restrictions to numerical semigroups.
 
-**Formal verification.** Lean checks the gapset condition, the exact obstruction set and the strict valley for this gapset. OpenAI Codex assisted with the construction and proof.
+**Formal verification.** Lean checks the gapset condition, the exact obstruction set and the strict valley for this gapset. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

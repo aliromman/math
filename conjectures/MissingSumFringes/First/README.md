@@ -99,7 +99,7 @@ $$
 
 This proves the theorem.
 
-**Formal verification.** Lean checks the finite estimate, the two-end limit and the margin calculation, including the uniform error bound and the slope. OpenAI Codex assisted with the proof and formalization.
+**Formal verification.** Lean checks the finite estimate, the two-end limit and the margin calculation, including the uniform error bound and the slope. Discovered using GPT-6.2 Astra.
 
 Green and Morris obtained the critical exponential rate for the one-sided hole count. Mazur proved faster decay with zero occupied. Estimate (1) retains the last-hole position and applies directly to finite windows.
 

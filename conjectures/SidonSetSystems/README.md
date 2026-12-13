@@ -64,7 +64,7 @@ It follows that $h_A-h_C$ is linear on linear probes. Indeed, for the top faces 
 
 A linear support difference means that the convex hulls are translates. All points are vertices, so $A,C$ are translates, as are $B,D$. Evaluating at the numerical solution gives translates of shapes with minimum zero, hence identical shapes. The collision is trivial.
 
-Consequently every nontrivial collision has $U_A=U_B$, and the lemma also forces $U_C=U_D=U_A$ (apply the preceding argument to the other side if $U_C\ne U_D$). Each figure contains zero, and all coordinates together span $V^{\ast}$. Thus any one row spans $V^{\ast}$ and its numerical values determine the whole solution.
+Applying the argument to both sides of a nontrivial collision gives $U_A=U_B$ and $U_C=U_D$. Taking spans of differences in $A+B=C+D$ gives $U_A+U_B=U_C+U_D$, so all four spaces coincide. Each figure contains zero, and all coordinates together span $V^{\ast}$. Thus any one row spans $V^{\ast}$ and its numerical values determine the whole solution.
 
 ## Separating the survivors
 
@@ -72,7 +72,7 @@ Join two distinct surviving shapes if they occur together in a nontrivial collis
 
 Equal translated sumsets have equal minima. Base-three digits recover the unordered pair of colors from this minimum, even when the colors coincide. Subtracting the minimum recovers a collision of shapes. In any nontrivial collision distinct shapes have distinct colors, so the color pair identifies the summands, a contradiction. We have obtained a Sidon family of the asserted size.
 
-**Formal verification.** Lean proves the exact pair case, the limit for each fixed $k\ge2$ and the deficit estimate for $k\ge3$. AI agents assisted with the construction and its mathematical and formal proofs.
+**Formal verification.** Lean proves the exact pair case, the limit for each fixed $k\ge2$ and the deficit estimate for $k\ge3$. Discovered using GPT-6.2 Astra.
 
 ## References
 

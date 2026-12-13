@@ -93,10 +93,10 @@ $$
 
 These intervals are disjoint since $b^r-2b=(r-1)(2b-1)>0$. The fraction of $[0,Y]$ covered rises inside each interval and falls in each gap. At $Y=2ba_m$ it is $(1-1/(2b))\sum_{j=0}^m b^{-rj}\le c$. On a logarithmic interval $[u,v]$ the reciprocal mass is at most $v-u+1$ by integral comparison. Only $O_r(1+\log(1+Y))$ intervals meet $[0,Y]$, so the error divided by $Y$ tends to zero. Each density is at most $c$, and the lower bound gives equality for the maximum.
 
-**Formal verification.** Lean proves the dyadic estimate, the density comparison at integer and real cutoffs, the product argument and attainment. OpenAI Codex assisted with the multicolor lower bound and its formalization.
+**Formal verification.** Lean proves the dyadic estimate, the density comparison at integer and real cutoffs, the product argument and attainment. Discovered using GPT-6.2 Astra.
 
 ## References
 
 1. D. Conlon, J. Fox and H. T. Pham, [The upper logarithmic density of monochromatic subset sums](https://doi.org/10.1112/mtk.12167), *Mathematika* **68** (2022), 1292–1301, Theorem 1, Lemma 2 and Conjecture 10.
 2. P. Erdős, [Some new problems and results in number theory](https://www.renyi.hu/~p_erdos/1982-32.pdf), *Number Theory* (Mysore, 1981), Lecture Notes in Mathematics **938** (1982), 50–74.
-3. P. Erdős, [Miscellaneous problems in number theory](https://renyi.hu/~p_erdos/1982-08.pdf), *Congressus Numerantium* **34** (1982), 25–45.
+3. P. Erdős, [Miscellaneous problems in number theory](https://www.renyi.hu/~p_erdos/1982-08.pdf), *Congressus Numerantium* **34** (1982), 25–45.
