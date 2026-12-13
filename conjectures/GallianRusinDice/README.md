@@ -1,40 +1,49 @@
-# Proof of Gallian and Rusin’s conjecture on the number of 105-sided solution dice
+# Proof of Gallian and Rusin’s conjecture on 105-sided solution dice
 
-Gallian and Rusin asked how many different 105-sided dice can occur in a game that has the same sum distribution as ordinary dice. There are exactly **40**. Every one can occur in a game of three dice. Allowing more dice introduces no other labeling.
+**Abstract.** Exactly 40 labelings of a 105-sided die can occur in a game with the ordinary sum distribution. Each is a sum of three arithmetic progressions, and each occurs in a game of three dice. A norm estimate for odd face counts reduces games of arbitrary length to a finite calculation.
 
-The 40 have a simple description. Let $i$, $j$, and $k$ range independently over $0,1,2$, over $0,\ldots,4$, and over $0,\ldots,6$. Give the 105 faces the labels
+## A description by progressions
+
+A die has equally likely faces with positive integer labels. We identify labelings up to permutation. A *solution die* occurs among $n\ge 2$ independent dice, each with the same number $m$ of faces, whose sum has the same distribution as the sum of $n$ ordinary dice labeled $1,\ldots,m$.
+
+Gallian and Rusin [1, p. 259] conjectured that their lower bound of 40 is exact for $m=105$. Chao and coauthors [2] classified games of two dice when the face count is a product of three distinct primes. Here the number of dice is unrestricted.
+
+**Theorem.** A 105-sided die is a solution die if and only if its multiset of labels is
 
 $$
-1+ai+bj+ck,\qquad a\mid35,\quad b\mid21,\quad c\mid15.
+1+ai+bj+ck,\qquad 0\le i<3,\quad 0\le j<5,\quad 0\le k<7,
 $$
 
-Take positive divisors and count repeated labels with their multiplicities. The 64 choices of $(a,b,c)$ give 40 distinct multisets. Their shared description also proves that no other type of die appears.
+with one face per integer triple and positive divisors $a\mid35$, $b\mid21$, $c\mid15$. These 64 choices yield 40 distinct dice. Each has two companions that complete a game.
 
-## The question
+For instance, $(a,b,c)=(1,3,15)$ gives the ordinary die by mixed radix expansion. For $(1,1,1)$ the labels occupy just the interval from 1 to 13.
 
-J. A. Gallian and D. J. Rusin posed the 105-sided conjecture on p. 259 of *Cyclotomic polynomials and nonstandard dice*, Discrete Mathematics **27** (1979), 245–259. A solution die has positive integer labels and can occur among two or more 105-sided dice whose sum frequencies agree with the same number of standard dice. Permuting the faces preserves the die. The authors had already established the lower bound of 40 for products of three distinct primes. Chao, Gabel, Larson and Nasr classified the games of two such dice in 2024. [Original article](https://doi.org/10.1016/0012-365X(79)90161-4) · [Two-dice theorem](https://arxiv.org/abs/2408.10331)
+## An odd face count bounds multiplicities
 
-## Why the list is complete
+Write $S_m(X)=1+X+\cdots+X^{m-1}$ and encode a die by $P(X)=\sum_f X^{f-1}$ over its faces. A game gives a product of $n$ such polynomials equal to $S_m^n$. Their positive integer leading coefficients multiply to one, so each die in a game is monic. Write $\Phi_d$ for the $d$-th cyclotomic polynomial. Since $S_m=\prod_{d\mid m,\ d>1}\Phi_d$, unique factorization forces each solution die to be a product of these irreducible factors.
 
-Write $P(X)=\sum_f X^{f-1}$ for one die. Its coefficients count the faces, so they are nonnegative and sum to 105. The frequency polynomial of a standard die is $S=1+X+\cdots+X^{104}$. In a game of $n$ dice, the product of their polynomials must equal $S^n$. Thus every irreducible factor of $P$ is one of the seven cyclotomic factors of $S$. Evaluating at one fixes the multiplicities of $\Phi_3,\Phi_5,\Phi_7$ at one each.
+Suppose $m$ is odd, $d>1$ divides $m$, and a solution die has $P=\Phi_d^e D$ with $e$ a nonnegative integer and $D\in\mathbb Z[X]$. If $z$ is a primitive $d$-th root, then $-z$ is not an $m$-th root, so $P(-z)\ne0$. Yet $\Phi_d(-X)-\Phi_d(X)$ has even coefficients. Thus $P(-z)/2^e$ is a nonzero algebraic integer. Its norm, taken over the primitive $d$-th roots, has absolute value at least one. For some such $z$ we must have
 
-**For every odd number $m$ of faces, a cyclotomic factor of multiplicity $e$ satisfies $2^e\le m$.** To see this, take a primitive $d$-th root $z$, where $d\mid m$, and write $P=\Phi_d^eD$. The coefficients of $\Phi_d(-X)-\Phi_d(X)$ are even. Thus $P(-z)/2^e$ is the value of an integer polynomial at $z$. It is nonzero because $-z$ is not an $m$-th root of unity, and $P$ divides a power of the standard die polynomial. Its product over all primitive $d$-th roots is a nonzero integer, the resultant with $\Phi_d$. For at least one such root, $|P(-z)|\ge 2^e$. The triangle inequality gives $|P(-z)|\le P(1)=m$.
+$$
+2^e\le |P(-z)|\le P(1)=m.
+$$
 
-For $m=105$, each of the four remaining exponents lies between zero and six. Only 40 of the $7^4=2{,}401$ products have valid face counts. The finite check has a short certificate. If $P$ is a die, its coefficients are the base-256 digits of $P(256)$, and each digit is at most 105. Every excluded product has a digit at least 128 among its lowest 48 digits. For every survivor the proof checks all coefficients, exhibits two companion dice, and verifies its arithmetic-progression formula.
+In particular the exponents for $m=105$ are at most six, independently of $n$.
 
-For example, $(a,b,c)=(1,3,15)$ gives the ordinary die by mixed-radix notation. With $(a,b,c)=(1,1,1)$, all labels lie between 1 and 13, and 6 can be rolled by several different faces.
+## The finite classification
 
-## Verification
+For a prime $p$, $\Phi_p(1)=p$. The three prime indices $3,5,7$ thus account for the full product $S_{105}(1)=105$. All remaining factors take positive integer values at one, so those values are one. Hence $P(1)=105$ forces $\Phi_3,\Phi_5,\Phi_7$ to occur once each. Let $v$ record the remaining exponents in order $15,21,35,105$. The following calculation specifies both the enumeration and the test for companions.
 
-From the repository root, run
+1. For each $v\in\lbrace0,\ldots,6\rbrace^4$ form $P_v=\Phi_3\Phi_5\Phi_7\prod_d\Phi_d^{v_d}$, with the product over the four remaining indices. Discard it if any of the lowest 48 digits of $P_v(256)$ in base 256 is at least 128. Every die survives, since its coefficients are its digits and sum to 105.
+2. The survivors number $12,16,12$ for $v_{15}=0,1,2$ respectively, with none for larger values. Expanding each gives only nonnegative coefficients. Denote the 40 vectors by $T$. Both steps use the recursion $\Phi_d(X)=(X^d-1)/\prod_{s\mid d,\ s<d}\Phi_s(X)$.
+3. For each $v\in T$, run through $u\in T$ and test whether $3\mathbf 1-v-u\in T$. All 40 tests have a witness. The corresponding products multiply to $S_{105}^3$, so every candidate is realized.
+4. For each divisor triple form the vector whose coordinate at $d$ counts the pairs $(r,h)$ among $(3,a),(5,b),(7,c)$ with $r\mid d$ and $d/r\mid h$. Removing duplicates gives exactly $T$.
 
-```sh
-# Run at the merge commit for PR #62.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+The last test follows from $S_r(X^h)=(X^{rh}-1)/(X^h-1)$ and $r\nmid h$. Its cyclotomic factors have indices $rs$ for $s\mid h$. Hence the vector describes precisely the product $S_3(X^a)S_5(X^b)S_7(X^c)$, which encodes the claimed labels. Unique factorization distinguishes the 40 multisets.
 
-`Statement.lean` states the exact count. The shared dice model and polynomial arithmetic are in [GallianRusin](../GallianRusin/). The other modules prove the multiplicity bound, extract the cyclotomic factors, check the finite list, and construct each three-dice game. The final theorems include the exact classification and the count. The kernel checks all finite certificates.
+**Formal verification.** Lean checks the odd-order bound and the finite certificates, proves the equivalence with the progression formula, and verifies the count and the three-dice realization. Discovered using GPT-6.2 Astra.
 
-Targeted searches for the 105-sided count, the original article, later work on dice relabeling, and public mathematical proof catalogues found the published two-dice classification and no earlier proof of the unrestricted count. AI developed the argument and Lean proofs. Gallian and Rusin introduced the cyclotomic method and the lower bound of 40.
+## References
 
-Joseph A. Gallian and David J. Rusin, Cyclotomic polynomials and nonstandard dice, unnumbered conjecture on exactly 40 solution dice of size 105, p. 259. [Publication](https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/nonstandarddice.pdf#page=15)
+1. J. A. Gallian and D. J. Rusin. [Cyclotomic polynomials and nonstandard dice](https://doi.org/10.1016/0012-365X(79)90161-4). *Discrete Mathematics* **27** (1979), 245–259.
+2. Y. Chao, J. Gabel, C. Larson and G. D. Nasr. [Revisiting dice relabeling using cyclotomic polynomials](https://doi.org/10.54550/ECA2025V5S2R9). *Enumerative Combinatorics and Applications* **5** (2025), S2R9. [Preprint](https://arxiv.org/abs/2408.10331).

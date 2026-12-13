@@ -1,54 +1,65 @@
 # Proof of Edelsbrunner, Garber and Saghafian’s Conjecture C on maximal planar hypertriangulations
 
-Edelsbrunner, Garber, and Saghafian’s Conjecture C holds at every level. We also obtain a local test. If a hypertriangulation has fewer triangles than the maximum, one can split a single face into three by inserting one admissible point. Each such step adds two triangles.
+**Abstract.** A planar hypertriangulation has the maximum number of triangles if and only if no single triangle can be split into three by inserting an admissible interior label. This proves Conjecture C of Edelsbrunner, Garber and Saghafian at every level. The proof assigns each triangle a positive integer weight whose total depends only on the boundary.
 
-## The question
+## Maximality and maximum size
 
-Take a finite set $A$ in the plane, with no three points on a line and no four on a circle. Choose $1\le k<|A|$. Label each $k$-point average by the subset of $A$ that produced it. A hypertriangulation triangulates the convex hull of these averages. It may omit some averages. Each edge must join two labels that differ by one exchange. If several labels give the same point, a triangulation may use at most one there.
+Let $A$ be a finite planar set with no three points collinear. For $1\le k<|A|$, place each $k$-subset of $A$ at the average of its elements. A hypertriangulation of level $k$ is an edge-to-edge triangulation of the convex hull of these averages, using some of the labels as vertices. Edge labels must differ by exchanging a single element. Coincident averages are permitted, but at most one label can be used at any location.
 
-A hypertriangulation is *maximal* if it admits no proper subdivision of the same kind. Is its triangle count as large as that of any level-$`k`$ hypertriangulation of $A$? The authors established the level-two case, cited the case of points in convex position, and posed the general question in §6, p. 30. [Original article, *Advances in Mathematics* 461 (2025), 110055](https://doi.org/10.1016/j.aim.2024.110055)
+A refinement at the same level must have each new triangle contained in an old one. A hypertriangulation is *maximal* if no such refinement has more triangles. It is *maximum* if no hypertriangulation at this level has more triangles. Edelsbrunner, Garber and Saghafian [1, §6] proved the level-two case of their conjecture and discuss the convex-position case. They also assume no four input points are cocircular. The argument below uses only noncollinearity.
 
-## A face weight
+**Theorem.** A hypertriangulation is maximum exactly when no triangle contains in its strict interior the average of a label adjacent by one exchange to all three corners. In particular every maximal hypertriangulation is maximum.
 
-Write $Ua$ for $`U\cup\{a\}`$. Fix a triangle and orient it counterclockwise. Its three labels have one of two forms.
+## The weight of a triangle
 
-| Face | Labels in cyclic order | Eligible points inside the original triangle $abc$ |
-|---|---|---|
-| White | $Ua,Ub,Uc$ | $p\notin U$ |
+Write $Ua=U\cup\lbrace a\rbrace$ and similarly for longer strings. Three pairwise adjacent labels either share $k-1$ elements or lie in a common set of size $k+1$. Indeed, given $Ua,Ub$, a third neighbor either contains $U$ or replaces one member of $U$ by both $a,b$.
+
+Orient each triangle counterclockwise. In the two cases the labels and the points to count are as follows.
+
+| Type | Labels | Points counted strictly inside $abc$ |
+| --- | --- | --- |
+| White | $Ua,Ub,Uc$ | $p\in A\setminus U$ |
 | Black | $Xbc,Xca,Xab$ | $p\in X$ |
 
-Give the face weight $1+2m$, where $m$ counts its eligible points. A white face is a translated and scaled copy of $abc$. Each eligible $p$ gives a new interior vertex $Up$. A black face is a translated, scaled, and centrally reflected copy of $abc$. Its new interior vertex is $`(X\setminus\{p\})abc`$. In both cases the new label differs by one exchange from each corner, so joining it to the corners is an admissible subdivision.
+Give the triangle weight $1+2m$, where $m$ is the indicated count. The white triangle is a translated and scaled copy of $abc$. Each counted point gives the interior label $Up$. The black triangle is also centrally reflected, and the corresponding label is $(X\setminus\lbrace p\rbrace)abc$. Both labels are adjacent to all three corners. Thus a triangle of weight greater than one admits the required subdivision.
 
-## Why the total is constant
+## Why the total weight is fixed
 
-Identify each label with its zero–one vector. All labels lie in the hypersimplex
+Lift a label to its incidence vector in the hypersimplex [2]
 
-```math
-\Delta(k,A)=\left\{x\in[0,1]^A:\sum_{a\in A}x_a=k\right\}.
-```
+$$
+\Delta(k,A)=\left\lbrace x\in[0,1]^A:\sum_{a\in A}x_a=k\right\rbrace.
+$$
 
-A labelled triangular face lifts to a triangular two-dimensional face of this polytope. Give the reverse orientation the negative weight. The signed sum around each three-dimensional face vanishes. There are two cases.
+Projection by $x\mapsto\sum_a x_a a/k$ recovers the averages. The two triangle types are precisely its two-dimensional faces, obtained by varying three coordinates. Give each oriented face its weight with sign determined by the projected orientation.
 
-* A tetrahedron varies four original points. Every other input point contributes its signed triangle indicators. Their alternating sum is zero because the two projected sides of the tetrahedral boundary cover the plane with equal multiplicities. This remains true when one of the four points is inside the triangle of the other three. In that case the large triangle counts this point and contributes $1+2=3$ against three smaller triangles of weight one. When the four points form a convex quadrilateral, two triangles appear on each side. For a black tetrahedron, the omitted corner of each three-point test belongs to the fixed set for that face, so the same accounting applies.
-* An octahedron varies two choices among four points $a,b,c,d$. Opposite faces correspond to the same original triangle with opposite boundary signs. Their constant terms cancel. For the pair varying $a,b,c$, the white face has fixed set $Xd$ and the black face has fixed set $X$. The three vertices of $abc$ cannot be interior, and $d$ is excluded from both counts. Thus each point outside $`\{a,b,c,d\}`$ contributes its signed triangle indicator with a fixed coefficient, either $+2$ or $-2$. Its four indicators again have alternating sum zero.
+We verify that the signed weights sum to zero on the boundary of every three-dimensional face. Four coordinates vary, and their sum is one, two or three. We use the following planar observation. For four points, the alternating sum of the four oriented triangle indicators vanishes away from their edges. For a convex quadrilateral it compares the two diagonal triangulations. If one point is inside the triangle of the other three it compares that triangle with its three pieces.
 
-A convex polytope has zero second homology. Consequently a closed chain of triangular faces is a sum of boundaries of three-dimensional faces. The total signed weight of a lifted triangulation therefore depends only on its oriented boundary. The Lean proof constructs the corresponding weights on individual edges directly by adding one input label at a time. Its two local consistency checks are precisely the tetrahedron and octahedron identities above.
+**Tetrahedra.** When the four coordinates sum to one or three, the projected vertices are respectively a translated scaling or a central reflection and scaling of the four inputs. Every input outside these four has the same eligibility on all four faces, so its signed contributions cancel by the observation. For the four inputs themselves, the omitted point is eligible on each face, both in the white case and in the black case. In convex position the constant terms cancel two against two. With an interior point the large triangle counts that point and has weight three before outside contributions, balancing three unit triangles.
 
-Every triangulation has the same labelled boundary. For any supporting direction, a maximizing label chooses the $k$ largest projected coordinates. At most two input points tie at the cutoff, because no three input points are collinear. Each boundary edge therefore has the same two endpoint labels in every triangulation. This argument also permits coincident or collinear averages in the interior.
+**Octahedra.** When the sum is two, pair opposite faces. For the triple $a,b,c$ and fourth input $d$, one face is white with fixed set $Xd$ and the other black with fixed set $X$. Central reflection pairs the projections and reverses the induced boundary signs. The constants cancel, and $d$ is counted by neither face. For each outside point the difference of the two counts has coefficient $+1$ or $-1$ according as it lies outside or inside $X$. This coefficient is independent of the omitted input. The four white faces carry the alternating signs of the four triples, since each is obtained by fixing one coordinate to one in the oriented slice $\sum x_i=2$. The planar observation again gives cancellation.
 
-Let $M$ be the common total weight. Every triangle contributes at least one, so every triangulation has at most $M$ triangles. A maximal triangulation has no eligible point in any face, hence exactly $M$ triangles. Conversely, a triangulation with fewer than $M$ triangles has a face of weight greater than one and admits the three-way split described above.
+## From faces to edges
 
-## Prior work and attribution
+We now assign numbers to directed edges of the hypersimplex. Reversing an edge must negate its number, and the sum around each triangular face must equal its signed weight. On any three-face, if these equations hold for all but one face of its boundary, they hold on the last as well. Indeed the weights sum to zero, and each edge occurs in opposite directions.
 
-The source gives the level-two theorem and discusses earlier results in convex position. Olarte and Santos studied hypersimplicial subdivisions and separation. Kaylor developed an enumeration algorithm for small configurations. Searches for the conjecture by number, title, authors, maximality, and face counts found no earlier general proof. OpenAI Codex developed the conserved face weight and constructed the proof and Lean formalization. [Olarte–Santos](https://doi.org/10.1007/s00029-021-00722-6) · [Kaylor’s thesis](https://scholarworks.utrgv.edu/etd/1591/)
+Introduce the inputs one at a time. Keep the weights defined with respect to the full set $A$ throughout. Suppose all edges between labels using only previously introduced inputs have been assigned, with every face equation satisfied. Initially there are no edges. Introduce $n$.
 
-## Verification
+* For each old $(k-1)$-set $U$, the labels $Ua$ with $a$ old and $a\notin U$, together with $Un$, span a simplex. Choose one old label $Ub$ if available and assign zero to the edge from $Ub$ to $Un$. The triangles $Ub,Ua,Un$ now prescribe every other edge to $Un$ in this simplex. The remaining white triangles $Ua,Uc,Un$ satisfy their equations by the tetrahedron on these labels and $Ub$.
+* Each unassigned edge has the form $Xna,Xnb$. Set its value by the black triangle with third label $Xab$. The other two edges were just assigned. Each such edge determines $X$ and the pair $a,b$ uniquely.
+* The only unchecked triangles have $n$ in all three labels. For a white triangle $Xna,Xnb,Xnc$, vary two of $n,a,b,c$ with $X$ fixed. Of the eight faces of this octahedron only the given triangle has $n$ throughout. For a black triangle $Xnbc,Xnca,Xnab$, vary three of these four inputs instead. Again only the given face of this tetrahedron has $n$ throughout. The boundary cancellation proves both equations.
 
-From the repository root, run the following commands with the pinned toolchain.
+This completes the induction. The oriented boundary of a lifted triangulation is fixed. Indeed a supporting linear functional is maximized by choosing the $k$ largest input projections. At most two can tie at the cutoff, because three equal projections would be collinear. A supporting edge therefore has just two possible labels, forcing both its endpoints and excluding any additional vertex on it.
 
-```sh
-# Run at the merge commit for PR #87.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Summing the edge equations over the triangles cancels every interior edge. The remaining sum on the common boundary gives the same total weight for every hypertriangulation.
 
-Edelsbrunner, Garber and Saghafian, “Order-2 Delaunay triangulations optimize angles,” Advances in Mathematics 461 (2025), 110055, §6, Conjecture C, p. 30, DOI 10.1016/j.aim.2024.110055. [Publication](https://pub.ista.ac.at/~edels/Papers/2025-01-Order2Angles.pdf#page=30)
+## The local test
+
+Let $M$ be the common weight. Every triangulation has at most $M$ triangles. If no insertion is possible, each triangle has weight one and the count is $M$. Conversely, any admissible interior label splits its face into three by joining it to the corners, increasing the count by two. This proves both assertions. If all averages are collinear there are no triangles and the claims are immediate.
+
+Lean proves the local equivalence and the maximality theorem using only the no-three-collinear condition. It realizes the weight as a sum of antisymmetric edge contributions, so the invariant follows directly by cancellation of interior edges. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. H. Edelsbrunner, A. Garber and M. Saghafian. [Order-2 Delaunay triangulations optimize angles](https://doi.org/10.1016/j.aim.2024.110055). *Advances in Mathematics* **461** (2025), article 110055, §6, Conjecture C.
+2. J. A. Olarte and F. Santos. [Hypersimplicial subdivisions](https://doi.org/10.1007/s00029-021-00722-6). *Selecta Mathematica* **28** (2022), article 4.

@@ -1,26 +1,32 @@
 # Disproof of Hur and Kim’s fair dice conjecture (Conjecture 1)
 
-Roll any two of these eight-sided dice. Each wins exactly 32 of the 64 possible rolls.
+**Abstract.** Three eight-sided dice are fair in every pairwise contest and admit no nontrivial move of either kind proposed by Hur and Kim. Their word cannot be reduced to the conjectured block form, even when successive blocks may use different permutations.
 
-| Die | Face labels |
-|---|---|
-| A | 1, 2, 7, 12, 18, 19, 20, 21 |
-| B | 3, 8, 9, 13, 14, 15, 16, 22 |
-| C | 4, 5, 6, 10, 11, 17, 23, 24 |
+## The word problem
 
-Injo Hur and Yeansu Kim conjectured that two operations can turn every fair triple into a product of six-letter blocks of the form `xyzzyx`, where `x,y,z` are the three dice in some order. For these dice, neither operation can change the word. This disproves Conjecture 1 of their journal article, numbered 3.5 in the preprint. [Journal article, §3](https://doi.org/10.1155/2021/6648248) · [Preprint](https://arxiv.org/abs/2006.12866)
+Partition the labels $1,\ldots,3n$ among three dice with $n$ equally likely faces each. Record the owner of each label in increasing order. The number of wins for $A$ over $B$ is the number of occurrences of a $B$ followed somewhere later by an $A$. A triple is fair if each die wins half the independent rolls against either opponent.
 
-## Why the word is isolated
+Hur and Kim [1] allow two moves. One exchanges disjoint adjacent pairs $xy$ and $yx$. The other interchanges a permutation of $ABC$ with an adjacent segment containing equal counts of all three letters. They conjectured that every fair word can be transformed into a concatenation of blocks $xyzzyx$ where $x,y,z$ are distinct.
 
-Read the die names in order of increasing face label.
+## Counterexample
 
-```text
-AABCCCABBCCABBBBCAAAABCC
-```
+Consider the word
 
-The first operation exchanges a neighboring pair `xy` and a neighboring pair `yx` elsewhere. The only transitions between different letters in this word are `AB`, `BC`, and `CA`. None occurs in reverse.
+$$
+\mathrm{AABCCCABBCCABBBBCAAAABCC}.
+$$
 
-The second operation slides a permutation of `ABC` across an adjacent segment containing equal numbers of all three letters. To check all possible slides, record the two differences $`(\#A-\#C,\#B-\#C)`$ after each prefix. A segment has equal counts exactly when the differences are the same at its two ends.
+The last column counts smaller labels on the next die in the cycle $A,B,C,A$, one count for each face.
+
+| Die | Labels | Wins by face |
+|---|---|---|
+| A | 1, 2, 7, 12, 18, 19, 20, 21 | 0, 0, 1, 3, 7, 7, 7, 7 |
+| B | 3, 8, 9, 13, 14, 15, 16, 22 | 0, 3, 3, 5, 5, 5, 5, 6 |
+| C | 4, 5, 6, 10, 11, 17, 23, 24 | 2, 2, 2, 3, 3, 4, 8, 8 |
+
+Each row totals 32 wins in 64 outcomes. No exchange can change this fair word, since the only unequal adjacent pairs are $AB,BC,CA$ and none occurs in reverse.
+
+For a prefix of length $i$, let $D_i=(A_i-C_i,B_i-C_i)$, where the subscripts denote letter counts. A segment has equal counts precisely when its endpoints have the same $D$. A permutation of $ABC$ already has this property. To slide it past a nonempty balanced neighbor would therefore require a third occurrence of the same value.
 
 | Three-letter block | Number of letters before the block | Prefix differences there | All prefix lengths with those differences |
 |---|---:|---:|---|
@@ -30,17 +36,10 @@ The second operation slides a permutation of `ABC` across an adjacent segment co
 | BCA | 15 | $(-1,1)$ | 15, 18 |
 | ABC | 20 | $(1,1)$ | 20, 23 |
 
-These are all the three-letter permutations in the word. Each row gives just the two ends of its block. A slide across a nonempty segment needs a third occurrence of the same differences. The word therefore stays fixed. It starts with two equal letters, whereas every proposed block starts with two different letters. The Lean theorem `resolution` permits a different order of letters in each block. The theorem `fixed_block_resolution` covers repetitions of one block. Both follow from `no_block`, which excludes every possible first block.
+These are all the permutations appearing as consecutive triples. None can slide. Every sequence of moves thus fixes the word. Its first two letters agree, whereas those of any proposed block differ.
 
-## Source and verification
+**Formal verification.** Lean counts the wins, tests both moves at every pair of endpoints and proves isolation under any finite sequence. It excludes both arbitrary block concatenations and repetitions of one fixed block. Discovered using GPT-6.2 Astra.
 
-Related work gives algorithms for listing words with the same scattered pair counts. Hur and Kim ask whether their two particular moves can connect fair triples. Searches for the conjecture, its moves, and this example found no prior refutation. OpenAI Codex found the word by searching cyclic sequences of letter runs and formalized the proof. [Lejeune, Rigo and Rosenfeld on pair-count equivalence](https://www.lirmm.fr/~mrosenfeld/LejeuneRigoRosenfeld.pdf)
+## Reference
 
-From the repository root, run
-
-```sh
-# Run at the merge commit for PR #32.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-Injo Hur and Yeansu Kim, “Possible Probability and Irreducibility of Balanced Nontransitive Dice,” Journal of Mathematics (2021), article 6648248, Conjecture 1 (fair dice), DOI 10.1155/2021/6648248. The preprint arXiv:2006.12866 calls it Conjecture 3.5. [Publication](https://onlinelibrary.wiley.com/doi/10.1155/2021/6648248)
+1. I. Hur and Y. Kim. [Possible probability and irreducibility of balanced nontransitive dice](https://doi.org/10.1155/2021/6648248). *Journal of Mathematics* (2021), article 6648248, Conjecture 1. In the [preprint](https://arxiv.org/abs/2006.12866) this is Conjecture 3.5.

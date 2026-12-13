@@ -1,28 +1,68 @@
 # Proof of Somu and Tran’s Conjecture 14 on sums of a practical number and two polygonal numbers
 
-For each $`s\in\{4,5,6,7,8,10\}`$, every positive integer has a representation
+**Abstract.** For $s=4,5,6,7,8,10$, every positive integer is a practical number plus two ordinary $s$-gonal numbers, allowing zero indices. We prove Somu and Tran's Conjecture 14 by constructing small representatives of every residue class as sums of two polygonal numbers. The moduli are chosen so that the remaining multiple is practical.
 
-$$n=p+P_s(x)+P_s(y),\qquad P_s(x)=(s-2)\binom{x}{2}+x,$$
+## The representation problem
 
-where $x,y\ge0$ and $p$ is practical. This means every integer from $1$ through $p$ is a sum of distinct positive divisors of $p$. For example, $43=6+10+27$ uses two decagonal numbers.
+A positive integer $p$ is *practical* if each integer from one to $p$ is a sum of distinct positive divisors of $p$. Write $P_s(x)=(s-2)\binom{x}{2}+x$. Somu and Tran [1, Theorem 2] proved eventual representation for each $s>3$. They tested six orders below $10^8$ and gave obstructions for the others.
 
-This proves Conjecture 14 of Sai Teja Somu and Duc Van Khanh Tran. Their Theorem 2 proves eventual representation for every order $s>3$. They also tested the six conjectured orders below $10^8$. Their counterexamples at the other orders, together with this proof, classify every order $s>3$. Searches by title, authors, conjecture number, and the corresponding OEIS sequences found their paper and computations. We found no earlier proof covering every positive integer for these six orders. [Original paper, §§4–5](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf#page=11)
+**Theorem.** For $s\in\lbrace4,5,6,7,8,10\rbrace$ and every integer $n\ge1$, there exist a practical number $p$ and nonnegative integers $x,y$ with
 
-## Proof
+$$
+n=p+P_s(x)+P_s(y).
+$$
 
-Choose a modulus $M$ whose small positive multiples are practical. If two polygonal numbers have sum $z<n$ with $z\equiv n\pmod M$, then $n-z=Mt$. For $M=6d5^a$, $a\ge1$, and $`d\in\{1,7,11,17\}`$, every such multiple with $5t\le12M$ is practical. This follows by forming divisor sums in successive powers of five. To represent an integer $tb+r$ using divisors of $Mt$, the divisors used for $r<t$ are smaller than every divisor used for the scaled sum $tb$.
+For example $43=6+P_{10}(2)+P_{10}(3)$.
 
-For $a\ge4$, put $L=M/25$. Write $Q(u)=P_s(u)$ for even $s$ and $Q(u)=P_s(2u)$ for odd $s$, and let $A$ be its leading coefficient. For each target modulo 25, a finite table supplies a root pair whose derivatives can correct every residue modulo 25 with nonnegative increments $h,l$ satisfying $A((h+1)^2+(l+1)^2)\le520$. The Chinese remainder theorem and successive lifts by five give $0\le x,y<L$ with the required sum modulo $L$ and the same derivative residues. Replacing $x,y$ by $x+Lh,y+Ll$ corrects the sum modulo $M$, since $25\mid L$. Its new value is at most $520L^2<5M^2/6$.
+## Practical multiples
 
-This covers $5M^2/6\le n\le12M^2/5$. The successive scale factors $5,7,11,17,25$ give overlapping intervals. A finite check covers $1\le n\le400{,}000$ directly. Residue checks at $M=750,3750,18750$ extend this through $843{,}750{,}000$, where the infinite family applies. Lean checks each finite calculation and proves that every set bit gives actual summands.
+Say that $m$ covers $B$ if subset sums of its positive divisors include $[0,B]\cap\mathbb Z$. If $B\ge m$ and $1\le t\le B+1$, then $mt$ is practical. Indeed write the target as $tb+r$ with $0\le r<t$ and $b\le m$. Represent $b$ and $r$ using divisors of $m$, then scale the first sum by $t$. Its terms are at least $t$, whereas those in the second sum are smaller.
 
-## Verification
+Take
 
-Run these commands from the repository root with the pinned Lean and Mathlib versions.
+$$
+M=6d5^a,\qquad d\in\lbrace1,7,11,17\rbrace,\qquad a\ge1.
+$$
 
-```sh
-# Run at the merge commit for PR #73.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+We claim that $Mt$ is practical for $1\le t\le12M/5$. The divisors $1,2,3,6$ cover $12$. Successive layers of these divisors times $5^j$ cover through $B=12(1+5+\cdots+5^a)=15\cdot5^a-3$. Indeed at each step the sums $5b+[0,12]$ overlap, and the unscaled divisors are prime to five. For $d>1$ the same divisor set and its $d$-fold multiple are disjoint. The intervals $db+[0,B]$ for $0\le b\le B$ overlap since $d\le17$. Thus $M$ covers $B$ for $d=1$ and $(1+d)B$ otherwise. Both bounds are at least $12M/5$, proving the claim.
 
-OpenAI Codex developed the congruence argument, finite certificates, and Lean formalization. Somu and Tran posed the conjecture and established the preceding eventual theorem. [Statement](Statement.lean) · [Proof](Solution.lean)
+It now suffices to find a polygonal sum $z\equiv n\pmod M$ with $z<n$ whenever $n\le12M^2/5$. Then $t=(n-z)/M$ is in the required range.
+
+## Small representatives at large moduli
+
+Assume $a\ge4$ and set $L=M/25$. Use $Q(u)=P_s(u)$ for even $s$ and $Q(u)=P_s(2u)$ for odd $s$, so that $Q(u)=Au^2-B'u$ has integer coefficients with $A>0$, $B'\ge0$. Put $D=Q'$.
+
+Two finite residue calculations are needed. Here are the full ranges and tests to reproduce them for each order.
+
+* For $m=6,42,66,102$, form $Q(x)+Q(y)\bmod m$ for $0\le x,y<m$. The respective numbers of distinct residues are $6,42,66,102$.
+* For each $0\le x,y<25$, form the residues $D(x)h+D(y)l\bmod25$ with $0\le h,l<10$ and $A((h+1)^2+(l+1)^2)\le520$. Retain $(x,y)$ if there are 25 distinct residues. The sums $Q(x)+Q(y)$ of the retained pairs cover all 25 classes modulo 25.
+
+Apply the Chinese remainder theorem to choose a pair for $n$ modulo $6d\cdot25$ satisfying the second test. If the congruence holds modulo $N=6d\cdot5^j$ with $j\ge2$, adding $Nh,Nl$ to the arguments changes the sum modulo $5N$ by $N(D(x)h+D(y)l)$. The test permits any needed correction and the arguments stay fixed modulo 25. Lift until $N=L$, then reduce both arguments into $[0,L)$.
+
+Since $25\mid L$, the same linear formula works modulo $25L$. Choose the final $h,l$ by the second test. The resulting sum satisfies
+
+$$
+z=Q(x+Lh)+Q(y+Ll)\le520L^2<5M^2/6.
+$$
+
+This proves representation throughout $5M^2/6\le n\le12M^2/5$.
+
+## Joining the intervals
+
+For $D_0=6\cdot5^a$, take successive moduli $5,7,11,17,25$ times $D_0$. Each consecutive pair of factors $u,v$ satisfies $25v^2\le72u^2$, so the intervals overlap. The last modulus is the first at the next scale. Starting at $a=4$ leaves only $n\le12\cdot18750^2/5=843{,}750{,}000$.
+
+For this initial range form $P_s(x)+P_s(y)\bmod M$ for $0\le x,y\le H$. In each row all $M$ residues occur for every order. The lower endpoint exceeds $2P_{10}(H)$ and the upper endpoint equals $12M^2/5$.
+
+| $M$ | $H$ | First $n$ | Last $n$ |
+| ---: | ---: | ---: | ---: |
+| 750 | 223 | 400,001 | 1,350,000 |
+| 3,750 | 411 | 1,350,001 | 33,750,000 |
+| 18,750 | 1,204 | 33,750,001 | 843,750,000 |
+
+Finally start with the set of multiples $mt$ for $1\le t\le T$, using $(m,T)=(6,12),(30,72),(150,300)$ and $(2^j,\min(2^{j+1},32))$ for $0\le j\le5$. All are practical by the preceding argument and binary expansion. Twice replace the current set by the union of its translates by $P_s(i)$, $0\le i\le633$, discarding entries above $400{,}000$. For each order the final set has $400{,}000$ distinct positive entries. This completes the proof.
+
+Lean verifies the divisor sums, the finite covers, the lifts and the overlapping intervals for all six orders. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+1. S. T. Somu and D. V. K. Tran. [On sums of practical numbers and polygonal numbers](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf). *Journal of Integer Sequences* **27** (2024), article 24.5.1, §§4–5.
