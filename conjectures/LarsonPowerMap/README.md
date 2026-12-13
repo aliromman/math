@@ -1,40 +1,55 @@
 # Solution to Larson’s Question 2 on optimal power maps of symmetric groups
 
-On eight letters, raising every permutation to the 421st power leaves all permutations fixed except the eight-cycles. It pairs each eight-cycle with its fifth power. This gives $40{,}320-5{,}040/2=37{,}800$ components. No other exponent from 2 through 839 gives as many.
-
-Matt Larson asked which exponent $2\le a<\exp(S_n)$ maximizes the number $N(a,S_n)$ of components in the graph that joins each permutation $g$ to $g^a$. The rule below gives **every maximizing exponent for every $n$**. It uses at most $n(n+1)/2$ trial pairs and requires no enumeration of permutations. [Larson, *Power maps in finite groups*, Integers 19 (2019), A58, Question 2](https://math.colgate.edu/~integers/t58/t58.pdf#page=14)
+**Abstract.** A power map on $S_n$ with the largest possible number of components, excluding the identity map, acts nontrivially on just one cycle length. This reduces Larson's optimization problem to a comparison of rational weights. The rule gives all maximizing exponents without enumerating permutations.
 
 ## The rule
 
-Let $L=\mathop{\mathrm{lcm}}(1,\ldots,n)$. For each $n/2<k\le n$ with $k\ge2$, let $B_k$ be the least common multiple of the lengths from 1 through $n$ other than $k$. Form $a=1+jB_k$ for $1\le j\le k$. Keep the pairs with $a<L$ and $a\not\equiv1\pmod k$. If $k$ is an odd prime, keep only $a\equiv-1\pmod k$.
+For $g\in S_n$ join $g$ to $g^a$, ignoring orientation and loops. Write $N(a,S_n)$ for the number of connected components. Larson asks which exponents $2\le a<L$ maximize this number, where $L=\operatorname{lcm}(1,\ldots,n)$ is the exponent of $S_n$. Indeed, disjoint cycle lengths determine the order of a permutation, and each individual length occurs.
 
-Assign each remaining length the weight
+**Theorem.** For $n\le2$ the range is empty. Otherwise take each $k\ge2$ with $n/2<k\le n$, and let $B_k$ be the least common multiple of all lengths from 1 to $n$ except $k$. Form
 
 $$
-w(k)=\begin{cases}
-1/2 & k=2,\\
-1/(2k) & k\text{ is an odd prime},\\
-(1-1/p)/k & k\text{ is composite, with least prime factor }p.
-\end{cases}
+a=1+jB_k,\qquad 1\le j\le k.
 $$
 
-The exponents attached to the least weight are exactly the answers. Their component count is $n!(1-w(k))$. For $n\le2$ the exponent range is empty.
+Retain $a<L$ with $a\not\equiv1\pmod k$. When $k$ is an odd prime, also require $a\equiv-1\pmod k$. Assign the following weights.
 
-## Why one length suffices
+| Exceptional length | $w(k)$ |
+| --- | --- |
+| $k=2$ | $1/2$ |
+| Odd prime $k$ | $1/(2k)$ |
+| Composite $k$ with least prime factor $p$ | $(1-1/p)/k$ |
 
-The cycle containing a specified letter has each length from 1 through $n$ in exactly $(n-1)!$ permutations. Call a length $k$ exceptional if $a\not\equiv1\pmod k$. Two exceptional lengths therefore move at least $2(n-1)!$ permutations. A finite map loses at least half as many components as it moves points. Each periodic orbit of length at least two contributes one component, and a point outside the periodic orbits contributes none.
+Every retained pair gives $N(a,S_n)=n!(1-w(k))$. The exponents of least weight are precisely the maximizers.
 
-Bertrand's postulate gives an odd prime $n/2<p\le n$ for $n\ge3$. The Chinese remainder theorem gives an exponent that fixes all other lengths and inverts the $p$-cycles. Its loss is $n!/(2p)<(n-1)!$. Thus each optimizer has just one exceptional length $k$. Also $2k>n$, since $2k$ would otherwise be a second exceptional length.
+For instance $L=840$ at $n=8$. The unique optimum is $421$, fixing everything except eight-cycles, which it pairs with their fifth powers. The count is $40\,320-5\,040/2=37\,800$.
 
-Exactly $n!/k$ permutations contain this long cycle. For an odd prime $k$, inversion pairs them and gives the smallest possible loss. For composite $k$, write $p$ for its least prime factor and $u=a-1$. Both $p$ and $k/p$ divide $u$. Thus $u^2\equiv pu\equiv0\pmod k$ while $u\not\equiv0\pmod k$. The binomial theorem gives $(1+u)^r\equiv1+ru\pmod k$, so all the affected orbits have length $p$. This proves the weight formula. For $k=2$, the even exponent removes the transposition from the periodic orbits.
+## Why only one length changes
 
-## Verification and attribution
+Each weak component of a finite map has exactly one periodic orbit. Thus a moved point on an orbit of length $d\ge2$ accounts for a loss of $1-1/d$ components relative to the identity. A nonperiodic point accounts for a loss of one. In particular the loss is at least half the number of moved points.
 
-`Statement.lean` defines components of the actual power graph and the original maximum predicate. In `Solution.lean`, `exact_answer` proves that the arithmetic rule gives exactly all maximizers. The theorem `eight` checks both numbers in the example. From the repository root, run
+Call $k$ exceptional if $a\not\equiv1\pmod k$. The cycle containing a specified letter has length $k$ in exactly
 
-```sh
-# Run at the merge commit for PR #45.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+$$
+\binom{n-1}{k-1}(k-1)!(n-k)!=(n-1)!
+$$
 
-Larson's Lemma 1 counts components using periodic points. The new argument compares the losses from different cycle lengths and determines which exponents maximize the count. OpenAI Codex agents developed the argument, wrote the formal proof and performed an independent audit. A separate computation checked every exponent for $3\le n\le16$. Searches for Larson's question, extremal power maps and later papers citing his work found no previous solution to Question 2.
+permutations. Each is moved if $k$ is exceptional. Two exceptional lengths would therefore cost at least $(n-1)!$ components.
+
+By Bertrand's postulate there is an odd prime $n/2<p\le n$ for $n\ge3$. Only $p$ among the lengths is divisible by $p$, so the Chinese remainder theorem gives $a\equiv1\pmod{B_p}$ and $a\equiv-1\pmod p$ in the permitted range. This pairs the $n!/p$ permutations containing a $p$-cycle and fixes all others. Its loss $n!/(2p)$ is strictly smaller than $(n-1)!$.
+
+The exponent range excludes the identity map. Thus an optimum has exactly one exceptional length $k$. It must exceed $n/2$, since otherwise $2k$ would also be exceptional. All such exponents occur among the trials because $B_k\mid a-1$ and $L\le k B_k$.
+
+## Loss at a single length
+
+A long cycle of length $k>n/2$ is unique when present. Choosing its letters and ordering it gives $\binom nk(k-1)!(n-k)!=n!/k$ affected permutations.
+
+For an odd prime $k$, inversion attains the smallest possible loss per moved point, namely $1/2$. Any exponent attaining this must have $a^2\equiv1\pmod k$ and $a\not\equiv1\pmod k$, hence must act by inversion. For $k=2$ the exponent is even, so every affected permutation loses its transposition and becomes fixed after one step.
+
+For composite $k$, put $u=a-1$ and let $p$ be its least prime factor. Both $p$ and $k/p$ are proper divisors of $k$, hence divide $u$. Therefore $k\mid u^2$ and $k\mid pu$, while $k\nmid u$. The binomial theorem gives $a^d\equiv1+du\pmod k$. The additive order of $u$ modulo $k$ divides $p$ and exceeds one, hence equals $p$. Every affected orbit has length $p$. This gives exactly the listed weights.
+
+**Formal verification.** Lean proves the equivalence with maximization for the connected components of the power graph and checks the example at $n=8$. OpenAI Codex assisted with the argument and formal proof.
+
+## Reference
+
+M. Larson, [Power maps in finite groups](https://math.colgate.edu/~integers/t58/t58.pdf#page=14), *Integers* **19** (2019), A58, Lemma 1 and Question 2.

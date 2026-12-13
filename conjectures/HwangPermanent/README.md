@@ -1,47 +1,61 @@
 # Disproof of Hwang’s conjecture on adding cells to a triangular permutation board
 
-Start with the eight-by-eight board whose cells on or below the main diagonal are allowed. Add four cells above the diagonal. Hwang proposed the antidiagonal cells $(1,8),(2,7),(3,6),(4,5)$. They allow 584 permutations. The four cells
+**Abstract.** Adding four cells to the lower triangular board of order eight can allow 589 permutations, compared with 584 for Hwang's antidiagonal choice. The improvement persists at every even order $n=2d\ge8$ with $d$ added cells. The proof tracks the permanent after adding the same indeterminate to each matrix entry.
+
+## The proposed extremum
+
+Start with the cells $(i,j)$ satisfying $1\le j\le i\le n$. A permutation is allowed when every $(i,\sigma(i))$ is allowed. The number of such permutations is the permanent of the board's zero-one matrix. For $n\ge1$ and $2d\le n$, Hwang conjectured that among all additions of $d$ cells strictly above the diagonal the choice
 
 $$
-(1,8),\quad(2,6),\quad(2,7),\quad(3,7)
+(i,n+1-i),\qquad 1\le i\le d,
 $$
 
-allow 589. The same change in the middle eight rows and columns defeats the proposed construction in every even order $n=2d\ge 8$. Coordinates start at one. A permutation is allowed if all its occupied cells are allowed.
+maximizes the permanent. Hwang proved optimality for fixed $d$ and sufficiently large $n$. The counterexamples below lie on the boundary $n=2d$.
 
-## Original conjecture
-
-Suk-Geun Hwang conjectured that for every $n\ge1$ and $2d\le n$, the lower triangular board gains the most allowed permutations when its $d$ additional cells are $(i,n+1-i)$ for $1\le i\le d$. The number of allowed permutations is the permanent of the board's zero-one matrix. Hwang proved the construction is optimal when $n$ is sufficiently large relative to fixed $d$. The example above has $n=2d$. [Hwang, *Permutations with partially forbidden positions*, Journal of the Korean Mathematical Society 38 (2001), pp. 793–808, Section 3, p. 803](https://mathnet.or.kr/mathnet/kms_tex/977985.pdf#page=11)
-
-## Counting the permutations
-
-Group the allowed permutations by how many of their entries lie above the diagonal.
-
-| Added cells used | 0 | 1 | 2 | 3 | 4 | Total |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Antidiagonal | 1 | 85 | 294 | 180 | 24 | 584 |
-| Counterexample | 1 | 96 | 396 | 96 | 0 | 589 |
-
-To reproduce a column of this table, choose the indicated number of added cells with distinct rows and columns. Delete their rows and columns. Fill the remaining rows in increasing order, using only columns on or below the diagonal. In each row, multiply by the number of eligible surviving columns minus the number of rows already filled. The eligible sets are nested, so this count is independent of the earlier choices. Sum over the selections of added cells. Hwang's Equation (1) gives the same product for a Ferrers matrix.
-
-## Why the counterexample persists
-
-Let $r_k(B)$ count placements of $k$ rooks on allowed cells of $B$, with at most one rook in each row and column. Write $A$ for the eight-by-eight antidiagonal board and $B$ for the counterexample. Their differences, in order from $k=0$ to $8$, are
+**Theorem.** For $n=8$, replace Hwang's four cells by
 
 $$
-r_k(B)-r_k(A)=(0,0,2,44,314,875,909,269,5).
+(1,8),\quad(2,6),\quad(2,7),\quad(3,7).
 $$
 
-These nine numbers can be checked one row at a time. For each row, either leave it empty or place a rook in one of its allowed columns that is still unused.
+For $n=2d\ge8$ make the same replacement within the central eight rows and columns, leaving the $d-4$ outer antidiagonal additions in place. In every case the permanent strictly increases.
 
-For $n=2d$, leave the $d-4$ outer antidiagonal cells in place. Replace the pattern in the central eight-by-eight block. All eight central rows have the same allowed columns outside the block. All eight central columns also have the same allowed rows outside it. Fix the rooks placed wholly outside. If $t$ outside rows and $t$ outside columns remain, any central placement of $8-t$ rooks has exactly $(t!)^2$ completions whenever all the required connections are allowed. Otherwise it has none. Thus each central rook number has a nonnegative weight. The outside identity placement gives positive weight to $r_8$, so the total increases strictly.
+## The eight-row calculation
 
-## Verification and attribution
+Call the old and new boards $A$ and $B$. For a board $M$ of order $n$ put $P_M(x)=\operatorname{per}(M+xJ)$, where $J$ is all ones. The coefficient of $x^{n-k}$ counts placements of $k$ nonattacking rooks on allowed cells times $(n-k)!$, since every placement extends to that many unrestricted permutations.
 
-`Statement.lean` defines Hwang's conjecture with Mathlib's matrix permanent. The formal proof counts the eight-by-eight boards by inclusion-exclusion. To extend them, it uses the polynomial $P_A(x)=\mathop{\mathrm{per}}(A+xJ)$, where $J$ is the all-ones matrix. Its coefficient of $x^{8-k}$ on the initial board is $(8-k)!r_k(A)$. Adding two outer indices acts on this polynomial by differentiation, addition, and multiplication by polynomials with nonnegative coefficients. The proof verifies every coefficient of the initial difference and its positive constant term at every later order. From the repository root, run
+At order eight the constants are $P_A(0)=584$, $P_B(0)=589$. The full difference is
 
-```sh
-# Run at the merge commit for PR #44.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+$$
+P_B-P_A=5+269x+1818x^2+5250x^3+7536x^4+5280x^5+1440x^6.
+$$
 
-An OpenAI Codex agent found the counterexample and wrote the proof. A direct enumeration of all $8!$ permutations confirmed the table. Searches for the paper, its title, Hwang's construction and prior counterexamples found no earlier disproof.
+For a direct way to reproduce the calculation, start with weight 1 on the empty column set. In each row, send the weight of every set $S$ to $S$ itself and to each $S\cup\lbrace j\rbrace$ with $j$ allowed and unused, summing incoming weights. These are precisely the choices of leaving the row empty or placing a rook. Grouping final weights by set size gives the differences for $k=0,\ldots,8$,
+
+$$
+0,\ 0,\ 2,\ 44,\ 314,\ 875,\ 909,\ 269,\ 5.
+$$
+
+## Extending the board
+
+Adjoin one outer index at the beginning or end, preserving the triangular rule and adding no new cells above the diagonal. On polynomials this applies the operator
+
+$$
+T(P)=(1+x)P+x(1+x)P'.
+$$
+
+Indeed, using the new diagonal entry contributes $(1+x)P$. Otherwise the new row and column replace one old matched pair by two entries of weights $x$ and $1+x$. Summing over the omitted entry gives $P'$ by the product rule.
+
+Adjoin one index at each end. This gives $T(T(P))$. Allowing the new upper-right corner adds exactly the minor obtained by deleting the first row and last column, since that entry increases by one. In this minor the remaining new row and column both have weight $1+x$ everywhere. The same argument now gives the full transformation
+
+$$
+P\longmapsto T(T(P))+(1+x)P+(1+x)^2P'.
+$$
+
+It is linear and preserves coefficientwise nonnegativity and strict positivity of the constant term. Apply it $d-4$ times to the initial difference and evaluate at zero. This proves the theorem.
+
+**Formal verification.** Lean verifies the initial polynomial by inclusion–exclusion at nine points and a degree bound. It proves the border transformation and the strict comparison for all indicated orders. OpenAI Codex assisted with the counterexample and proof.
+
+## Reference
+
+S.-G. Hwang, [Permutations with partially forbidden positions](https://mathnet.or.kr/mathnet/kms_tex/977985.pdf#page=11), *Journal of the Korean Mathematical Society* **38** (2001), 793–808, §3, p. 803.

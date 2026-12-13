@@ -1,42 +1,42 @@
 # Proof of the Burstein–Hästö–Mansour conjecture on the packing density of the vincular pattern 12-1
 
-In a word of length $n$ on any ordered alphabet with at least two letters, the largest possible number of occurrences of $`12\!-\!1`$ is
+**Abstract.** The maximum number of copies of $12\!-\!1$ in an $n$-letter word is $\lfloor n(n-1)/6\rfloor$ on every ordered alphabet of size at least two. The binary construction of Burstein and Mansour is therefore optimal even when more letters are available. A count by increasing runs proves the bound.
+
+## The adjacent rise
+
+An occurrence uses positions $i,i+1,j$ with $j>i+1$ and $w_i=w_j<w_{i+1}$. For example, $121211$ has three copies starting at the first position and two at the third. Let $M(k,n)$ be the maximum count over words of length $n$ on $k$ ordered letters.
+
+**Theorem.** For $k\ge2$ and $n\ge0$,
 
 $$
-\left\lfloor\frac{n(n-1)}6\right\rfloor.
+M(k,n)=\left\lfloor\frac{n(n-1)}6\right\rfloor.
 $$
 
-An occurrence consists of positions $i,i+1,j$ with $j>i+1$ and $w_i=w_j<w_{i+1}$. For example, the word `121211` has five occurrences. Three start at the first position and two at the third.
-
-Burstein, Hästö and Mansour gave the optimal construction on two letters. They conjectured that the packing density is $1/3$ when the alphabet can grow. The formula above proves that extra letters cannot improve the count even at a fixed length. Dividing by $\binom{n-1}{2}$, the number of allowed position triples, gives the conjectured density in both orders of the limits in word length and alphabet size. [Original paper, §3.2, immediately after Proposition 3.7](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Volume_9/PDF/v9i2r20.pdf)
+There are $\binom{n-1}{2}$ possible triples for $n\ge3$. The quotient by this denominator tends to $1/3$ in both orders of taking $k,n\to\infty$, proving the density conjecture in §3.2 of Burstein, Hästö and Mansour. Indeed the maximum stabilizes already at $k=2$, and the one-letter count is zero.
 
 ## Proof
 
-Split a word at every adjacent pair that fails to increase. Each resulting run is strictly increasing. Let $d$ count the runs of length at least two, let $s$ count the singleton runs, and let $e$ count the letters beyond the first two in the long runs. Thus $n=2d+s+e$.
+Cut between $w_i$ and $w_{i+1}$ whenever $w_i\ge w_{i+1}$. This partitions the word into maximal strictly increasing runs. Write $d$ for the number of runs of length at least two, $s$ for the number of singletons, and $e$ for the total number of letters beyond the first two in the longer runs. Thus $n=2d+s+e$.
 
-Each occurrence starts in a long run and ends in a later run. A later singleton can complete at most one occurrence from each earlier long run. For two long runs, the earlier run of length $a$ can start at most $a-1$ occurrences ending in the later run, since the later run has distinct letters. Sum one per pair of long runs and charge the remaining $a-2$ to the extra letters of the earlier run. Each extra letter is charged at most $d$ times. The total count is at most
+Each copy starts in a long run. Its last letter must belong to a later run, since the starting letter cannot recur in the first run. A later singleton can complete at most one copy per earlier long run. For a pair of long runs, if the earlier has length $a$, at most $a-1$ copies can start there and finish in the second. Each possible starting letter occurs at most once in the later run.
+
+Count one copy per pair of long runs and charge the remaining allowance $a-2$ to the extra letters of the first run. Each extra letter receives at most $d$ charges. The count is bounded by
 
 $$
-\binom d2+d(s+e)=\binom d2+d(n-2d)=F_n(d).
+F_n(d)=\binom d2+d(s+e)=\binom d2+d(n-2d).
 $$
 
-The word $(12)^d1^{n-2d}$ attains this bound. To maximize it, observe that
+The binary word $(12)^d1^{n-2d}$ attains this bound. Each initial 1 of a pair contributes one copy for each later pair and each trailing singleton. Finally,
 
 $$
 n(n-1)-6F_n(d)=(n-3d)(n-3d-1).
 $$
 
-The right side is a product of consecutive integers and is nonnegative. For $d=\lfloor n/3\rfloor$ it equals $0$ or $2$, which proves the formula.
+This product of consecutive integers is nonnegative. At $d=\lfloor n/3\rfloor$ it is zero or two, proving the formula.
 
-## Prior work and verification
+**Formal verification.** Lean proves the finite maximum and both density limits. Burstein and Mansour proposed the finite optimum. OpenAI Codex assisted with the all-alphabet upper bound and the formalization.
 
-In their 2003 conference proceedings, Burstein and Mansour asserted the binary extremal form at every length. Their argument evaluated the construction and assumed its optimality. In the subsequent journal article with Hästö, the authors explicitly left the upper bound for larger alphabets open. Searches for the pattern and its reversal and complement found no later proof of this word bound. Barton treats classical subsequence patterns. Freij and Mansour give a different density for integer compositions, where the sum of the letters determines size. [Burstein and Mansour, conference proceedings, Proposition 4.7](https://citeseerx.ist.psu.edu/document?doi=5f392d5108197f3b3fe013bb083985c9c350e79b&repid=rep1&type=pdf) · [Journal article](https://doi.org/10.37236/1692) · [Barton](https://doi.org/10.37236/1833) · [Freij and Mansour, Proposition 5.5](https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1805864981797220354-1805864981797220354-431550d94a03c68a3edb5247d2ca1027.pdf)
+## References
 
-`Statement.lean` defines the occurrences, the finite maximum, and both iterated limits. `Proof.lean` verifies the finite formula and the conjecture. From the repository root, run
-
-```sh
-# Run at the merge commit for PR #13.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-Burstein and Mansour proposed the binary construction and the finite optimum. Burstein, Hästö and Mansour stated the density conjecture in the journal article. OpenAI Codex proved the upper bound for every alphabet and wrote the Lean formalization.
+1. A. Burstein and T. Mansour, [Conference version of the pattern-packing problem](https://citeseerx.ist.psu.edu/document?doi=5f392d5108197f3b3fe013bb083985c9c350e79b&repid=rep1&type=pdf), 2003, Proposition 4.7.
+2. A. Burstein, P. Hästö and T. Mansour, [Packing patterns into words](https://doi.org/10.37236/1692), *Electronic Journal of Combinatorics* **9** (2003), R20, §3.2, following Proposition 3.7.

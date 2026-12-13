@@ -1,44 +1,51 @@
 # Proof of an infinite four-letter family for Brauner et al.’s Conjecture 4.1
 
-For each $k\ge2$, repeat $\mathtt C(\mathtt{AB})^{k-1}\mathtt D(\mathtt{AB})^k$. These balanced words all escape binary congruence expansion. Their distinct least periods $4k$ give infinitely many different words, even up to translation. This refutes the fixed-alphabet finiteness prediction of Brauner, Crama, Delaporte, Jost and Libralesso. [Author manuscript, abstract](https://orbi.uliege.be/bitstream/2268/230109/1/Balanced%20words%20Dec%202018.pdf)
+**Abstract.** For every $k\ge2$ there is a balanced four-letter word of least period $4k$ that cannot be obtained by congruence substitutions from a balanced binary word. The periods are unbounded, so even up to translation there are infinitely many exceptions on a fixed alphabet.
 
-At $k=4$ the 16-letter block
+## The word and the question
 
-```math
-\mathtt{C\,ABABAB\,D\,ABABABAB}
-```
+A two-sided word is a map from $\mathbb Z$ to a finite alphabet. It is balanced if, for each letter, its counts on any two intervals of equal length differ by at most one. A congruence substitution replaces one letter by new letters according to the indices of its successive occurrences. Each new letter occupies a single residue class of occurrence indices, and these classes partition $\mathbb Z$. An expansion allows finitely many such substitutions.
 
-repeats to give a balanced word of least period 16 that cannot arise from a balanced binary word by congruence substitutions. Brauner, Crama, Delaporte, Jost and Libralesso conjectured that every balanced word on $N$ letters is such an expansion or has period at most $2^N-1$. At four letters their bound is 15. [Conjecture 4.1, *Theoretical Computer Science* 793 (2019), 169–180](https://doi.org/10.1016/j.tcs.2019.06.017) · [Author manuscript](https://orbi.uliege.be/bitstream/2268/230109/1/Balanced%20words%20Dec%202018.pdf)
+Brauner, Crama, Delaporte, Jost and Libralesso conjectured that each balanced word on $N$ letters either expands a balanced binary word or has a positive period at most $2^N-1$.
 
-The letter C occurs once per block, so the least period is $4k$.
+**Theorem.** For $k\ge2$, repeat in both directions the block
 
-## Why the word is balanced
+$$
+\mathtt C(\mathtt{AB})^{k-1}\mathtt D(\mathtt{AB})^k.
+$$
 
-A word is balanced when two intervals of equal length differ by at most one in their count of each individual letter. Put $p=4k$ and $a=2k-1$. At position $j$, take the residue $r=ja\bmod p$. Give the residues $0,\ldots,a-1$ to A, $a,\ldots,2a-1$ to B, $2a$ to C, and $2a+1$ to D. Reading from position 2 gives the displayed block. Moving two positions advances the residue by $2a\equiv-2\pmod p$.
+The resulting word is balanced, has least period $4k$ and admits no such expansion. The case $k=4$ already exceeds the four-letter bound 15. Distinct least periods rule out any finite list of exceptions up to translation.
 
-An A occurs exactly when the rotation by $a$ crosses zero. Thus an interval of length $L$ contains either $\lfloor La/p\rfloor$ or $\lceil La/p\rceil$ copies of A. B is the same indicator shifted by one position. C and D each occupy a single residue class of positions since $a^2\equiv1\pmod p$. Each of the four indicators is balanced.
+## Balance by rotation
 
-## Why the word has no binary expansion
+Set $p=4k$ and $a=2k-1$. At index $j$ assign a letter according to $r_j=ja\bmod p$. The intervals $[0,a)$ and $[a,2a)$ give A and B respectively. The two remaining residues $2a,2a+1$ give C and D. Starting at index 2 gives the displayed block. Indeed $r_2=2a$ and $r_{j+2}\equiv r_j-2\pmod p$. The even and odd positions therefore descend separately by two, alternating A and B until the next exceptional residue. In particular $r_{2+a}=2a+1$ since $a^2\equiv1\pmod p$.
 
-A congruence substitution replaces the successive occurrences of one letter by a word in which each new letter occupies one arithmetic progression of occurrence indices. After any finite sequence of substitutions, a final letter still occupies one arithmetic progression among the occurrences of its binary ancestor. Its number of occurrences per period therefore divides that ancestor's count. For a progression of stride $s$, count across $s$ full periods to see this directly.
+An A at $j$ records a wrap from $r_{j-1}$ to $r_j$. Its indicator is
 
-A and B each occur $a$ times, and C and D each occur once. The group of descendants containing A has total count divisible by $a$. Its common letters contribute a multiple of $a$, and its rare letters can contribute only 0, 1, or 2. As $a\ge3$, it contains neither rare letter. The same argument applies to B. A binary ancestor must therefore put C and D together and A and B together.
+$$
+\left\lfloor\frac{ja}{p}\right\rfloor-
+\left\lfloor\frac{(j-1)a}{p}\right\rfloor.
+$$
 
-The interval from C through D has length $2k$ and contains both rare letters. The following $2k$ positions contain neither. Their binary ancestor would have two equal-length intervals whose counts differ by two.
+Telescoping on an interval of length $L$ gives either $\lfloor La/p\rfloor$ or $\lceil La/p\rceil$. The B indicator is the A indicator shifted by one. Multiplication by $a$ permutes residues, so C and D each occupy one congruence class modulo $p$. This proves balance. The single class occupied by C also forces every period to be a multiple of $p$.
 
-## Scope and verification
+## Recovering a putative binary ancestor
 
-The authors describe their four-letter analysis as a proof of that case in the introduction. Theorem 5.4 and its appendix classify **density vectors**. The vector here also has a Graham expansion realization. For example, begin with the binary block $X^{2k-1}Y$, then alternate A and B on the X occurrences and C and D on the Y occurrences. Conjecture 4.1 quantifies over individual words. Its two alternatives both fail for the ordering displayed above.
+Under a sequence of congruence substitutions, a final letter occupies one arithmetic progression among occurrences of its original ancestor. Selecting every $s$th term of an arithmetic progression again gives an arithmetic progression, whatever the phase.
 
-Restivo and Rosone had already printed a different period-16 balanced word, $\mathtt{ABDACBADBACBADBC}$, in a study of coordinatewise products. In retrospect it also contradicts the numerical bound. Its counts $(5,5,3,3)$ force the same binary grouping by divisibility. Two length-eight factors, $\mathtt{BADBACBA}$ and $\mathtt{DBCABDAC}$, contain six and four common letters. The additional result here is an explicit infinite family with unbounded least periods. This settles the fixed-alphabet finiteness prediction in the 2019 abstract. Searches for this prediction, congruence expansions and indecomposable balanced sequences located no earlier unbounded family. [Restivo and Rosone, *On the product of balanced sequences*, p. 144 (2012)](https://www.numdam.org/item/10.1051/ita/2011116.pdf)
+Collapsing all descendants to their binary ancestors gives a word of period $p$. If one descendant occurs $m$ times per period and its ancestor $M$ times, a stride $s$ implies $sm=M$. Indeed, $s$ consecutive periods contain $sM$ consecutive ancestor occurrences, exactly $M$ of which select that descendant.
 
-From the repository root, run
+The counts of A, B, C, D are $a,a,1,1$. The ancestor containing A must have total divisible by $a$. Its common letters contribute a multiple of $a$ and its rare letters at most two. Since $a\ge3$, neither rare letter can belong to this ancestor. The same holds for B, so the only binary grouping is A with B and C with D.
 
-```sh
-# Run at the merge commit for PR #49.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Yet the $2k$ positions from C through D contain both rare letters, and the next $2k$ contain neither. This violates binary balance and proves the theorem.
 
-`Statement.lean` defines two-sided words, balance, and the finite sequence of substitutions in Definitions 2.7 and 2.8. `Expansion.lean` proves the divisibility condition for every such sequence. `Construction.lean` identifies the displayed word and counts its letters on every interval. `Solution.lean` proves the unbounded family and refutes the original conjecture using $k=4$. The theorem `infinitely_many_exceptions` rules out every finite list of representatives up to translation. Axiom guards cover all three conclusions.
+## Scope
 
-OpenAI Codex searched periodic words with balanced letter indicators, found the divisibility obstruction, derived the infinite family, and wrote the proof.
+The density vector alone cannot distinguish the obstruction. Repeating $X^{2k-1}Y$ and alternating A and B on the X occurrences and C and D on the Y occurrences realizes the same frequencies by expansion. The four-letter density analysis in Theorem 5.4 of Brauner et al. thus addresses different information from the ordering required in Conjecture 4.1. Restivo and Rosone had already printed a different period-16 balanced example. The family here supplies unbounded periods.
+
+**Formal verification.** Lean checks the spelling and interval counts, the divisibility obstruction for arbitrary finite expansions, the least periods and the failure of finiteness up to translation. OpenAI Codex assisted with the construction and formalization.
+
+## References
+
+1. N. Brauner, Y. Crama, E. Delaporte, V. Jost and L. Libralesso, [Do balanced words have a short period?](https://doi.org/10.1016/j.tcs.2019.06.017), *Theoretical Computer Science* **793** (2019), 169–180, Definitions 2.7–2.8, Conjecture 4.1 and Theorem 5.4.
+2. A. Restivo and G. Rosone, [On the product of balanced sequences](https://www.numdam.org/item/10.1051/ita/2011116.pdf), *RAIRO – Theoretical Informatics and Applications* (2012), p. 144.

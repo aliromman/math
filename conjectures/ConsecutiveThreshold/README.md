@@ -1,53 +1,66 @@
 # Proof of Bevan and Threlfall’s Conjecture 21 on consecutive patterns between inversion thresholds
 
-Choose a permutation of $n$ letters uniformly among those with exactly $m$ inversions. Every fixed consecutive pattern appears with probability tending to one throughout the interval predicted by Bevan and Threlfall. For example, the probability of finding four adjacent entries in relative order $2143$ tends to one whenever
+**Abstract.** A fixed consecutive pattern occurs with probability tending to one throughout the interval between its two inversion thresholds. We prove a finite avoidance bound by testing disjoint blocks of a weighted random permutation. Untested inversion digits contain an independent copy of the tested sum, which keeps the cost of conditioning on an exact inversion count bounded.
+
+## The two thresholds
+
+Choose a permutation of $n$ letters uniformly among those with $m$ inversions, where an inversion is a pair of positions in decreasing value order. Write $N=\binom n2$. A consecutive copy of a permutation $\pi$ of length $k$ is a block of $k$ adjacent entries with the relative order of $\pi$. Let $s$ be the number of inversions of $\pi$ and $s'=\binom k2-s$.
+
+**Theorem.** Suppose $0\le m=m(n)\le N$ eventually. The probability of a consecutive copy tends to one provided
 
 $$
-\sqrt n\ll m,\qquad n^{3/4}\ll \binom n2-m.
+\frac{m}{n^{1-1/s}}\to\infty,\qquad
+\frac{N-m}{n^{1-1/s'}}\to\infty,
 $$
 
-Here $f\ll g$ means $f/g\to0$. An inversion is a pair of entries in decreasing order. Write $N=\binom n2$. If a pattern $\pi$ of length $k$ has $s$ inversions, its complement (reverse all value comparisons) has $s'=\binom k2-s$ inversions. The conjecture requires $n^{1-1/s}\ll m$ and $n^{1-1/s'}\ll N-m$. A side with zero inversions needs no condition. The result allows any sequence of valid inversion counts, including sequences that alternate between the two halves of the interval. [Original conjecture, §5, p. 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p6/pdf/#page=20)
+omitting each condition whose inversion parameter is zero. For example $2143$ requires $m/\sqrt n\to\infty$ and $(N-m)/n^{3/4}\to\infty$.
 
-## A short proof of the missing middle
-
-Bevan and Threlfall proved the result near both endpoints in Theorem 1. The following argument covers the middle. Reflection of the values lets us work with $m\le N/2$.
-
-Let $A_h$ count the permutations with $h$ inversions. Give a permutation $\sigma$ weight $q^{\mathop{\mathrm{inv}}(\sigma)}$. Conditional on the inversion count, this law is uniform. For $m>0$, take $q=A_{m-1}/A_m$. The sequence $(A_h)$ is symmetric and log-concave. Its generating polynomial is the product of $1+x+\cdots+x^{j-1}$ for $1\le j\le n$. Thus $0<q\le1$, and the tilted layer weights at $m-1$ and $m$ tie for the maximum. In particular, the tilted law gives layer $m$ probability at least $1/(N+1)$.
-
-To bound $q$ from below, encode a permutation by its inversion digits. Each digit counts the smaller entries to the right of that position. For a code of sum $m$, decrease a positive digit $e_i$ by one and give this move weight $e_i$. Each starting code contributes $m$. A code of sum $m-1$ receives weight at most $\sum_i(e_i+1)=m-1+n$. Hence $m A_m\le(m-1+n)A_{m-1}$, so $q\ge1/2$ whenever $m\ge n$.
-
-Partition the positions into disjoint blocks of length $k\ge1$, with a possible remainder. Fix the set of values in each block. Inversions between different blocks are then fixed, so relative orders within the blocks are independent. Each complete block has probability at least $q^s/k!$ of having order $\pi$. For $n\le m\le N/2$, conditioning on layer $m$ therefore gives
+Bevan and Threlfall established the thresholds near the two endpoints. Their Conjecture 21 asks for the full intervening range. For $n\ge3$, $k\ge1$ and $0\le m\le N/2$ we prove
 
 $$
-\Pr(\text{no occurrence}\mid m)\le (N+1)\left(1-\frac{2^{-s}}{k!}\right)^{\lfloor n/k\rfloor}\longrightarrow 0.
+\Pr(\text{avoid }\pi\mid m)
+\le52\left(1-\frac{1}{k!}\left(\frac{m}{m+n}\right)^s\right)^{\lfloor n/(4k)\rfloor}. \tag{1}
 $$
 
-For $m<n$ and $s>0$, Theorem 1 applies above the lower threshold, since $m\ll n^{1+1/k}$. For $s=0$ the same block argument has probability at least $1/k!$ at every $q$, and the permutation at $m=0$ is increasing. Reflecting the values handles the other half. The empty pattern always occurs.
+A zeroth power has value one throughout.
 
-## A uniform finite bound
+## Making the required layer a mode
 
-The formal proof also covers the sparse ranges directly. For $n\ge3$, $k\ge1$, and $0\le m\le N/2$, it proves
+Weight a permutation with $h$ inversions by $q^h$, $0<q\le1$. Its inversion digits count smaller entries to the right. These digits range independently over $0,\ldots,j-1$ for $j=n,n-1,\ldots,1$, since each digit specifies the rank among remaining letters. Their sum is $h$, and the weight factors over digits.
+
+Write $A_h$ for the unweighted layer sizes. Their generating polynomial is $\prod_{j=1}^n(1+x+\cdots+x^{j-1})$, so the sequence is symmetric and log-concave. Here we use closure under convolution of log-concave sequences with interval support. Indeed, their Toeplitz matrices $(a_{j-i})$ have nonnegative minors of order two by decreasing successive ratios. Matrix multiplication represents convolution and preserves this property by Cauchy–Binet.
+
+For $m>0$ choose $q=A_{m-1}/A_m\le1$. The layers $m-1,m$ tie at the maximum under this weight. For $m=0$ take $q>0$ sufficiently small to make zero modal. In both cases $q\ge m/(m+n)$. To see this for positive $m$, decrease a positive digit by one and weight the move by its old value. Each starting code contributes $m$, whereas a destination code receives at most the sum of its digits plus $n$. Hence $m A_m\le(m-1+n)A_{m-1}$.
+
+## Testing blocks and recovering the exact count
+
+Put $a=\lfloor n/4\rfloor$. Test disjoint complete blocks of $k$ positions in the consecutive slice of digits having $a+1,\ldots,2a$ possible values. Comparisons within a block depend only on its digits, since they successively select ranks from an ordered list. Under the weighted law, fix the sets of values assigned to the blocks and the remaining positions. Inversions across blocks are fixed, so block orders are independent, and each block has probability at least $q^s/k!$ of matching $\pi$. Thus failure on all test blocks has probability at most $(1-q^s/k!)^{\lfloor a/k\rfloor}$.
+
+Let $X$ be the sum of the slice digits and $Y$ that of the others. For each tested digit of width $j$ there is a distinct untouched digit of width $2j$. The identity
 
 $$
-\Pr(\text{no occurrence}\mid m)\le
-52\left(1-\frac{1}{k!}\left(\frac{m}{m+n}\right)^s\right)^{\lfloor n/(4k)\rfloor}.
+1+x+\cdots+x^{2j-1}=(1+x+\cdots+x^{j-1})(1+x^j)
 $$
 
-The constant comes from conditioning on the exact inversion count. Under the tilted law, the inversion digits are independent. Set $a=\lfloor n/4\rfloor$ and test blocks in the interval of positions whose digits have $a+1,\ldots,2a$ possible values. These digits determine every comparison within each test block. For each tested digit with $j$ possible values, an untouched digit has $2j$ possible values. Its generating polynomial splits as $[2j]_x=[j]_x(1+x^j)$, with $[j]_x=1+\cdots+x^{j-1}$. Thus the sum of the untouched digits contains an independent copy of the sum of the tested digits.
+at the level of generating polynomials shows that $Y$ has the law of an independent copy of $X$ plus independent noise, also after tilting. Thus the largest atom $P$ of $Y$ is no larger than the largest atom of $X$.
 
-Let $P$ be the largest point probability of the untouched sum. The copy just constructed implies that the tested sum has largest point probability at least $P$. Both distributions are log-concave. Each places at least half its mass within $L=\lceil2/P\rceil$ of a mode. To see this, the mass at distance $L$ on either side is at most half the peak by monotonicity and normalization. Log-concavity then bounds each farther mass by half the mass $L$ steps closer. Their sum is at most $1/2$.
+Each of the two independent sums has a log-concave law. With $L=\lceil2/P\rceil$, each places at least half its mass within distance $L$ of a mode. Indeed, on either side the atom at distance $L$ is at most half the peak by monotonicity and normalization. Log-concavity then bounds every farther atom by half the atom $L$ steps closer. Summing on the two disjoint tails proves the assertion.
 
-By independence, an interval of $4L+1$ integers contains at least $1/4$ of the mass of the total. Since $(4L+1)P\le13$, a modal total has probability at least $P/52$. For any event determined by the tested digits, the probability of the event and total $m$ together is at most $P$ times the event probability. Conditioning at the mode therefore costs at most a factor of $52$. Testing the disjoint blocks as above gives the displayed estimate. Its right side tends to zero because $n(m/(m+n))^s\to\infty$ above the lower threshold. Complementation gives the upper half.
+Consequently $X+Y$ places at least $1/4$ of its mass in $4L+1$ consecutive integers. Since $(4L+1)P\le13$, the modal atom at $m$ has probability at least $P/52$. For any event $E$ determined by the slice, independence gives
 
-## Source and verification
+$$
+\Pr(E,\ X+Y=m)\le P\Pr(E).
+$$
 
-David Bevan and Dan Threlfall, *Thresholds for Patterns in Random Permutations with a Given Number of Inversions*, Electronic Journal of Combinatorics **31** (2024), P4.6, Conjecture 21. The authors established the endpoint thresholds. Their 2023 talk announced the thresholds, and their journal article explicitly leaves the interval between them open. Threlfall’s 2025 thesis, Theorem 6.4.3, retains the endpoint restrictions. Bevan’s earlier preprint on local uniformity records gaps in its proofs. Crane, DeSalvo and Elizalde studied consecutive-pattern avoidance under Mallows weights. A search of the citing literature and these works found no earlier proof for the whole interval at a prescribed inversion count. [Journal article](https://doi.org/10.37236/12601) · [2023 talk](https://combinatorics.cis.strath.ac.uk/scm2023/Threlfall.pdf) · [Thesis](https://stax.strath.ac.uk/downloads/4b29b664s) · [Local uniformity preprint](https://arxiv.org/abs/1908.07277) · [Mallows avoidance](https://arxiv.org/abs/1609.01370)
+Conditioning on $m$ thus costs at most a factor of 52 and restores the uniform law on that layer. Applying this to failure on the test blocks proves (1).
 
-OpenAI Codex developed the arguments and the Lean formalization. A separate Codex agent checked the source, challenged the estimates, and independently enumerated all permutations through $n=10$. [Conjecture statement](Statement.lean) · [Finite bound](Conditional.lean) · [Final theorem](Solution.lean)
+## Passage to the limit
 
-From this branch run the commands below. The project pins Lean 4.36.0 and the exact Mathlib revision in `lake-manifest.json`. The final theorem checks its transitive axiom list against `propext`, `Classical.choice`, and `Quot.sound`.
+For $s>0$, $n(m/(m+n))^s$ diverges under the lower threshold condition. Indeed it is at least $n/2^s$ for $m\ge n$, and at least $(m/n^{1-1/s})^s/2^s$ otherwise. For $s=0$ it equals $n$. Thus (1) tends to zero on the lower half. Replacing every value $x$ by $n+1-x$ exchanges $m$ with $N-m$ and $s$ with $s'$, proving the upper half even for sequences alternating between the two ranges. The empty pattern always occurs.
 
-```sh
-# Run at the merge commit for PR #72.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+**Formal verification.** Lean checks the finite bound and the two-threshold limit. OpenAI Codex assisted with the proof and formalization.
+
+## References
+
+1. D. Bevan and D. Threlfall, [Thresholds for Patterns in Random Permutations with a Given Number of Inversions](https://doi.org/10.37236/12601), *Electronic Journal of Combinatorics* **31** (2024), P4.6, Theorem 1 and Conjecture 21.
+2. H. Crane, S. DeSalvo and S. Elizalde, [The probability of avoiding consecutive patterns in the Mallows distribution](https://arxiv.org/abs/1609.01370), 2016.

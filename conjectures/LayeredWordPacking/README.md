@@ -1,35 +1,52 @@
 # Disproof of the finite layered-maximizer assertion in Burstein, Hästö and Mansour’s Conjecture 2.8
 
-The nine-letter word `111342222` contains **61** subsequences of type `11123`, `13222`, or `11322`. Every layered nine-letter word on the same four-letter alphabet contains at most **60**. The layered word `113322222` attains 60.
+**Abstract.** Three layered patterns of length five admit no layered maximizer among nine-letter words on four letters. A word scoring 61 beats the layered optimum by one. This refutes the finite assertion in Conjecture 2.8 of Burstein, Hästö and Mansour and its restatement as Barton's Conjecture 5.
 
-In a layered word, the letters within each layer decrease weakly, and every letter in one layer is smaller than every letter in the next. For example, `11|3222` is layered. The three patterns in this example are layered. A subsequence has the same type as a pattern if every comparison of letters, including equality, agrees.
+## Layered words
 
-Burstein, Hästö and Mansour conjectured that for every set of layered patterns of one length, some layered word maximizes their total number of occurrences at each fixed word length and alphabet size. This extends a theorem for permutations to words with repeated letters. The counterexample refutes the finite assertion in their Conjecture 2.8. Barton proved the equality of limits also stated there, restated the finite assertion as Conjecture 5, and proved it in special cases. Searches for the conjecture under both attributions found no earlier counterexample. [Burstein, Hästö and Mansour, §2](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Volume_9/PDF/v9i2r20.pdf) · [Barton, §3](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1r80/pdf/)
+A word is layered if each layer is weakly decreasing and every letter in a layer is smaller than every letter in subsequent layers. The strict rises separate the layers. A subsequence has a given pattern if all comparisons of letters, including equalities, agree. Its occurrence is counted by the positions chosen.
 
-## Count
+Given a set of layered patterns of a common length, the finite conjecture asks whether some layered word maximizes the total occurrence count for each positive alphabet size and word length. Barton proved the separate equality of iterated density limits.
 
-In `111342222`, `11123` occurs once, using the initial three ones and the letters `34`. The high letter in either other pattern can be `3` or `4`. Their contributions are respectively $3\cdot2\binom43=24$ and $\binom32\cdot2\binom42=36$.
+**Counterexample.** On $1<2<3<4$, take the three patterns
 
-To check the layered bound by hand or by a short enumeration, choose which of the three gaps in the alphabet `1234` separate layers. Within each layer put the letters in descending order. Give each letter a nonnegative multiplicity, with the four multiplicities summing to nine. Zero multiplicities also cover words with missing letters. The table gives the maximum over the $\binom{12}{3}=220$ assignments for each row.
+$$
+111\mid2\mid3,\qquad 1\mid3222,\qquad 11\mid322,
+$$
 
-| Order of the letter blocks | Maximum |
+where bars indicate layers. The word $111342222$ has a single copy of $11123$, using its first five letters. For each remaining pattern the largest selected letter may be 3 or 4, and the terminal letters must be twos. The total is
+
+$$
+1+3\cdot2\binom43+\binom32\cdot2\binom42=61.
+$$
+
+## The exact layered bound
+
+Every letter of a layered word occurs in a single block. Cut the ordered alphabet at any of its three gaps and reverse the order within each resulting part. Then replace letter $x$ by $m_x$ copies, where $m_x\ge0$ and $\sum_xm_x=9$. This generates all layered words, since unused letters can be assigned zero multiplicity.
+
+For reproducibility, let $x\prec y$ mean that the block of $x$ precedes the block of $y$. For each $x<y<z$ add the following contributions.
+
+* When $x\prec y\prec z$, add $\binom{m_x}3m_y m_z$.
+* When $x\prec z\prec y$, add $m_xm_z\binom{m_y}3+\binom{m_x}2m_z\binom{m_y}2$.
+
+These are all possible assignments of the three distinct letters. Maximizing the sum over the $\binom{12}{3}=220$ weak compositions in each block order gives
+
+| Block order | Maximum |
 | --- | ---: |
-| `4321` | 0 |
-| `1·432` | 60 |
-| `21·43` | 60 |
-| `1·2·43` | 60 |
-| `321·4` | 0 |
-| `1·32·4` | 60 |
-| `21·3·4` | 40 |
-| `1·2·3·4` | 60 |
+| $4321$ | 0 |
+| $1\mid432$ | 60 |
+| $21\mid43$ | 60 |
+| $1\mid2\mid43$ | 60 |
+| $321\mid4$ | 0 |
+| $1\mid32\mid4$ | 60 |
+| $21\mid3\mid4$ | 40 |
+| $1\mid2\mid3\mid4$ | 60 |
 
-## Verification
+For instance $113322222$ scores $2\cdot2\binom53+2\binom52=60$. Thus no layered word can maximize the unrestricted score.
 
-`Statement.lean` defines layering by cuts at strict rises. It states both published formulations. `Proof.lean` uses a separate enumeration. It prepends one letter at a time, proves that the list includes every layered word, and checks the counts in the Lean kernel. Run from the repository root.
+**Formal verification.** Lean independently generates layered words by prepending letters, proves coverage, counts the subsequences and refutes both formulations. OpenAI Codex assisted with the examples and formal proof.
 
-```sh
-# Run at the merge commit for PR #17.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## References
 
-OpenAI Codex found the pattern set and witness by a search over words with consecutive repeated letters. Codex wrote the proof and its Lean formalization.
+1. A. Burstein, P. Hästö and T. Mansour, [Packing patterns into words](https://doi.org/10.37236/1692), *Electronic Journal of Combinatorics* **9** (2003), R20, Conjecture 2.8.
+2. R. W. Barton, [Packing densities of patterns](https://doi.org/10.37236/1833), *Electronic Journal of Combinatorics* **11** (2004), R80, §3, Conjecture 5.
