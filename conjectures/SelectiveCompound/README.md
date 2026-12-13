@@ -42,7 +42,7 @@ $$
 F_{A_i}(k)=k+i-1\quad(k<iq),\qquad F_{A_i}(k)=k+i+q\quad(k\ge iq).
 $$
 
-Two ordinary heaps have value equal to their total, since any smaller total is reachable. Now induct on $i$, and within each row on $k$. The small heaps force offset at least $i-1$ at zero and hence everywhere. For $k<iq$, neither smaller entries of this row nor the small heaps supply $k+i-1$. The preceding row also misses it. Before $(i-1)q$ its entries at $j\le k$ are at most $k+i-2$, and from that threshold they are at least $iq+i-1$.
+Two ordinary heaps have value equal to their total, since any smaller total is reachable. Now induct on $i$, and within each row on $k$. The small heaps force offset at least $i-1$ at zero and hence everywhere. By the definition of the least missing value, every integer from zero through $k+i-2$ therefore occurs among the options. For $k<iq$, neither smaller entries of this row nor the small heaps supply $k+i-1$. The preceding row also misses it. Before $(i-1)q$ its entries at $j\le k$ are at most $k+i-2$, and from that threshold they are at least $iq+i-1$.
 
 For $k\ge iq$, retaining $j=k-q,\ldots,k$ stones on moving to the preceding row supplies every value from $k+i-1$ through $k+i+q-1$. The lower and upper bounds now force equality with $k+i+q$.
 
@@ -52,4 +52,4 @@ Take $p=\lfloor d/2\rfloor$ and $q=d-p$. The first heap size giving equality is 
 
 ## Reference
 
-1. Beideman, Bowen and Müyesser. [The Sprague-Grundy function for some selective compound games](https://math.colgate.edu/~integers/ug4/ug4.pdf). *Integers* **20** (2020), #G4, §3.1, Question 3.
+1. C. Beideman, M. Bowen and A. Müyesser. [The Sprague-Grundy function for some selective compound games](https://math.colgate.edu/~integers/ug4/ug4.pdf). *Integers* **20** (2020), #G4, §3.1, Question 3.

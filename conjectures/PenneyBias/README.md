@@ -14,9 +14,9 @@ $$
 
 ## A race with a crossing
 
-Take $v=1100$, $w=000$, $t=1-p$ and $u=pt$. Until the race ends, retain the longest suffix that is a prefix of either word. Let $a,b$ be the win probabilities in states $1,11$ respectively. From $11$, wait for the next zero, which occurs almost surely. One more bit wins or returns the process to $1$. Thus $b=t+pa$.
+For $0<p\le1/2$ take $v=1100$, $w=000$, $t=1-p$ and $u=pt$. Until the race ends, retain the longest suffix that is a prefix of either word. Let $a,b$ be the win probabilities in states $1,11$ respectively. From $11$, wait for the next zero, which occurs almost surely. One more bit wins or returns the process to $1$. Thus $b=t+pa$.
 
-From $00$ the chance is $pa$, and from $0$ it is $p(1+t)a$. Conditioning on one bit from $1$ now gives $a=tp(1+t)a+pb$, hence $a=p/(1-u)$. Starting with no bits, the win probability is
+From $00$ the chance is $pa$, and from $0$ it is $p(1+t)a$. Conditioning on one bit from $1$ now gives $a=tp(1+t)a+pb$, which reduces to $t(1-u)a=pt$. Thus $a=p/(1-u)$. Starting with no bits, the win probability is
 
 $$
 pa+tp(1+t)a=\frac{p^2+pu+u^2}{1-u}.
@@ -34,4 +34,4 @@ For a fixed cap only finitely many pairs are counted. Intersect their neighborho
 
 ## Reference
 
-1. Drexel, Peng and Richey. [Word length, bias and bijections in Penney’s ante](https://doi.org/10.37236/13609). *Electronic Journal of Combinatorics* **32** (2025), P4.57, Conjecture 1, p. 2.
+1. M. Drexel, X. Peng and J. Richey. [Word length, bias and bijections in Penney’s ante](https://doi.org/10.37236/13609). *Electronic Journal of Combinatorics* **32** (2025), P4.57, Conjecture 1, p. 2.

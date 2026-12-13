@@ -23,7 +23,7 @@ Thus $E_n/n\to0$. The bound leaves a gap between the logarithmic minimum length 
 
 ## Expected progress in one turn
 
-Give coin zero weight $5$ and coin $i\ge1$ weight $2i+6$, where the index specifies the denomination. Let $V$ be total weight. Direct substitution gives a drop of at least one for each unit move. In particular the first two equal-coin moves drop the weight by two and one respectively. A batch of size $j$ decreases $V$ by at least $j$, so play ends within $5n$ turns.
+Assign weight $5$ to $f_0$ and weight $2i+6$ to $f_i$ for $i\ge1$. Let $V$ be total weight. Direct substitution gives a drop of at least one for each unit move. In particular the first two equal-coin moves drop the weight by two and one respectively. A batch of size $j$ decreases $V$ by at least $j$, so play ends within $5n$ turns.
 
 The total face value remains $n$. Since $f_{2i}\ge2^i$ by induction, every occupied index is below $L$. With $m$ coins we therefore have $V\le(2L+6)m$.
 
@@ -49,9 +49,11 @@ $$
 \log(1+V)-\log(1+W)\ge\frac{V-W}{1+V}\ge\frac{j}{1+V}.
 $$
 
-The conditional expected drop of $2A\log(1+V)$ is therefore at least $2V/(1+V)\ge1$ while play continues. Freeze the process at termination. Summing expected drops through turn $5n$ bounds the sum of the probabilities that each turn is played, namely $E_n$, by the initial potential. This proves the theorem.
+The conditional expected drop of $2A\log(1+V)$ is therefore at least $2V/(1+V)\ge1$ while play continues. Freeze the process at termination. Summing expected drops through turn $5n$ bounds the sum of the probabilities that each turn is played, namely $E_n$, by the initial potential. This proves the stated bound.
 
-**Formal verification.** Lean identifies the supremum of the finite-horizon means with the mean through turn $5n$. It checks the displayed bound and, for $u=\log(1+5n)\ge1$, the estimate $E_n\le18C(2C+6)u^3$ with $C=2(1/\log 2+1)$, and proves the conjectured limit. Discovered using GPT-6.2 Astra.
+For $u=\log(1+5n)\ge1$ put $C=2(1+1/\log 2)$. Then $L\le2(1+u/\log 2)\le Cu$, so $E_n\le18C(2C+6)u^3$. Dividing by $n$ gives the conjectured limit.
+
+**Formal verification.** Lean identifies the supremum of the finite-horizon means with the mean through turn $5n$. It checks both bounds and proves the limit. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

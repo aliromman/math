@@ -28,7 +28,7 @@ This bounded nonnegative die has no atoms. Indeed, in units of any digit the ent
 
 Read the $m$ expansions together. At the first mixed column, remove the common prefix and rescale to give the current digit weight one. If $h$ digits are ones, the mean lies between $h/m$ and $h/m+1/(m+1)$. Since $1\le h\le m-1$, every zero lies below the mean and every one above it.
 
-A column is constant with probability $q^m+(1-q)^m<1$. It is mixed with a zero in the first row with probability $1-q-(1-q)^m$. Summing over the possible lengths of the common prefix gives
+A column is constant with probability $q^m+(1-q)^m<1$. By independence there is almost surely a first mixed column. A given column is mixed with a zero in the first row with probability $1-q-(1-q)^m$. Summing over the possible lengths of the common prefix gives
 
 $$
 \Pr(X_1<\bar X)=\frac{1-q-(1-q)^m}{1-q^m-(1-q)^m}.
@@ -40,4 +40,4 @@ The first-order terms at zero and one give limits $(m-1)/m$ and $1/m$, respectiv
 
 ## Reference
 
-1. P. C. Bellec and T. Fritz. [Optimizing over iid distributions and the Beat the Average game](https://doi.org/10.1080/00029890.2026.2702871). *American Mathematical Monthly* (2026). [Preprint](https://arxiv.org/abs/2412.15179), Theorem 1.5, Proposition 3.3 and §5.2.
+1. P. C. Bellec and T. Fritz. [On maximizing the probability of a linear inequality between iid random variables](https://doi.org/10.1080/00029890.2026.2702871). *American Mathematical Monthly*, online 7 August 2026. Preprint under the title [Optimizing over iid distributions and the Beat the Average game](https://arxiv.org/abs/2412.15179), Theorem 1.5, Proposition 3.3 and §5.2.
