@@ -1,48 +1,46 @@
 # Solution to Haslegrave’s Question 1 on difference and sum indices of bipartite graphs
 
-For every positive integer $d$, there is a finite connected bipartite graph with
+Haslegrave [1] asked whether the gap between the difference index of a bipartite graph and half its sum index, rounded up, can be arbitrarily large. We construct connected bipartite graphs with consecutive indices. A volume estimate for balls in the graph gives the sharp lower bound on the difference index.
+
+For an injective integer labelling $f$ of the vertices of a finite simple graph $G$, count the distinct values of $|f(u)-f(v)|$ over edges $uv$. The least possible count is $\operatorname{dif}(G)$. Minimizing the number of distinct edge sums $f(u)+f(v)$ instead gives $\operatorname{sum}(G)$.
+
+**Theorem.** For every integer $d\ge1$ there is a connected bipartite graph $G$ with
 
 $$
-\mathop{\mathrm{dif}}(G)=d,\qquad \mathop{\mathrm{sum}}(G)=d+1.
+\operatorname{dif}(G)=d,\qquad \operatorname{sum}(G)=d+1.
 $$
 
-To define these indices, label the vertices by distinct integers. Count how many different absolute differences occur on the edges, or how many different sums occur. Minimize each count over all labellings. John Haslegrave asked whether a bipartite graph can have an arbitrarily large difference between its difference index and half its sum index, rounded up. The graphs above have gap $\lfloor(d-1)/2\rfloor$. The previous bipartite example cited in the question had gap one. [*Sum Index, Difference Index and Exclusive Sum Number of Graphs*, Question 1, Graphs and Combinatorics 39 (2023)](https://doi.org/10.1007/s00373-023-02624-0)
+Consequently $\operatorname{dif}(G)-\lceil\operatorname{sum}(G)/2\rceil=\lfloor(d-1)/2\rfloor$.
 
-## A graph from base-B digits
+## Construction
 
-Make a left and a right copy of the integers from $0$ to $B^d$. Join $L_x$ to $R_y$ exactly when
-
-```math
-y-x\in\{0,1,B,B^2,\ldots,B^{d-1}\}.
-```
-
-Label $L_x$ by $x$ and $R_y$ by $-y-1$. This gives exactly $d+1$ edge sums. Every labelling needs that many because $L_0$ has $d+1$ neighbors.
-
-Now label $L_x$ by $2x$ and $R_y$ by $2y-1$. The shifts zero and one both produce absolute difference one. Each other shift gives one more difference, so $d$ suffice.
-
-## Why fewer differences cannot work
-
-From $L_x$ one can increase $x$ by a power of $B$ in two edges, via $R_{x+B^i}$. The base-$`B`$ digits therefore put every $L_x$ with $x<B^d$ within $2dB$ edges of $L_0$.
-
-Suppose an injective labelling used only $k$ edge differences. Along any walk of length at most $r$, the displacement is an integer combination of those $k$ differences. Each coefficient lies between $-r$ and $r$. There are at most $(2r+1)^k$ possible displacements. In this graph that gives
+Put $B=(4d+1)^{d-1}+2$. Take two copies of the integers from $0$ through $B^d$, with vertices $L_x$ and $R_x$. Join $L_x$ to $R_y$ precisely when
 
 $$
-B^d\le (4dB+1)^k.
+y-x\in\lbrace 0,1,B,\ldots,B^{d-1}\rbrace.
 $$
 
-Take $B=(4d+1)^{d-1}+2$. For $k\le d-1$ the right side is at most $(4d+1)^{d-1}B^{d-1}<B^d$. This proves the claimed difference index. Harrington and coauthors used signed difference counts to bound the size of spheres in trees. Here the growth of the base-$`B`$ graph determines its exact index. [Harrington et al., §3.3](https://arxiv.org/pdf/2008.09265#page=28)
+The shifts zero and one alone give a path through all vertices, starting at $R_0,L_0,R_1,L_1,\ldots$.
 
-## Verification and attribution
+Give $L_x$ label $x$ and $R_y$ label $-y-1$. Each shift produces a single edge sum, and all $d+1$ shifts occur at $L_0$. Its neighbors must have distinct labels under any labelling, so the sum index is exactly $d+1$.
 
-Run from the repository root with the pinned Lean and Mathlib releases.
+For differences, use $2x$ and $2y-1$, respectively. The two parities ensure injectivity. Shifts zero and one now give the same absolute difference, namely one. Each remaining shift contributes one more value. Thus $d$ differences suffice.
 
-```sh
-# Run at the merge commit for PR #53.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## Counting displacements
 
-The statement defines both minima over injective integer labellings of finite simple graphs. The proof verifies the two labellings, the degree obstruction, and the displacement count. Axiom guards cover the exact indices and the answer to Question 1.
+Suppose a labelling uses $k$ differences. Along a walk of length at most $r$, each step adds or subtracts one of these differences. The change in label is an integer linear combination with coefficients in $[-r,r]$. By injectivity, a ball of radius $r$ contains at most $(2r+1)^k$ vertices. Harrington and coauthors [2] used signed counts of this kind for spheres in trees.
 
-OpenAI Codex found the construction and growth argument and wrote the formal proof. A search of subsequent papers on both indices located no earlier answer to this question.
+In our graph one can move from $L_x$ to $L_{x+B^i}$ in two steps via $R_{x+B^i}$ whenever the endpoint is in range and $0\le i<d$. The expansion in base $B$ of each $x<B^d$ uses at most $d(B-1)$ such increments from zero. Thus the ball of radius $2dB$ around $L_0$ contains at least $B^d$ vertices. If $k\le d-1$, we obtain
 
-John Haslegrave, Sum Index, Difference Index and Exclusive Sum Number of Graphs, Question 1 in the journal article, Question 5.1 in arXiv:2104.06959. [Publication](https://link.springer.com/article/10.1007/s00373-023-02624-0)
+$$
+B^d\le(4dB+1)^k\le(4d+1)^{d-1}B^{d-1}<B^d.
+$$
+
+This contradiction proves the theorem.
+
+Lean verifies the exact indices and the unbounded gap, including connectivity and both labellings. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. J. Haslegrave. [Sum index, difference index and exclusive sum number of graphs](https://doi.org/10.1007/s00373-023-02624-0). *Graphs and Combinatorics* **39** (2023), article 32, Question 1. See also [preprint, Question 5.1](https://arxiv.org/abs/2104.06959).
+2. J. Harrington, E. Henninger-Voss, K. Karhadkar, E. Robinson and T. W. H. Wong. [Sum index and difference index of graphs](https://doi.org/10.1016/j.dam.2022.10.020). *Discrete Applied Mathematics* **325** (2023), 262–283, [preprint, §3.3](https://arxiv.org/pdf/2008.09265#page=28).

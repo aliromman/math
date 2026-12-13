@@ -1,41 +1,58 @@
 # Disproof of Liu’s Conjecture 6.4 on weighted Erdős–Mordell bounds for an interior point
 
-The isosceles triangle with vertices $A=(-1,0)$, $B=(1,0)$, $C=(0,84/13)$ and interior point $P=(0,60/11)$ violates the proposed upper bound at $k=3999/1000$.
+**Abstract.** Liu's proposed two-sided refinement of the Erdős–Mordell inequality fails on the upper side. An isosceles triangle and a point on its axis give a strict reversal at $k=3999/1000$. Two Pythagorean triples make the comparison rational after one squaring.
 
-Let $(R_1,R_2,R_3)=(PA,PB,PC)$ and $(a_1,a_2,a_3)=(BC,CA,AB)$. The quantities $r_1,r_2,r_3$ are the perpendicular distances from $P$ to the lines $BC,CA,AB$, respectively. Set $w_i=\sqrt{a_i^2+kr_i^2}$. Liu conjectured that every triangle and every interior point satisfy
+## The weighted inequality
 
-$$
-2\sum_i r_i \ \le\ \frac{2\sum_i(R_i+r_i)w_i}{\sum_i w_i}\ \le\ \sum_i R_i
-\qquad (0\lt k<4).
-$$
-
-The last inequality fails. The point and triangle have rational distances because the two right triangles in the construction have leg and hypotenuse ratios $13:84:85$ and $11:60:61$. [Jian Liu, *Refinements of the Erdös–Mordell inequality, Barrow’s inequality, and Oppenheim’s inequality*, Conjecture 6.4, equation (6.6) (2016)](https://doi.org/10.1186/s13660-015-0947-2)
-
-## Proof
-
-The side lengths are $(85/13,85/13,2)$. The vertex distances and the distances to opposite sides are
+Let $P$ be interior to a triangle $ABC$. Write $(R_1,R_2,R_3)=(PA,PB,PC)$, $(a_1,a_2,a_3)=(BC,CA,AB)$ and let $r_i$ be the perpendicular distances to the corresponding side lines. For $0<k<4$ put $w_i=\sqrt{a_i^2+kr_i^2}$. Liu [1, Conjecture 6.4] proposed that
 
 $$
-(R_1,R_2,R_3)=(61/11,61/11,144/143),\qquad
-(r_1,r_2,r_3)=(144/935,144/935,60/11).
+2\sum_i r_i\le\frac{2\sum_i(R_i+r_i)w_i}{\sum_i w_i}\le\sum_i R_i.
 $$
 
-Write $u=w_1=w_2$ and $v=w_3$. On clearing the positive denominator, the upper bound requires $118v/143\le16992u/12155$. Both sides are positive. Substituting the values of $u^2$ and $v^2$ gives
+We disprove the right-hand inequality. The left-hand inequality is a separate question.
+
+## A rational configuration
+
+Take
+
+$$
+A=(-1,0),\quad B=(1,0),\quad C=(0,84/13),\quad P=(0,60/11).
+$$
+
+Since $0<60/11<84/13$, the point lies strictly between the midpoint of $AB$ and the apex. The triples $(13,84,85)$ and $(11,60,61)$ give
+
+$$
+a_1=a_2=85/13,\quad a_3=2,\qquad
+R_1=R_2=61/11,\quad R_3=144/143.
+$$
+
+The doubled area of $PBC$ is $PC$ since $B$ is one unit from the axis. Dividing by $BC$ and using symmetry gives $r_1=r_2=144/935$, while $r_3=60/11$.
+
+Write $u=w_1=w_2$ and $v=w_3$. Then $R_1+r_1=5329/935$, $R_3+r_3=84/13$ and $\sum R_i=1730/143$. Multiplication by the positive denominator $2u+v$ reduces the proposed upper bound to
+
+$$
+\frac{118}{143}v\le\frac{16992}{12155}u.
+$$
+
+At $k=3999/1000$ the squared weights are
+
+$$
+u^2=\frac{791286207077}{18468003125},\qquad
+v^2=\frac{74402}{605}.
+$$
+
+Both sides of the required comparison are positive, but
 
 $$
 \left(\frac{118v}{143}\right)^2-\left(\frac{16992u}{12155}\right)^2
 =\frac{1360460663710552}{248048828672734375}>0.
 $$
 
-This disproves the proposed two-sided refinement. The construction tests the upper bound near the endpoint $k=4$ while keeping $k$ strictly inside the stated interval. Searches by source title, conjecture number, and formula found no earlier counterexample to (6.6).
+Thus the failure occurs strictly inside the proposed parameter interval.
 
-## Verification
+Lean verifies the Cartesian interior test, the distance formulas and the contradiction to the upper bound, hence the negation of the conjunction. Discovered using GPT-6.2 Astra.
 
-From the repository root run
+## Reference
 
-```sh
-# Run at the merge commit for PR #14.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-The Lean statement uses Cartesian distances and strict interior tests for both triangle orientations. The proof checks the rational comparison and the theorem’s axiom list. OpenAI Codex found the witness and wrote the proof.
+1. J. Liu. [Refinements of the Erdös–Mordell inequality, Barrow’s inequality, and Oppenheim’s inequality](https://doi.org/10.1186/s13660-015-0947-2). *Journal of Inequalities and Applications* (2016), article 9, Conjecture 6.4, (6.6).

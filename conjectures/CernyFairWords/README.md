@@ -1,30 +1,49 @@
 # Proof of Černý’s Conjecture 34 on counting fair words
 
-For each length $n\ge 1$, the number of fair words on $k$ letters is a monic integer polynomial in $k$ of degree $d=\lceil n/2\rceil$. This proves Conjecture 34 in Anton Černý’s *On Fair Words*, Journal of Automata, Languages and Combinatorics 14 (2009), 163–174. [Original paper](https://doi.org/10.25596/JALC-2009-163)
+**Abstract.** For fixed length $n$, the number of fair words is a monic polynomial in the alphabet size of degree $\lceil n/2\rceil$. Palindromes supply the leading term. The key observation is that a fair word in which no letter occurs more than twice must itself be a palindrome.
 
-A word is fair if, for any two distinct letters $a,b$, it contains as many scattered pairs $ab$ as $ba$. The conjecture predicts that its counting function has the form
+## Fairness and the counting polynomial
 
-$$F(k,n)=k\bigl(k^{d-1}+p_n(k)\bigr),$$
+A scattered pair $ab$ in a word $w$ is a pair of positions $i<j$ with $w_i=a$ and $w_j=b$. A word is **fair** if the numbers of scattered pairs $ab$ and $ba$ agree for every pair of distinct letters. Let $F(k,n)$ count such words of length $n$ on a fixed alphabet of $k$ letters, allowing unused letters.
 
-where $p_n$ has integer coefficients, vanishes at 1, and is either zero or has degree at most $d-2$. For example, Černý found $F(k,7)=k^4+2k(k-1)$. The first term counts palindromes. The other term counts the two ways, up to renaming letters, to form a fair word of length seven that is not a palindrome.
+**Theorem (Černý's Conjecture 34).** For every $n\ge1$, put $d=\lceil n/2\rceil$. There is a polynomial $p_n\in\mathbb Z[X]$ with $p_n(1)=0$, either zero or of degree at most $d-2$, such that for all $k\ge1$,
 
-## Proof
+$$
+F(k,n)=k\bigl(k^{d-1}+p_n(k)\bigr).
+$$
 
-Suppose that each letter occurs at most twice in a fair word. If its first letter $a$ and last letter $b$ differ, delete every other letter. The remaining word is one of $ab$, $aab$, $abb$, $aabb$, or $abab$. Each contains more $ab$ pairs than $ba$ pairs. The endpoints therefore agree. Removing them preserves fairness, since each occurrence of another letter loses one pair in each direction. Repeating this argument proves that the word is a palindrome.
+## When the number of distinct letters is largest
 
-Write $c_a$ for the positive multiplicities of the letters in a fair word. For distinct letters $a,b$, the product $c_ac_b$ is twice the number of $ab$ pairs. Thus at most one multiplicity is odd, and $\sum_a\lceil c_a/2\rceil=d$. A fair word that is not a palindrome has some $c_a\ge3$, so it uses strictly fewer than $d$ distinct letters.
+Write $c_a$ for the multiplicity of a letter that occurs. As Černý observed, $c_ac_b$ is even for distinct $a,b$, since it counts the two equally numerous types of pair. At most one multiplicity is odd. Consequently
 
-A palindrome is determined by its first $d$ positions, giving $k^d$ possibilities. Group the other fair words by the partition of positions into equal letters. A partition with $r$ classes has exactly $k(k-1)\cdots(k-r+1)$ labelings on the alphabet. Each such partition has $2\le r<d$. Summing these products proves the formula, since each product has a factor $k$ and the remaining factor vanishes at 1.
+$$
+\sum_a\left\lceil c_a/2\right\rceil=d.
+$$
 
-Černý established the parity restriction and the upper bound of $d$ distinct letters. The proof above identifies what happens at that bound. A search of later work on fair words, precedence matrices, and fair dice found no earlier proof of Conjecture 34.
+In particular, the word uses at most $d$ letters and equality requires every multiplicity to be at most two.
 
-## Verification
+Suppose all multiplicities are at most two. If the first letter $a$ and last letter $b$ differed, deleting all other letters would leave one of
 
-From the repository root, run the following commands.
+$$
+ab,\quad aab,\quad abb,\quad aabb,\quad abab.
+$$
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
+Each has more $ab$ pairs than $ba$ pairs. Hence the endpoints agree. Deleting both preserves fairness, since each occurrence of another letter loses one pair of each orientation with the endpoint letter. Repeating proves that the word is a palindrome.
 
-The statement counts actual words and requires one integral polynomial for all positive alphabet sizes. The proof checks the transitive axioms of `CernyFairWords.resolution`. OpenAI Codex developed the argument and Lean formalization.
+## Counting by equality of positions
+
+Conversely every palindrome is fair, since reversal exchanges the two orientations. The first $d$ positions determine it freely, contributing $k^d$ words.
+
+Partition the positions of each remaining fair word by equality of letters. Fairness and failure of palindromicity depend only on this partition. Each such partition with $r$ classes contributes
+
+$$
+k(k-1)\cdots(k-r+1)
+$$
+
+labelings, also when $k<r$, in which case the product vanishes. We have $2\le r<d$ because constant words are palindromes and the case of $d$ letters was settled above. Removing the common factor $k$ leaves integer polynomials of degree at most $d-2$, each vanishing at 1. Their sum is the required $p_n$.
+
+**Formal verification.** Lean checks the palindrome criterion, the expansion in falling factorials and all the polynomial conditions. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+A. Černý, [On Fair Words](https://doi.org/10.25596/JALC-2009-163), *Journal of Automata, Languages and Combinatorics* **14** (2009), 163–174, Conjecture 34.
