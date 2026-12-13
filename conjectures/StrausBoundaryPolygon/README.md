@@ -4,7 +4,7 @@
 
 ## The proposed extremizer
 
-Let $K$ be a compact planar convex body with interior. Consider positive-area $n$-gons whose distinct vertices lie on $\partial K$ in boundary order, allowing collinear boundary points. Suppose some largest such polygon has an entire side on $\partial K$. Straus [1, Conjecture 1] proposed that the fraction of the area of $K$ occupied by this polygon is smallest when $K$ is a regular $(2n-1)$-gon.
+Fix an integer $n\ge3$ and a compact planar convex body $K$ with interior. Consider positive-area $n$-gons whose distinct vertices lie on $\partial K$ in counterclockwise boundary order, allowing collinear boundary points. Suppose some largest such polygon has an entire side on $\partial K$. Straus [1, Conjecture 1] proposed that the fraction of the area of $K$ occupied by this polygon is smallest when $K$ is a regular $(2n-1)$-gon.
 
 For $n=3$ the hexagon of Fleischer et al. [2, Lemma A.4 and Figure 13] already gives a body-to-triangle ratio of $9/4$, exceeding the regular pentagon's $\sqrt5$. We give a separate obstruction at $n=4$.
 

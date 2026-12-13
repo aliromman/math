@@ -4,13 +4,13 @@
 
 ## The conjectured maximum
 
-For $n=2m$ points in the plane in general position, count perfect matchings by the number of unordered pairs of edges crossing in their interiors. Aichholzer et al. [1, after Theorem 7] conjectured that at
+For an integer $m\ge2$ take $n=2m$ distinct points in the plane, no three collinear. Count perfect matchings by the number of unordered pairs of edges crossing in their interiors. Aichholzer et al. [1, after Theorem 7] conjectured that at
 
 $$
 k=\binom{m-1}{2}=\frac{(n-2)(n-4)}8
 $$
 
-the maximum is $(2m-1)2^{m-2}$, attained by the regular wheel. At $n=10$ their computations give the wheel a narrow lead over convex position, 72 to 70. At $n=12$, $k=10$ the comparison reverses.
+the maximum is $(2m-1)2^{m-2}$, attained by the regular wheel consisting of a regular $(2m-1)$-gon and its center. At $n=10$ their computations give the wheel a narrow lead over convex position, 72 to 70. At $n=12$, $k=10$ the comparison reverses.
 
 | Configuration | Matchings with ten crossings |
 | --- | ---: |

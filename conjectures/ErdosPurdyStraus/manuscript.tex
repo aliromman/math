@@ -269,17 +269,23 @@ polygon's area, until another triangle ties or a vertex disappears.
 A vertex in no such triangle can increase the area. Compactness after
 affine normalization, followed by minimizing the number of vertices
 and maximizing the number of tied triangles, gives the assertion.
-A largest triangle through three consecutive vertices bounds the
-ratio by two, by the two supporting strips along its incident sides
-\cite[Lemma A.2]{FMRWY}. A triangle or quadrilateral also has ratio
-at most two (split the latter along a diagonal).
+If a largest triangle uses three consecutive vertices, put the
+middle one at the origin and its neighbors at the two unit coordinate
+vectors. The two incident edges support the polygon, confining it to
+the first quadrant. Neither coordinate can exceed one, since this
+would give a larger triangle on one of the unit edges. Thus the
+polygon lies in the unit square and has ratio at most two. A triangle
+or quadrilateral also has ratio at most two (split the latter along
+a diagonal).
 
-It remains to consider a pentagon with at least four tied largest
-triangles, each using two of its five diagonals. Two triangles
-therefore share a diagonal. If their third vertices lie on opposite
-sides, the two triangles force a parallelogram of ratio two
-\cite[Lemma A.3]{FMRWY}. In the remaining case label the consecutive
-vertices $A,B,C,D,E$ so that $ABD$ and $ACD$ are largest. After an
+In the remaining pentagon there are at least ten incidences
+between vertices and largest triangles, hence at least four such
+triangles. Each uses two of the five diagonals, so two triangles
+share a diagonal. Its shorter boundary chain contains a single
+intermediate vertex. Neither triangle can use that vertex, since
+then its vertices would be consecutive. Labeling in boundary order,
+we may therefore take the common diagonal to be $AD$ and the two
+largest triangles to be $ABD$ and $ACD$ in $ABCDE$. After an
 affine change of coordinates put
 $A=(0,0),B=(0,1),C=(\delta,1),D=(1,0),E=(u,-v)$.
 Here $0<\delta\le1$, since $ABC$ has double area $\delta$.

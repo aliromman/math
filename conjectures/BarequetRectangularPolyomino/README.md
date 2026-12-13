@@ -4,7 +4,7 @@
 
 ## The nonsquare case
 
-A polyomino is a finite nonempty collection of unit grid cells connected along shared sides. It is $t$-fold totally concave if each row and column of its bounding box has at least $t$ gaps between occupied runs. Barequet, Madras and Peters [1] proved the minimum area formula for $t\ge3$, constructed square minimizers and gave a $13\times11$ minimizer for $t=3$. They asked whether the nonsquare alternative in their Theorem 7 occurs for any larger $t$. The construction below realizes it for all of them.
+A polyomino is a finite nonempty collection of unit grid cells connected along shared sides. It is $t$-fold totally concave if each row and column of its bounding box has at least $t$ gaps between occupied runs. Barequet, Madras and Peters [1] proved the minimum area formula for $t\ge3$, constructed square minimizers and gave a $13\times11$ minimizer for $t=3$. They asked whether the nonsquare alternative in their Theorem 7 occurs for any larger $t$. The expanded paper [2, pp. 12, 23] asks the same question. The construction below realizes this alternative for all larger orders.
 
 Put $u=t+1$. At $u=5$ the resulting 149 cells in a $16\times14$ rectangle are as follows.
 
@@ -52,7 +52,7 @@ $$
 (B(q)-B(p),T(q))
 $$
 
-over occupied side-neighbors $q$ of a cell $p$ of type $T$. It suffices to use $5\le u\le18$. Indeed sort $0,\min(i,j),\max(i,j),u$ and cap each of the three successive gaps at six, retaining the coordinate order. This preserves the type, the existence and types of all neighbors, and the change in the maximum coordinate at each step. The new size is still at least five and at most eighteen.
+over occupied side-neighbors $q$ of a cell $p$ of type $T$, in the order right, left, up, down. It suffices to use $5\le u\le18$. Indeed sort $0,\min(i,j),\max(i,j),u$ and cap each of the three successive gaps at six, retaining the coordinate order. This preserves the type, the existence and types of all neighbors, and the change in the maximum coordinate at each step. The new size is still at least five and at most eighteen.
 
 Start all offsets $D(T)$ at zero and keep the root offset zero. For each other type update simultaneously by the rule
 

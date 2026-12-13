@@ -4,9 +4,9 @@
 
 ## Maximality and maximum size
 
-Let $A$ be a finite planar set with no three points collinear. For $1\le k<|A|$, place each $k$-subset of $A$ at the average of its elements. A hypertriangulation of level $k$ triangulates the convex hull of these averages, using some of the labels as vertices. Edge labels must differ by exchanging a single element. Coincident averages are permitted, but at most one label can be used at any location.
+Let $A$ be a finite planar set with no three points collinear. For $1\le k<|A|$, place each $k$-subset of $A$ at the average of its elements. A hypertriangulation of level $k$ is an edge-to-edge triangulation of the convex hull of these averages, using some of the labels as vertices. Edge labels must differ by exchanging a single element. Coincident averages are permitted, but at most one label can be used at any location.
 
-A hypertriangulation is *maximal* if no refinement has more triangles. It is *maximum* if no hypertriangulation at this level has more triangles. Edelsbrunner, Garber and Saghafian [1, §6] proved the level-two case of their conjecture and discuss the convex-position case. They also assume no four input points are cocircular. The argument below uses only noncollinearity.
+A refinement at the same level must have each new triangle contained in an old one. A hypertriangulation is *maximal* if no such refinement has more triangles. It is *maximum* if no hypertriangulation at this level has more triangles. Edelsbrunner, Garber and Saghafian [1, §6] proved the level-two case of their conjecture and discuss the convex-position case. They also assume no four input points are cocircular. The argument below uses only noncollinearity.
 
 **Theorem.** A hypertriangulation is maximum exactly when no triangle contains in its strict interior the average of a label adjacent by one exchange to all three corners. In particular every maximal hypertriangulation is maximum.
 
@@ -39,9 +39,19 @@ We verify that the signed weights sum to zero on the boundary of every three-dim
 
 **Octahedra.** When the sum is two, pair opposite faces. For the triple $a,b,c$ and fourth input $d$, one face is white with fixed set $Xd$ and the other black with fixed set $X$. Central reflection pairs the projections and reverses the induced boundary signs. The constants cancel, and $d$ is counted by neither face. For each outside point the difference of the two counts has coefficient $+1$ or $-1$ according as it lies outside or inside $X$. This coefficient is independent of the omitted input. The four white faces carry the alternating signs of the four triples, since each is obtained by fixing one coordinate to one in the oriented slice $\sum x_i=2$. The planar observation again gives cancellation.
 
-The oriented boundary of a lifted triangulation is fixed. Indeed a supporting linear functional is maximized by choosing the $k$ largest input projections. At most two can tie at the cutoff, because three equal projections would be collinear. A supporting edge therefore has just two possible labels, forcing both its endpoints and excluding any additional vertex on it.
+## From faces to edges
 
-Subtract two lifted triangulations as oriented chains. Interior edges cancel, and the common boundary leaves a two-cycle. Since the hypersimplex is convex, its second cellular homology vanishes. The cycle is consequently a sum of boundaries of three-faces. The cancellations just proved show that the two total weights agree.
+We now assign numbers to directed edges of the hypersimplex. Reversing an edge must negate its number, and the sum around each triangular face must equal its signed weight. On any three-face, if these equations hold for all but one face of its boundary, they hold on the last as well. Indeed the weights sum to zero, and each edge occurs in opposite directions.
+
+Introduce the inputs one at a time. Keep the weights defined with respect to the full set $A$ throughout. Suppose all edges between labels using only previously introduced inputs have been assigned, with every face equation satisfied. Initially there are no edges. Introduce $n$.
+
+* For each old $(k-1)$-set $U$, the labels $Ua$ with $a$ old and $a\notin U$, together with $Un$, span a simplex. Choose one old label $Ub$ if available and assign zero to the edge from $Ub$ to $Un$. The triangles $Ub,Ua,Un$ now prescribe every other edge to $Un$ in this simplex. The remaining white triangles $Ua,Uc,Un$ satisfy their equations by the tetrahedron on these labels and $Ub$.
+* Each unassigned edge has the form $Xna,Xnb$. Set its value by the black triangle with third label $Xab$. The other two edges were just assigned. Each such edge determines $X$ and the pair $a,b$ uniquely.
+* The only unchecked triangles have $n$ in all three labels. For a white triangle $Xna,Xnb,Xnc$, vary two of $n,a,b,c$ with $X$ fixed. Of the eight faces of this octahedron only the given triangle has $n$ throughout. For a black triangle $Xnbc,Xnca,Xnab$, vary three of these four inputs instead. Again only the given face of this tetrahedron has $n$ throughout. The boundary cancellation proves both equations.
+
+This completes the induction. The oriented boundary of a lifted triangulation is fixed. Indeed a supporting linear functional is maximized by choosing the $k$ largest input projections. At most two can tie at the cutoff, because three equal projections would be collinear. A supporting edge therefore has just two possible labels, forcing both its endpoints and excluding any additional vertex on it.
+
+Summing the edge equations over the triangles cancels every interior edge. The remaining sum on the common boundary gives the same total weight for every hypertriangulation.
 
 ## The local test
 

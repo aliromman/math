@@ -1,6 +1,6 @@
 # Obstructions to 33-point extensions of specified order types in Erdős Problem 107
 
-**Abstract.** We study the heptagon case of the Erdős–Szekeres conjecture by prescribing part of a 33-point order type. A finite satisfiability calculation excludes every extension of the 30-point order types obtained by deleting any two labels from a classical 32-point example. One specified 27-point order type also suffices. The unrestricted 33-point assertion remains open.
+**Abstract.** We study the heptagon case of the Erdős–Szekeres conjecture by prescribing part of a 33-point order type. A finite satisfiability calculation excludes every heptagon-free extension to 33 points of the 30-point order types obtained by deleting any two labels from a classical 32-point example. One specified 27-point order type also suffices. The unrestricted 33-point assertion remains open.
 
 ## The extension problem
 
@@ -56,7 +56,7 @@ simultaneously. A point outside a convex polygon sees a consecutive chain of edg
 
 ## Finite calculation and scope
 
-For each of the $\binom{32}{2}=496$ deletion pairs, list the increasing-triple signs of its 30 remaining labels. Do this in both forward and reverse label order, reversing all signs when necessary to make the first sign positive. Keeping the lexicographically smaller string gives 44 distinct tables. Relabeling and reflection preserve the existence of an extension.
+For each of the $\binom{32}{2}=496$ deletion pairs, list the increasing-triple signs of its 30 remaining labels. Do this in both forward and reverse label order, encoding negative signs by zero and positive signs by one. Complement the bits if the first bit is one. Keeping the lexicographically smaller string gives 44 distinct tables. Relabeling and reflection preserve the existence of an extension.
 
 CaDiCaL reports unsatisfiability for all 44 tables and for the 27-label test with six new labels. In the latter test the encoding has 33,147 variables and 943,668 clauses. The corresponding 32-point control is satisfiable. Every geometric counterexample with the specified signs would supply a satisfying assignment, which proves the stated exclusions subject to the finite calculation.
 
