@@ -4,7 +4,7 @@
 
 ## From the geometric mean to a small exponent
 
-Let $p_k$ denote the $k$th prime. Sun [1, Conjecture 2.1] proposed that for all real $\alpha>0$ and integers $n\ge2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$,
+Let $p_k$ denote the prime of index $k$, starting with $p_1=2$. Sun [1, Conjecture 2.1] proposed that for all real $\alpha>0$ and integers $n\ge2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$,
 
 $$
 \frac1n\sum_{k=1}^n p_k^\alpha<\frac{p_n^\alpha}{1+\alpha}.

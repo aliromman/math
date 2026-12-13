@@ -33,7 +33,7 @@ $$
 
 Substitution for $0\le r<63$ gives the three rows above. In particular $c(1)\ne c(4)$, although both classes are admissible.
 
-Let $z$ be a primitive $63$rd root of unity. Since $c(r)$ has period $21$, grouping equal frequencies gives
+Let $z$ be a primitive root of unity of order $63$. Since $c(r)$ has period $21$, grouping equal frequencies gives
 
 $$
 F_n(z)=\sum_{r=0}^{20}c(r)z^r(1+z^{21}+z^{42})=0.

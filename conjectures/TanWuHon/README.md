@@ -43,7 +43,7 @@ Therefore $m\ge f-1-D$. This proves stability if $L\le f$ and $D+\lfloor f/L\rfl
 
 ## Finite exceptions
 
-For $L\ge13$ we have $f\ge4L^3$. Indeed $\operatorname{lcm}(1,\ldots,L-1)$ divides $f$. For $L$ in $13$–$16$, $17$–$50$, $51$–$1000$, the least common multiples through $12,16,30$ respectively already give the bound at the upper endpoints. Above $1000$ the largest powers of $2,3,5,7$ below $L$ have product at least $L^4/210$ dividing $f$. Since $D<2L^3$, these cases are settled.
+For $L\ge13$ we have $f\ge4L^3$. Indeed $\operatorname{lcm}(1,\ldots,L-1)$ divides $f$. For $L$ in $[13,16]$, $[17,50]$, $[51,1000]$, the least common multiples through $12,16,30$ respectively already give the bound at the upper endpoints. Above $1000$ the largest powers of $2,3,5,7$ below $L$ have product at least $L^4/210$ dividing $f$. Since $D<2L^3$, these cases are settled.
 
 For each $2\le L\le12$ take positive multiples $f$ of the indicated least common multiple through $2D+L$, excluding multiples of $L$ and pairs already settled. This range suffices since $\lfloor f/L\rfloor\le f/2$. There are 36 pairs, the largest $f$ being $420$.
 
