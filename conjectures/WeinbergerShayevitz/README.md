@@ -1,4 +1,4 @@
-# Greedy dictatorship is suboptimal for guessing through a binary erasure channel
+# Disproof of Weinberger and Shayevitz’s greedy dictatorship conjecture for the binary erasure channel
 
 **Abstract.** At erasure probability $3/4$, a one-bit majority rule on twelve positions beats the first surviving bit for every message length $n\ge12$. The normalized mean guessing ranks are at most $0.7816$ for majority and at least $0.7817$ for the greedy rule. This uniform gap disproves Conjecture 1 of Weinberger and Shayevitz [1].
 
@@ -45,7 +45,7 @@ $$
 
 For example, the probability in the sum is obtained by adding $\binom ju\binom{12-j}v3^{12-u-v}/4^{12}$ over $0\le u\le j$ and $0\le v\le\min(u,12-j)$. The remaining input bits affect neither score nor sign. Hence for all $n\ge12$ the cost is at most $1-(4096/4097)A<0.7816$. An optimal order can only improve it. The gap of at least $1/10000$ therefore persists under the two limit superiors.
 
-**Formal verification.** Lean computes the fraction by a recurrence tracking the difference of the two input weights and the observed vote margin. It bounds the per-length optimum over deterministic helpers, proves the finite gap and disproves the universal asymptotic equality.
+**Formal verification.** Lean computes the fraction by a recurrence tracking the difference of the two input weights and the observed vote margin. It bounds the per-length optimum over deterministic helpers, proves the finite gap and disproves the universal asymptotic equality. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

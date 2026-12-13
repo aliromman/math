@@ -1,4 +1,4 @@
-# Optimal bases for k-wise independent bits and the endpoint in Conjecture 5.2
+# Disproof of Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.2 on optimal bases for k-wise independent bits
 
 **Abstract.** For even $2\le k<n$, the nondegenerate interior feasibility intervals of the optimal bases for the all-ones problem occur in lexicographic order. Their closures tile $[0,1]$. Conjecture 5.2 of Berend, Ernst, Kontorovich and Kumar [1] fails with the literal endpoint convention. A basis can regain feasibility at the deterministic bias $p=1$.
 
@@ -46,7 +46,7 @@ This polynomial has degree at most $k$ and now has $k$ distinct grid zeros. Its 
 
 Thus every interior bias is covered. Bases without an interval of positive length contribute at most finitely many interior points in total. The remaining finite union of closed intervals contains a dense subset of $[0,1]$, hence the whole interval. Consecutive intervals meet at a single point.
 
-**Formal verification.** Lean works with the count moments and proves the endpoint counterexample, the interval order and coverage. The interpretation as an optimization problem uses the symmetrization and polynomial majorant above.
+**Formal verification.** Lean works with the count moments and proves the endpoint counterexample, the interval order and coverage. The interpretation as an optimization problem uses the symmetrization and polynomial majorant above. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

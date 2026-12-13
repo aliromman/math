@@ -1,4 +1,4 @@
-# Campbell’s coupon-collection conjecture and a reversal at the first possible draw count
+# Disproof of Campbell’s coupon-collection conjecture
 
 **Abstract.** In four draws, collecting two copies of both types is less likely than collecting one copy of all three types. This disproves Campbell’s conjecture. The ratio against the proposed ordering grows like $\sqrt{ek/(2\pi)}$ along a family of examples. For fixed goals with at least two types and two copies, the proposed ordering eventually holds strictly.
 
@@ -47,7 +47,7 @@ $$
 
 Thus $P(m,k;T)>P(m-1,k+1;T)$ for all sufficiently large $T$, even without $m\ge k-1$.
 
-**Formal verification.** Lean counts equiprobable words, verifies both small comparisons, proves the exact ratio and its normalized limit, and establishes eventual strict comparison for each fixed $m,k\ge2$.
+**Formal verification.** Lean counts equiprobable words, verifies both small comparisons, proves the exact ratio and its normalized limit, and establishes eventual strict comparison for each fixed $m,k\ge2$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

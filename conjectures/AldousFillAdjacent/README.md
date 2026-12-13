@@ -1,4 +1,4 @@
-# The second term in the mean hitting time for cyclic adjacent transpositions
+# Proof of a corrected form of Aldous and Fill’s Example 7.22 on cyclic adjacent transpositions
 
 **Abstract.** Place $m$ cards on a circle. At each step choose uniformly among a hold and the $m$ neighboring swaps. For independent uniform starting and target decks, the mean first hitting time $\tau_m$ satisfies
 
@@ -43,7 +43,7 @@ Consider a sequence of $k<m$ choices that returns the deck to its initial state.
 
 Choose $r=7$. Returns at steps $3$ through $13$ contribute $O(m^{-2})$, and $B p_{14}=O(m^5 m^{-7})$. The first three returns give $1+2/(m+1)$, which proves the formula.
 
-**Formal verification.** Lean proves convergence of the stopped means, the finite return estimate, the explicit gap for $m\ge5$ and the corrected asymptotic, and refutes the predicted error of order $m^{-2}$ about $1+1/m$.
+**Formal verification.** Lean proves convergence of the stopped means, the finite return estimate, the explicit gap for $m\ge5$ and the corrected asymptotic, and refutes the predicted error of order $m^{-2}$ about $1+1/m$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

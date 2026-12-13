@@ -1,4 +1,4 @@
-# Positive recurrence and the stationary tail of Matrix event-graph width
+# Proof of positive recurrence and the stationary tail exponent for Matrix event-graph width
 
 **Abstract.** In the fixed-batch Matrix event graph, let $k$ participants each choose $d$ parents, with $k>d>1$. We prove positive recurrence on widths at least $k$ and determine the stationary upper-tail exponent. Repeated rounds in which all participants choose the same parents give the correct logarithmic cost of reaching a large width.
 
@@ -40,7 +40,7 @@ By Stirling’s formula the lower limit of the stated ratio is at least $\beta$.
 
 Conversely the largest jump $h$ occurs exactly when all selections coincide. Its probability is $\binom ud^{1-k}$. Start at width $k$ and make $s=\lceil(m-k)/h\rceil$ such jumps. Every width before the last jump is below $m$, so stationarity gives $\Pr(U\ge m)\ge\pi(0)m^{-sd(k-1)}$, where $\pi(0)$ is the mass at width $k$. Since $s/m\to1/h$, the upper limit is at most the same constant.
 
-**Formal verification.** Lean counts outcomes in the uniform subset model, proves finite mean return at every state and existence of a stationary law, and proves the tail limit in physical width for every such law.
+**Formal verification.** Lean counts outcomes in the uniform subset model, proves finite mean return at every state and existence of a stationary law, and proves the tail limit in physical width for every such law. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

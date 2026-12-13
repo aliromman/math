@@ -1,4 +1,4 @@
-# The Nagaev–Chebotarev conjecture on exact binomial–Poisson distance
+# Proof of the Nagaev–Chebotarev conjecture on the exact binomial–Poisson distance at mean one
 
 **Abstract.** For every positive integer $n$ and every common mean $0\le r\le1$, the Kolmogorov distance between the binomial and Poisson laws is attained at zero. This proves equation (84) of Nagaev and Chebotarev [1] at mean one and extends the exact range $r\le2-\sqrt2$ of Adell, Anoz and Lekuona [2].
 
@@ -66,7 +66,7 @@ Both have nonnegative coefficients in $a,b$. For ease of checking, the rows belo
 
 Finally, for $n=1$ the largest positive cumulative difference occurs at one. The comparison with the deficit at zero becomes $(2-r)e^r\le2+r$. In the exponential series the tail from degree three is at most $r^3/4$, since the first term is $r^3/6$ and subsequent ratios are at most $1/4$. Multiplying $1+r+r^2/2+r^3/4$ by $2-r$ gives $2+r-r^4/4$, as required.
 
-**Formal verification.** Lean uses the binomial and Poisson measures and all real thresholds. It checks the mass estimates and polynomial inequalities, proves the finite identity throughout $[0,1]$ and derives the scaled limit at mean one.
+**Formal verification.** Lean uses the binomial and Poisson measures and all real thresholds. It checks the mass estimates and polynomial inequalities, proves the finite identity throughout $[0,1]$ and derives the scaled limit at mean one. Discovered using GPT-6.2 Astra.
 
 ## References
 
