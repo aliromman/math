@@ -1,46 +1,48 @@
 # Disproof of the odd-index case of Chidambaram, Mináč, Nguyen and Tân’s Conjecture 2.11
 
-The authors’ Example 2.5 is already a counterexample. The new witness is odd and squarefree: the cyclotomic factor can occur even when the exponents have unequal residue counts. An odd-index example is
+**Abstract.** The Fekete polynomial of the odd squarefree integer $1{,}122{,}987$ has the cyclotomic factor $\Phi_{63}$, although its exponents have unequal frequencies in two admissible residue classes modulo $63$. Cancellation takes place independently in triples of classes.
+
+## A converse to equidistribution
+
+For a positive squarefree integer $n$, put
 
 $$
-n=3\cdot37\cdot67\cdot151=1{,}122{,}987,\qquad d=63,
+F_n(X)=\sum_{0\le a<n,\ \gcd(a,n)=1}X^a.
 $$
 
-Here $\Phi_{63}$ divides $F_n$, although classes $1$ and $4$ contain $16{,}972$ and $16{,}971$ exponents, respectively.
+For $d>1$ with $d\nmid n$, write $c(r)$ for the number of integers $1\le a\le n$ coprime to $n$ and congruent to $r$ modulo $d$. For $n>1$ this counts the exponents of $F_n$. A residue $r$ is admissible if $\gcd(r,\gcd(n,d))=1$.
 
-## The conjecture
+Chidambaram, Mináč, Nguyen and Tân [1, Proposition 2.9] prove that equal frequencies on the admissible classes imply $\Phi_d\mid F_n$. Conjecture 2.11 asks for the converse. Their own Example 2.5 implies an even counterexample. Indeed $F_6=X+X^5=X\Phi_8$, but the admissible classes $1$ and $3$ modulo $8$ have counts one and zero. We show that the converse also fails for odd $n$.
 
-For a positive squarefree integer $n$, let $F_n(x)$ be the sum of $x^a$ over $0\le a<n$ coprime to $n$. The conjecture counts representatives from $1$ through $n$. These ranges give the same exponents for $n>1$. For $d>1$ with $d\nmid n$, Chidambaram, Mináč, Nguyen and Tân conjectured that $\Phi_d$ divides $F_n$ exactly when these exponents are equally frequent among the residue classes coprime to $\gcd(d,n)$. Their Proposition 2.9 proves that equal frequencies imply divisibility. The examples disprove the converse. The paper also uses the conjecture as a hypothesis in its study of products of two odd primes. [Conjecture 2.11, *Journal of Experimental Mathematics* 1 (2025), 51–93](https://arxiv.org/abs/2307.14896)
+## An odd squarefree counterexample
 
-## The odd example
+Take $n=3\cdot37\cdot67\cdot151=1{,}122{,}987$ and $d=63$. The four factors are distinct primes and $\gcd(n,d)=3$. The following table gives all $63$ frequencies.
 
-Let $c(r)$ count the exponents in class $r$ modulo $63$. The entire frequency vector has period $21$. The counts depend on $r\bmod21$ as follows.
-
-| Residue modulo 21 | Count |
-|---|---:|
-| A multiple of 3 | 0 |
+| Condition on $r\bmod21$ | $c(r)$ |
+| --- | ---: |
+| A multiple of $3$ | 0 |
 | $1,2,5,7,10,11$ | 16,972 |
-| Any other residue | 16,971 |
+| All other residues | 16,971 |
 
-For a primitive $`63`$rd root $z$, the factor $z^{21}$ is a nontrivial cube root of unity. Hence
+Here is a short way to reproduce the table. For each of the sixteen divisors $m\mid n$, write $n/m=63q_m+s_m$ with $0\le s_m<63$. Put $h_m=\gcd(m,63)$. In a block of $63$ consecutive indices $j$, the congruence $mj\equiv r\pmod{63}$ has $h_m$ solutions if $h_m\mid r$ and zero otherwise. Inclusion–exclusion over the four primes thus gives
 
 $$
-F_n(z)=\left(1+z^{21}+z^{42}\right)\sum_{r=0}^{20}c(r)z^r=0.
+c(r)=\sum_{m\mid n}\mu(m)\left(q_m h_m\mathbf1_{h_m\mid r}
++\sum_{j=1}^{s_m}\mathbf1_{mj\equiv r\pmod{63}}\right).
 $$
 
-The cancellation comes from equal counts within each triple $r,r+21,r+42$. The counts can differ between triples.
+Substitution for $0\le r<63$ gives the three rows above. In particular $c(1)\ne c(4)$, although both classes are admissible.
 
-The table can be checked by inclusion–exclusion with sixteen divisors of $n$. For each divisor $m$, count the integers $1\le j\le n/m$ with $mj\equiv r\pmod{63}$ and use the sign $(-1)^{\omega(m)}$. Each block of 63 consecutive indices gives the same count. The formal proof implements this sieve and verifies the period and the two unequal counts by integer arithmetic.
+Let $z$ be a primitive root of unity of order $63$. Since $c(r)$ has period $21$, grouping equal frequencies gives
 
-## Prior work and verification
+$$
+F_n(z)=\sum_{r=0}^{20}c(r)z^r(1+z^{21}+z^{42})=0.
+$$
 
-The authors already give the full factorization of $F_{2p}$ in Example 2.5. In particular, $F_6=x+x^5=x\Phi_8$ occupies only two of the four odd classes modulo eight. The factorization is already a counterexample to the unrestricted necessity claim. The odd, squarefree index 1,122,987 supplies the further case proved here. A 2026 follow-up studies sufficient conditions for cyclotomic factors of rational necklace functions, including the Fekete polynomials. We located no earlier odd-index counterexample in the sources checked. OpenAI Codex found the odd example by a character calculation and wrote the proof and Lean formalization. [Original paper](https://arxiv.org/abs/2307.14896) · [Follow-up](https://arxiv.org/abs/2606.02324)
+Indeed $z^{21}$ has order three. The minimal polynomial of $z$ is $\Phi_{63}$, so $\Phi_{63}\mid F_n$ in $\mathbb Z[X]$. The factor only requires the cancellation exhibited here. The counts in different triples need not agree.
 
-Run these commands from the repository root with the pinned toolchain.
+Lean verifies the inclusion–exclusion calculation, the period, cyclotomic divisibility and the two unequal counts. It also checks the even example separately. The odd witness was discovered using GPT-6.2 Astra.
 
-```sh
-# Run at the merge commit for PR #88.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## Reference
 
-Chidambaram, Mináč, Nguyen and Tân, “Fekete polynomials of principal Dirichlet characters,” Journal of Experimental Mathematics 1 (2025), 51–93, Conjecture 2.11. Proposition 2.9 proves sufficiency. Their Example 2.5 implies an even counterexample. This proof includes an odd squarefree counterexample. [Publication](https://arxiv.org/pdf/2307.14896)
+1. S. Chidambaram, J. Mináč, T. T. Nguyen and N. D. Tân. [Fekete polynomials of principal Dirichlet characters](https://arxiv.org/abs/2307.14896). *Journal of Experimental Mathematics* **1** (2025), 51–93, Example 2.5, Proposition 2.9 and Conjecture 2.11.

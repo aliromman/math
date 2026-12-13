@@ -1,66 +1,100 @@
 # Proof of Ascoli et al.’s Conjecture 1.6 on product-dominant subsets of generalized dihedral groups
 
-In every finite nonabelian generalized dihedral group, subsets with more products than quotients outnumber subsets with more quotients than products. For a finite abelian group $H$ with an element of order at least three, set $G=H\rtimes C_2$, where the nonidentity element of $C_2$ sends $h$ to $-h$. Then
+**Abstract.** In every nonabelian finite generalized dihedral group, more subsets have a surplus of products than have a surplus of quotients. The reason is that each involution is relatively easy to omit as a quotient, whereas only central elements are comparably easy to omit as products. A second moment bound controls the overlap between the events that different involutions are missing.
 
-```math
-\#\{A\subseteq G: |AA|>|AA^{-1}|\}
-\;>\;
-\#\{A\subseteq G: |AA|<|AA^{-1}|\}.
-```
+## Statement
 
-Here $`AA=\{xy:x,y\in A\}`$ and $`AA^{-1}=\{xy^{-1}:x,y\in A\}`$. The statement includes the groups with base $H=C_2^r\times C_3$, which the authors singled out as beyond their estimates. This is Conjecture 1.6 in the 2022 preprint by Ascoli, Cheigh, Dantas e Moura, Jeong, Keisling, Lilly, Miller, Ngamlamai and Phang. Their separate Conjecture 1.7 concerns each subset size individually. [Original conjecture, pp. 2–5](https://arxiv.org/pdf/2210.00669#page=3) [Published chapter](https://link.springer.com/chapter/10.1007/978-3-032-08549-8_1)
+Let $H$ be a finite abelian group of order $n$ with an element of order at least three. Form $G=H\rtimes C_2$ with the inversion action. For $A\subseteq G$, put
 
-For $n=|H|\ge128$, let $W$ and $L$ be the two counts on the left and right. The proof gives the stronger bound
+$$
+AA=\lbrace xy:x,y\in A\rbrace,\qquad
+AA^{-1}=\lbrace xy^{-1}:x,y\in A\rbrace.
+$$
+
+Let $W$ count the subsets with $|AA|>|AA^{-1}|$ and $L$ those with $|AA|<|AA^{-1}|$.
+
+**Theorem.** We have $W>L$. For $n\ge128$ we also have
 
 $$
 (3n-4)L\le(n+2)W.
 $$
 
-When $L>0$, this gives $W/L\ge 3-10/(n+2)$.
+This proves Conjecture 1.6 of Ascoli et al., including the bases $C_2^r\times C_3$. Conjecture 1.7 asks a separate question at fixed cardinality. Miller and Vissuet posed the cyclic case of the aggregate comparison. Amit et al. proved that case by relating moments to independent sets in graphs. We use this correspondence for a count restricted to involutions.
 
-## Proof
+## Counting omissions
 
-Put $n=|H|$, $`z=|\{h\in H:2h=0\}|`$ and $t=n+z-1$. The group $G$ has $z$ central elements and $t$ elements of order two. Also $2z\le n$.
+Write $z=|H[2]|$, where $H[2]$ is the kernel of doubling. It is a proper subgroup, so $z\le n/2$. These rotations are exactly the central elements. Every reflection is an involution, giving $t=n+z-1$ involutions in all.
 
-For each $A$, let $p(A)$ count missing products and $w(A)$ count missing quotients that have order two. A missing quotient gives a strict product advantage when all products occur. More generally, the sign of $|AA|-|AA^{-1}|$ is at least $\mathbf{1}_{w(A)>0}-p(A)$. Set $F=\sum_A w(A)$, $D=\sum_A w(A)^2$ and $P=\sum_A p(A)$. Cauchy–Schwarz gives at least $F^2/D$ subsets with a witness. It therefore suffices to prove $F^2>DP$.
+For each $A$, let $p(A)$ count the missing products and $w(A)$ the involutions missing as quotients. Put $P=\sum_A p(A)$, $F=\sum_A w(A)$ and $D=\sum_A w(A)^2$. The sign of the product surplus is at least $\mathbf1_{w(A)>0}-p(A)$. Indeed, one missing quotient suffices when all products occur, and each missing product can lower the sign by at most one. Cauchy–Schwarz on the support of $w$ now gives
 
-For a fixed element $g$ of order two, $g$ is missing from $AA^{-1}$ exactly when $A$ contains at most one endpoint of each pair $`\{x,gx\}`$. Each of the $n$ pairs gives three choices. Hence $F=t3^n$. Two distinct involutions give disjoint matchings, whose union consists of cycles. A cycle of length $k\ge3$ has $L_k$ independent sets, where $L_k$ is the Lucas number and $L_k^4\le7^k$. Two witnesses thus occur together for at most $7^{n/2}$ subsets.
+$$
+W-L\ge F^2/D-P.
+$$
 
-A product $g$ is missing when $A$ avoids adjacent vertices in the cycles of $x\mapsto x^{-1}g$. Applying this map twice sends $x$ to $g^{-1}xg$. The fixed points of that second iterate form the centralizer of $g$. A noncentral element has at most $n$ such points. The same cycle bound gives at most $3^n(7/9)^{n/4}$ choices of $A$ for each noncentral $g$, and at most $3^n$ for each central $g$.
+For a fixed involution $g$, omitting $g$ as a quotient means choosing at most one vertex from each pair $\lbrace x,gx\rbrace$. Thus $F=t3^n$. For distinct involutions $g,h$ the matchings combine into cycles of length $2\operatorname{ord}(gh)$, since a pair of alternating steps multiplies by $gh$ or its inverse.
 
-For $n\ge32$, these bounds give
+The polynomial counting independent sets of a cycle by cardinality is $C_k(s)$, where
 
-```math
-D \le 1.9\,t3^n,
-\qquad
-P \le \left(z+\tfrac{17}{125}(2n-z)\right)3^n.
-```
+$$
+C_0=2,\quad C_1=1,\quad C_{k+2}=C_{k+1}+sC_k.
+$$
 
-Since $1.9\left(z+\tfrac{17}{125}(2n-z)\right)<n+z-1=t$, this proves the strict inequality. For $n\ge128$, the sharper bounds $P\le(z+1)3^n$ and $D\le(t+1)3^n$ give $W-L\ge(n-3)3^n$. Each quotient-dominant set misses a product, so $L\le P$. Together these inequalities give the stated ratio.
+Indeed, this is the trace of the $k$-th power of the two-state transition matrix with rows $(1,s)$ and $(1,0)$, which forbids consecutive selections. It includes loops and doubled edges. For $k\ge3$, $C_k(1)\le7^{k/4}$ by induction from $4,7$ using $1+7^{1/4}\le\sqrt7$. Thus a pair of distinct involutions is missing for at most $7^{n/2}$ sets.
 
-For $n<32$, the structure theorem for finite abelian groups leaves 43 possibilities. Lean checks the same witness bound separately at each subset size. For $n\le16$, removing labels missing from both sets sharpens the bound without changing the difference. For a cycle, the coefficient of $s^m$ in its independence polynomial counts admissible $m$-sets. These polynomials satisfy $C_0=2$, $C_1=1$ and $C_{k+2}=C_{k+1}+sC_k$. The cycles from two quotient labels $g,h$ have length $2\mathop{\mathrm{ord}}(gh)$. A common missing label that is a rotation gives an independent-set count on $H$ and a separate cycle count on the reflections. The finite check sums the resulting lower bounds on the signed excess over all sizes. In three groups it also counts small subsets directly.
+To omit the product $g$, avoid adjacent vertices in each cycle of $x\mapsto x^{-1}g$. Its square is conjugation by $g^{-1}$. Consequently, all vertices of cycles of length one or two lie in the centralizer of $g$. Each such vertex costs at most $\sqrt3$ choices. For noncentral $g$ at least $n$ vertices lie on longer cycles, each contributing at most $7^{1/4}$ in the same geometric mean sense.
 
-| Abelian base $H$ | Subset sizes counted directly | Excess of product-dominant subsets in those sizes |
+## The estimates for large groups
+
+With $q=7/9$ these counts give
+
+$$
+D/3^n\le t+t(t-1)q^{n/2},\qquad
+P/3^n\le z+(2n-z)q^{n/4}.
+$$
+
+For $n\ge32$, $q^{n/4}\le17/125$ and $(3n/2)q^{n/2}\le9/10$, by substitution at 32 and comparison of successive terms. Since $t\le3n/2$, we have $D\le1.9t3^n$. Substituting $z\le n/2$ in the difference gives
+
+$$
+1.9\left(z+(2n-z)\frac{17}{125}\right)<n+z-1=t.
+$$
+
+Hence $F^2>DP$. For $n\ge128$, both $2nq^{n/4}$ and $(3n/2)^2q^{n/2}$ are at most one, again by successive ratios. This gives
+
+$$
+(W-L)/3^n\ge t^2/(t+1)-(z+1)\ge n-3.
+$$
+
+Every quotient-dominant set misses a product, so $L\le P\le(n+2)3^n/2$. Elimination of $3^n$ proves the second assertion.
+
+## The remaining bases
+
+For clarity, the following is a reproducible finite calculation. Enumerate nondecreasing lists of prime powers with product less than 32, retaining those with at least one entry greater than two. By the structure theorem for finite abelian groups the resulting 43 products of cyclic groups suffice.
+
+Use polynomials for $F,D,P$, weighting each subset by $s^{|A|}$. Start $F$ at $t(1+2s)^n$. For $P$, sum over $g\in G$ the products of $C_k$ over the cycle lengths of $x\mapsto x^{-1}g$. For $n\le16$, cancel any label missing on both sides before counting. This preserves the surplus. Subtract the following polynomial for each label from $P$, and also from $F$ if the label is an involution.
+
+* A reflection missing as a product is automatically missing as a quotient, since a mixed quotient is also a mixed product. Use its entire missing-product polynomial.
+* For a rotation $a$, separately count the rotation and reflection parts of $A$. Sum $s^{|B|}$ over $B\subseteq H$ with no $x,y\in B$ satisfying $x+y=a$, $x-y=a$ or $y-x=a$, allowing $x=y$. Multiply by the cycle polynomial product for translation by $a$ on $H$. These are exactly the exclusions from rotation pairs and reflection pairs, respectively.
+
+An upper bound for $D$ is the adjusted $F$ plus the sum of $C_k^{2n/k}$ over ordered distinct involutions $g,h$, with $k=2\operatorname{ord}(gh)$. Here the off-diagonal terms may retain all pairs before cancellation. For each degree $m$, add
+
+$$
+\max\left(-\binom{2n}{m},\thinspace \left\lceil F_m^2/D_m\right\rceil-P_m\right),
+$$
+
+taking the quotient as zero when $D_m=0$. In the following ranges replace this estimate by the sum of the actual signs over the indicated subsets.
+
+| Base | Sizes | Signed sum |
 | --- | --- | ---: |
 | $C_6$ | 0–3 | 144 |
 | $C_2\times C_4$ | 0–5 | 2,928 |
 | $C_2\times C_6$ | 0–4 | 7,320 |
 
-The smallest certified lower bound on the total excess is two, for $H=C_4$.
+The least total lower bound is two, at $C_4$. This completes the comparison.
 
-## Prior work and attribution
+**Formal verification.** Lean checks the moment estimates, the reduction and finite counts, the strict comparison and the quantitative bound. Discovered using GPT-6.2 Astra.
 
-Miller and Vissuet posed the cyclic-base case. Ascoli and coauthors extended the question to all finite abelian bases in 2022. Amit and coauthors proved the cyclic-base case in 2026 using moments and graphs that encode missing products or quotients. Their results also cover many large finite groups. The proof here counts witnesses among involutions and subtracts missing products. The literature search found no earlier proof for every eligible abelian base. [Ascoli et al.](https://arxiv.org/abs/2210.00669) [Amit et al., Theorems 1.5 and 6.2](https://arxiv.org/html/2610.12912v1)
+## References
 
-OpenAI Codex agents developed the argument, searched the literature and wrote the Lean proof. The finite checks use integer arithmetic and the Lean kernel.
-
-## Verification
-
-From the repository root, run
-
-```sh
-# Run at the merge commit for PR #52.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-The independent statement is in [Statement.lean](Statement.lean). The final theorem is [AscoliDihedral.proved](Solution.lean). Its axiom check allows propositional extensionality, classical choice and quotient soundness.
+1. R. Ascoli, J. Cheigh, G. Z. Dantas e Moura, R. Jeong, A. Keisling, A. Lilly, S. J. Miller, P. Ngamlamai and M. Phang, [Sum and Difference Sets in Generalized Dihedral Groups](https://arxiv.org/abs/2210.00669), 2022, Conjectures 1.6–1.7. [Published chapter](https://doi.org/10.1007/978-3-032-08549-8_1).
+2. Y. Amit, L. Chen, C. Housholder, J. Im, J. Khan, S. J. Miller, M. Palomares and D. Pradhan, [Product and Quotient Set Dominance in Finite Groups](https://arxiv.org/abs/2610.12912), 2026, Theorems 1.5 and 6.2.
+3. S. J. Miller and K. Vissuet, [Most subsets are balanced in finite groups](https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/MillerVissuet_CANT2011_MSTDFiniteGroups_FinalVersion.pdf), in M. B. Nathanson (ed.), *Combinatorial and Additive Number Theory*, Springer (2014), 147–157.

@@ -1,46 +1,56 @@
 # Disproof of Bajnok’s Conjecture 7 on extremizers for restricted sumsets in finite abelian groups
 
-The eight nonzero squares modulo 17 form the set
+**Abstract.** The eight nonzero squares modulo 17 have exactly 16 sums of three distinct elements. They attain the restricted sumset bound without forming an arithmetic progression. We show that this example and an eight-term interval account for every equality case of this size up to invertible affine maps.
 
-```math
-Q=\{1,2,4,8,9,13,15,16\}.
-```
+## The inverse problem
 
-Sums of three distinct elements of $Q$ attain **every nonzero residue and omit zero**. Their number is $16=3(8-3)+1$, the minimum permitted by the Dias da Silva–Hamidoune theorem. Yet $Q$ is not an arithmetic progression. In fact, precisely two families of eight-element subsets of $\mathbb F_{17}$ have 16 distinct triple sums. They are the invertible affine images of an eight-term interval and of $Q$. The families contain 136 and 34 sets, respectively.
+For a finite subset $A$ of an abelian group, write $h^{\wedge}A$ for the set of sums of $h$ distinct elements of $A$. Suppose $|A|=m$, $2\le h\le m-2$, and the ambient group has finite order greater than one with least prime factor exceeding $h(m-h)+1$. Bajnok's Conjecture 7 asserts that
 
-Béla Bajnok conjectured that for an $m$-subset of a finite abelian group whose least prime divisor of the order exceeds $h(m-h)+1$, equality in the restricted $h$-sum bound characterizes arithmetic progressions, with one parallelogram exception at $(h,m)=(2,4)$. The statement assumes $2\le h\le m-2$. Both numerical hypotheses hold here. [Bajnok, Conjecture 7, p. 6](https://arxiv.org/pdf/1512.03038#page=6)
+$$
+|h^{\wedge}A|=h(m-h)+1
+$$
+
+holds precisely for arithmetic progressions and, when $(h,m)=(2,4)$, sets of the form $\lbrace a,a+x,a+y,a+x+y\rbrace$. For groups of prime order the lower bound follows from the Dias da Silva–Hamidoune theorem.
+
+**Theorem.** Exactly 170 eight-element subsets of $\mathbb F_{17}$ have 16 restricted triple sums. They fall into two classes under $x\mapsto dx+t$ with $d\ne0$. There are 136 images of an interval and 34 images of
+
+$$
+Q=\lbrace1,2,4,8,9,13,15,16\rbrace.
+$$
+
+Since $3(8-3)+1=16<17$, the second class disproves the conjecture.
 
 ## Why the squares work
 
-Multiplying a triple of squares by the inverse of one entry gives a triple containing 1. If its sum were zero, its other entries would sum to 16 modulo 17. The only unordered pairs from $Q$ with that sum are $(1,15)$ and $(8,8)$. Each repeats an entry of the resulting triple.
+The multiplicative group $Q$ acts on triples of its elements. If a triple of distinct elements summed to zero, scaling by the inverse of one entry would give a triple containing 1. The other two would sum to 16, but the only unordered pairs in $Q$ with that sum are $(1,15)$ and $(8,8)$. Both force repetition. Conversely, $1+2+15\equiv1$ and $1+4+15\equiv3$. Scaling gives all squares and all nonsquares, respectively.
 
-The sums $1+2+15\equiv1$ and $1+4+15\equiv3$ represent a square and a nonsquare. Multiplication by the eight nonzero squares gives all 16 nonzero residues.
+A progression of length eight would retain at least seven elements under a shift by its step. For $Q$, shifts by 1 and 3 retain three and four elements respectively, by inspection. Scaling again covers every nonzero step. This proves the disproof independently of the classification.
 
-If $Q$ were a progression with step $d\ne0$, at least seven elements of $Q$ would remain in $Q$ after adding $d$. For $d=1$ there are three such elements, and for $d=3$ there are four. Multiplication by a nonzero square sends these two steps to all possible nonzero steps.
+## Classification
 
-A smaller witness over $\mathbb F_{11}$ is $`\{0,1,3,4,5,9\}`$. It has ten distinct triple sums and is not an arithmetic progression. The correspondence with Bajnok's inverse problem and the classification over $\mathbb F_{17}$ are the contributions here.
+Each extremizer has a unique missing sum $y$. Translation by $-y/3$ makes that sum zero. We can therefore enumerate sets avoiding zero and recover each original set by translation.
 
-## Classification over the field of order 17
+Here are the details of the small enumeration. Start with $B=\varnothing$ and $R=\mathbb F_{17}$, using representatives $0,\ldots,16$. Record $B$ when $|B|=8$, and discard a branch when $|B|+|R|<8$. Otherwise remove the least $x$ from $R$ and recurse twice.
 
-A set with 16 triple sums has a unique missing residue $y$. Translating the set by $-y/3$ makes the missing residue zero. For that normalized problem, the allowed eight-element sets are precisely the nonzero dilations of $Q$ and of $`\{5,6,7,8,9,10,11,12\}`$.
+1. Omit $x$ and keep $B$ and the remaining $R$.
+2. Adjoin $x$ to $B$. Delete from the remaining $R$ every $u$ with $-x-u$ in the **old** $B$.
 
-Lean checks this finite classification by building the set one residue at a time. After choosing $x$, it discards any remaining $y$ for which $-x-y$ is a previously chosen point and all three residues are distinct. A branch stops when the number of remaining candidates is too small. The proof shows that this procedure keeps every solution, then checks its finite output in the kernel. Translation gives the classification above.
+The deleted points are exactly those that would now complete a forbidden triple. By induction, every possible extension survives in precisely one branch. The output, grouped into dilations, is
 
-## Prior work
+$$
+d\lbrace5,6,\ldots,12\rbrace\quad(1\le d\le8),
+\qquad Q,\qquad 3Q.
+$$
 
-Xiao and Li listed the zero-sum triples of nonzero squares modulo 17 when repetitions are allowed. In their Example 2.5 and Corollary 3.9 every such triple has a repeated entry. Zhang and coauthors also list the set over $\mathbb F_{11}$ and its restricted triple sumset in a partition problem. A search by conjecture number, the equality, and the two sets found no earlier refutation of this inverse statement or classification of the eight-element extremizers. [Xiao and Li (2021)](https://doi.org/10.1515/math-2021-0032) · [Zhang et al., Table 1](https://arxiv.org/html/2606.13764v1#S3.T1)
+The interval has ordinary integer triple sums from 18 through 33 without gaps, since one can increase one entry at a time from $(5,6,7)$ to $(10,11,12)$ while keeping the entries strictly increasing. Thus all ten outputs miss exactly zero. Each has 17 translates with distinct missing sums, and normalization recovers the starting set. This gives the two asserted counts.
 
-Cavalcante's Theorem 1.1 addresses Bajnok's adjacent Conjecture 8. It assumes $m\le p<h(m-h)+1$ and classifies equality at $p$. Here $p=17>16$, and equality holds at 16. [Cavalcante, Theorem 1.1, p. 2](https://zenodo.org/records/21724408)
+A second witness is $A=\lbrace0,1,3,4,5,9\rbrace$ modulo 11. Listing its twenty triples gives $\mathbb F_{11}\setminus\lbrace0\rbrace$, and each nonzero shift retains only three elements. Here $3(6-3)+1=10<11$. Xiao and Li studied the repeated-entry phenomenon for the squares modulo 17, and Zhang and Yang list the order-11 set and its sums. The inverse problem gives these calculations a common interpretation.
 
-## Verification
+**Formal verification.** Lean checks the negation of Conjecture 7, both witnesses, completeness of the normalized enumeration, the affine classification and the orbit sizes. Discovered using GPT-6.2 Astra.
 
-From the repository root, run the following commands.
+## References
 
-```sh
-# Run at the merge commit for PR #28.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-`Statement.lean` gives the original conjecture for all finite abelian groups. `Solution.lean` proves its negation, classifies the extremizers at $(p,m,h)=(17,8,3)$ and checks their orbit sizes. The axiom guards on the disproof and classification permit propositional extensionality, classical choice and quotient soundness. OpenAI Codex found the connection, derived the classification and wrote the Lean proofs.
-
-Béla Bajnok, “Open Problems About Sumsets in Finite Abelian Groups: Minimum Sizes and Critical Numbers,” in Combinatorial and Additive Number Theory II (2017), 9–23, DOI 10.1007/978-3-319-68032-3_2. The author’s version arXiv:1512.03038v2 gives Conjecture 7 on p. 6. [Publication](https://arxiv.org/pdf/1512.03038v2#page=6)
+1. B. Bajnok, [Open Problems About Sumsets in Finite Abelian Groups: Minimum Sizes and Critical Numbers](https://doi.org/10.1007/978-3-319-68032-3_2), *Combinatorial and Additive Number Theory II* (2017), 9–23, [Conjecture 7](https://arxiv.org/pdf/1512.03038v2#page=6).
+2. J. A. Dias da Silva and Y. O. Hamidoune, Cyclic spaces for Grassmann derivatives and additive theory, *Bulletin of the London Mathematical Society* **26** (1994), 140–146.
+3. W. Xiao and A. Li, [Counting certain quadratic partitions of zero modulo a prime number](https://doi.org/10.1515/math-2021-0032), *Open Mathematics* **19** (2021), Example 2.5 and Corollary 3.9.
+4. Y. Zhang and Y. Yang, [The least non-partitionable zero-sum subset for zero-sum triples in finite abelian groups](https://arxiv.org/abs/2606.13764), 2026, Table 1.

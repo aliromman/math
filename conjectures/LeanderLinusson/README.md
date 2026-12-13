@@ -1,55 +1,49 @@
 # Disproof of Leander and Linusson’s Conjecture 2 on path correlation in randomly oriented fixed-edge graphs
 
-Choose three of the six edges on four vertices uniformly, then orient each chosen edge by an independent fair coin. Let $A$ be the event that there is a directed path from $s$ to $a$, and $B$ the event that there is one from $t$ to $b$, where the four vertices are distinct. Then
+Choose $m$ of the $\binom n2$ possible edges uniformly and orient each by an independent fair coin. For four distinct vertices $s,a,t,b$, let $A$ and $B$ be the events that there are directed paths from $s$ to $a$ and from $t$ to $b$, respectively. We show that their covariance is $-9/400$ when $(n,m)=(4,3)$. For every fixed $m\ge1$ it is asymptotic to $-m/n^4$ as $n\to\infty$.
+
+Leander and Linusson [1] conjectured positive correlation of the two path **absence** events for all admissible $n,m$. Taking both complements preserves covariance. Their positivity theorem for fixed positive edge density and sufficiently large $n$ is consistent with both results here.
+
+## Four vertices at half density
+
+The $\binom63 2^3=160$ outcomes are equiprobable. Of these, $40$ contain $s\to a$. Each of the two possible paths of length two occurs in eight outcomes, including one with the direct arc. They cannot both occur with three edges. Each path of length three accounts for one further outcome, since it uses all three edges. Hence $A$ occurs $40+2(8-1)+2=56$ times, as does $B$.
+
+For the joint event there are eight outcomes with both direct arcs, by choosing and orienting the last edge. If $s\to a$ alone is direct, the other path must go through $s$, through $a$, or through $s,a$ in that order. These give three outcomes, with three more by symmetry. With neither direct arc, both paths need at least two edges. A path of length three would use all the edges. Its two internal vertices are the other pair of terminals, so the only possible path between them would be a direct arc. Both paths must therefore have length two. Sharing an arc in the same direction leaves just the chains
 
 $$
-\Pr(A)=\Pr(B)=\frac7{20},\qquad
-\Pr(A\cap B)=\frac1{10},\qquad
-\mathop{\mathrm{Cov}}(\mathbf1_A,\mathbf1_B)=-\frac9{400}.
+s\to t\to a\to b,\qquad t\to s\to b\to a.
 $$
 
-This disproves Conjecture 2 of Madeleine Leander and Svante Linusson. They conjectured positive correlation for every vertex count $n$ and edge count $m$ in the uniformly oriented fixed-edge model. Their statement uses the complementary events that the paths are absent. Taking both complements preserves covariance. They proved positivity for every fixed positive edge density and sufficiently large $n$. [*Correlation of Paths Between Distinct Vertices in a Randomly Oriented Graph*, Math. Scand. 116 (2015), pp. 287–300, especially p. 295](https://www.mscand.dk/article/download/21163/18655/48247)
-
-For each fixed $m\ge1$, we obtain a negative leading term when the number of vertices grows.
+Thus the joint event occurs 16 times, and
 
 $$
-\lim_{n\to\infty} n^4\mathop{\mathrm{Cov}}(\mathbf1_A,\mathbf1_B)=-m.
+\operatorname{Cov}(\mathbf1_A,\mathbf1_B)
+=\frac{16}{160}-\left(\frac{56}{160}\right)^2=-\frac9{400}.
 $$
 
-More generally, the probability of $r$ specified directed connections on $2r$ distinct vertices, multiplied by $n^{2r}$, tends to the falling factorial $m(m-1)\cdots(m-r+1)$. The limit is zero when $r>m$.
+## The fixed-edge limit
 
-## Four vertices
+Fix nonnegative integers $m,r$. Prescribe $r$ ordered pairs with $2r$ distinct endpoints, which may vary with $n$. Let $P_r$ be the probability that each pair is connected in the prescribed direction. We claim
 
-There are $`\binom63\,2^3=160`$ oriented outcomes. Forty contain the arc $s\to a$. Each of the two possible paths of length two occurs in eight outcomes, one of which also has the direct arc. The two paths of length three each occur once. The total is $40+2(8-1)+2=56$.
+$$
+\lim_{n\to\infty}n^{2r}P_r=(m)_r,
+$$
 
-For the joint event, classify an outcome by which requested paths are direct arcs.
+where $(m)_r$ is the falling factorial, zero for $r>m$. The paths need not be disjoint.
 
-| Direct arcs present | Outcomes |
-| --- | ---: |
-| Both | 8 |
-| Only $s\to a$ | 3 |
-| Only $t\to b$ | 3 |
-| Neither | 2 |
+List the $m$ arcs in order, using $2m$ slots for tails and heads. Each oriented simple graph has $m!$ orders. For $m>0$ all but $O_m(n^{2m-1})$ of the $n^{2m}$ unrestricted lists have distinct entries. Each list with distinct entries is valid and represents a matching. In a matching the prescribed paths must be arcs, assigned injectively to $r$ of the $m$ positions in $(m)_r$ ways.
 
-With only $s\to a$ direct, the second path can go through $s$, through $a$, or through $s,a$ in that order. With neither direct, the only possibilities are the chains $s\to t\to a\to b$ and $t\to s\to b\to a$. The joint event therefore occurs 16 times.
+Suppose $m>r$. For each assignment there are $2m-2r$ free entries, giving $n^{2m-2r}+O_{m,r}(n^{2m-2r-1})$ completions with all entries distinct. The same error bound covers **all** favorable lists with a collision. Indeed, mark one occurrence of each prescribed endpoint. Some repeated pair has at least one unmarked slot, whose value is then determined by the other slot. There are boundedly many choices of marks and collision positions. Dividing by the valid list count proves the claim. When $m=r$ there are exactly $m!$ favorable lists, including the empty list for $m=r=0$. When $m<r$ the endpoints do not fit.
 
-## The sparse limit
+Applying the limit for one and two pairs gives
 
-List the tails and heads of the $m$ directed edges in $2m$ slots. Each oriented simple graph occurs in exactly $m!$ orders. Of the $n^{2m}$ unrestricted lists, all but $O_m(n^{2m-1})$ have distinct entries. A list with distinct entries is a matching. The $r$ desired paths then require $r$ distinct ordered edge slots, each containing its prescribed tail and head. There are $(m)_r$ ways to choose these slots.
+$$
+\lim_{n\to\infty} n^4\operatorname{Cov}(\mathbf1_A,\mathbf1_B)
+=(m)_2-m^2=-m.
+$$
 
-If $m>r$, each choice leaves $2m-2r$ free entries. A repeated value removes at least one free choice. The same estimate bounds the contribution from all possible longer paths. Indeed, both endpoints of each path must occur in the list. Fix one occurrence of each of the $2r$ prescribed vertices. If any two slots agree, at least one lies outside these fixed occurrences. Once its partner is specified, its value is determined. For fixed $m,r$ the number of choices of slot positions is bounded independently of $n$.
+Lean checks the uniform ordering multiplicity, the four-vertex counts in ordered form, the general limit and eventual negativity for $m>0$. Discovered using GPT-6.2 Astra.
 
-The favorable count is consequently $`(m)_r n^{2m-2r}+O_{m,r}(n^{2m-2r-1})`$. When $m=r$, all slots are needed for distinct prescribed vertices and the count is exactly $m!$. When $m<r$, there are too few slots. Taking $r=1,2$ gives the covariance limit since $(m)_2-m^2=-m$.
+## Reference
 
-## Verification and attribution
-
-Run these commands from the repository root.
-
-```sh
-# Run at the merge commit for PR #94.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-Lean checks the uniform edge-ordering multiplicity, the four-vertex count, the general disjoint-path limit, and the covariance limit. The source statement is in `Statement.lean`. Searches by title, authors, conjecture number, fixed-edge covariance, and sparse directed paths found no earlier disproof. The original authors also reported exact computations for the independent-edge model in their separate Conjecture 1. AI developed this counterexample, the sparse-limit argument, and the Lean proofs.
-
-Leander and Linusson, “Correlation of Paths Between Distinct Vertices in a Randomly Oriented Graph,” Mathematica Scandinavica 116 (2015), 287–300, Conjecture 2, p. 295, DOI 10.7146/math.scand.a-21163. This is the uniform fixed-edge model. [Publication](https://www.mscand.dk/article/view/21163)
+1. M. Leander and S. Linusson. [Correlation of paths between distinct vertices in a randomly oriented graph](https://doi.org/10.7146/math.scand.a-21163). *Mathematica Scandinavica* **116** (2015), 287–300, Conjecture 2, p. 295.
