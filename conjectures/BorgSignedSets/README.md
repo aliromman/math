@@ -62,7 +62,7 @@ Finally suppose three coordinates of maximum degree occur together and $k=2$. Se
 
 ## Formal verification
 
-Lean proves the existence of a maximizing star and both directions of the exceptional-case criterion, including the full-support argument. OpenAI Codex assisted with the proof and formalization.
+Lean proves the existence of a maximizing star and both directions of the exceptional-case criterion, including the full-support argument. Discovered using GPT-6.2 Astra.
 
 ## References
 
