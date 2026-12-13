@@ -217,7 +217,7 @@ For an exact check, form each squared right side minus the squared modulus and s
 
 Every gap list either has four terminal twos after a nonempty prefix, consists of at most four twos, or ends in a gap of at least three followed by at most three twos. The preceding arguments therefore complete the classification.
 
-**Formal verification.** Lean proves the classification and integrality for nonempty admissible sets, the empty-set extension and the equivalent assertion about complex zeros. It verifies the finite sign tests and the complex kernel estimates. The coefficient proof adapts Li's MIT-licensed sources. OpenAI Codex assisted with the converse and formalization.
+**Formal verification.** Lean proves the classification and integrality for nonempty admissible sets, the empty-set extension and the equivalent assertion about complex zeros. It verifies the finite sign tests and the complex kernel estimates. The coefficient proof adapts Li's MIT-licensed sources. Discovered using GPT-6.2 Astra.
 
 ## References
 

@@ -34,7 +34,7 @@ $$
 
 This product of consecutive integers is nonnegative. At $d=\lfloor n/3\rfloor$ it is zero or two, proving the formula.
 
-**Formal verification.** Lean proves the finite maximum and both density limits. Burstein and Mansour proposed the finite optimum. OpenAI Codex assisted with the all-alphabet upper bound and the formalization.
+**Formal verification.** Lean proves the finite maximum and both density limits. Burstein and Mansour proposed the finite optimum. Discovered using GPT-6.2 Astra.
 
 ## References
 

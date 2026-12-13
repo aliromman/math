@@ -28,7 +28,7 @@ $$
 
 The coefficients in degrees $7,8,9$ are respectively $3\cdot4$, $3\cdot5$, $3\cdot6$. Dividing by the layer sizes yields the stated means. The total copy count rises throughout these three layers, but the denominators grow at different rates.
 
-**Formal verification.** Lean counts the three layers and all matching windows directly, with the pattern written in zero-based ranks as $(4,0,1,2,3)$. It checks the rational comparisons and excludes every peak. OpenAI Codex assisted with the example and proof.
+**Formal verification.** Lean counts the three layers and all matching windows directly, with the pattern written in zero-based ranks as $(4,0,1,2,3)$. It checks the rational comparisons and excludes every peak. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

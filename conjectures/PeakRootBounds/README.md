@@ -88,7 +88,7 @@ $$
 
 For odd gaps there is no old part. For even gaps of at least four the right side is at least $3D_{a+1}f(a+1)$, which covers $2(V(f)+W_{a-1}M)$ by (2) and the first elementary inequality. Thus the leading weight suffices in every case. Strict growth of the normalized magnitudes excludes a zero in the open half-plane, completing the proof.
 
-**Formal verification.** Lean proves both bounds for every nonempty admissible set. Its half-plane induction bounds the values of the expansions by the same weighted estimates. The coefficient argument adapts Li's MIT-licensed Lean proof. OpenAI Codex assisted with the root bounds and formalization.
+**Formal verification.** Lean proves both bounds for every nonempty admissible set. Its half-plane induction bounds the values of the expansions by the same weighted estimates. The coefficient argument adapts Li's MIT-licensed Lean proof. Discovered using GPT-6.2 Astra.
 
 ## References
 

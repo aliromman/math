@@ -68,7 +68,7 @@ Extend the sum to $\ell=0$. Every fixed $i$ term from the subtraction in $E_j$ c
 
 For the leading term the weights are $j,r$, giving mean $nj/(n+1)$. The extended sum therefore equals $K_j(n+1)^{n-1}$. The term $\ell=j-1$ vanishes. Removing the remaining extra terms by (1) proves the formula.
 
-**Formal verification.** Lean checks the parking process, the count, the rational polynomial of exact degree and the probability limit. OpenAI Codex assisted with the argument and formalization.
+**Formal verification.** Lean checks the parking process, the count, the rational polynomial of exact degree and the probability limit. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

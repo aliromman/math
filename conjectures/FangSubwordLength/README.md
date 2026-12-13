@@ -27,7 +27,7 @@ For the binary word $w=\mathtt{ababaaabbbabab}$ the following are the exact maxi
 
 Here is a finite calculation reproducing the comparison and the uniqueness of the unrestricted maximum. Start with the empty word of weight one. For each successive input letter $x$, replace each current word $u$ of weight $a$ by $u$ and $ux$, each of weight $a$, adding weights for identical outputs. By induction the two contributions count precisely the choices skipping or using the latest position. After fourteen steps scan the weights, retaining the largest over words of length at most seven and all words of largest overall weight. The latter list consists solely of $\mathtt{abaabbab}$. Its length is eight, again exceeding the cutoff.
 
-**Formal verification.** Lean proves the product rule and the family with a unique maximizer. It separately checks the binary optimum, uniqueness and the exact short maximum. AI researchers assisted with the examples and formal proof.
+**Formal verification.** Lean proves the product rule and the family with a unique maximizer. It separately checks the binary optimum, uniqueness and the exact short maximum. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

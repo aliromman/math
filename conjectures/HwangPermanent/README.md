@@ -54,7 +54,7 @@ $$
 
 It is linear and preserves coefficientwise nonnegativity and strict positivity of the constant term. Apply it $d-4$ times to the initial difference and evaluate at zero. This proves the theorem.
 
-**Formal verification.** Lean verifies the initial polynomial by inclusion–exclusion at nine points and a degree bound. It proves the border transformation and the strict comparison for all indicated orders. OpenAI Codex assisted with the counterexample and proof.
+**Formal verification.** Lean verifies the initial polynomial by inclusion–exclusion at nine points and a degree bound. It proves the border transformation and the strict comparison for all indicated orders. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

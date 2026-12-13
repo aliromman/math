@@ -44,7 +44,7 @@ These are all possible assignments of the three distinct letters. Maximizing the
 
 For instance $113322222$ scores $2\cdot2\binom53+2\binom52=60$. Thus no layered word can maximize the unrestricted score.
 
-**Formal verification.** Lean independently generates layered words by prepending letters, proves coverage, counts the subsequences and refutes both formulations. OpenAI Codex assisted with the examples and formal proof.
+**Formal verification.** Lean independently generates layered words by prepending letters, proves coverage, counts the subsequences and refutes both formulations. Discovered using GPT-6.2 Astra.
 
 ## References
 

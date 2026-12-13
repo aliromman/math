@@ -36,7 +36,7 @@ For $m>0$ choose $q=A_{m-1}/A_m\le1$. The layers $m-1,m$ tie at the maximum unde
 
 Put $a=\lfloor n/4\rfloor$. Test disjoint complete blocks of $k$ positions in the consecutive slice of digits having $a+1,\ldots,2a$ possible values. Comparisons within a block depend only on its digits, since they successively select ranks from an ordered list. Under the weighted law, fix the sets of values assigned to the blocks and the remaining positions. Inversions across blocks are fixed, so block orders are independent, and each block has probability at least $q^s/k!$ of matching $\pi$. Thus failure on all test blocks has probability at most $(1-q^s/k!)^{\lfloor a/k\rfloor}$.
 
-Let $X$ be the sum of the slice digits and $Y$ that of the others. For each tested digit of width $j$ there is a distinct untouched digit of width $2j$. The identity
+Let $X$ be the sum of the slice digits and $Y$ that of the others. For each digit of width $j$ in the slice there is a distinct untouched digit of width $2j$, since $2a<2j\le4a\le n$. The identity
 
 $$
 1+x+\cdots+x^{2j-1}=(1+x+\cdots+x^{j-1})(1+x^j)
@@ -58,7 +58,7 @@ Conditioning on $m$ thus costs at most a factor of 52 and restores the uniform l
 
 For $s>0$, $n(m/(m+n))^s$ diverges under the lower threshold condition. Indeed it is at least $n/2^s$ for $m\ge n$, and at least $(m/n^{1-1/s})^s/2^s$ otherwise. For $s=0$ it equals $n$. Thus (1) tends to zero on the lower half. Replacing every value $x$ by $n+1-x$ exchanges $m$ with $N-m$ and $s$ with $s'$, proving the upper half even for sequences alternating between the two ranges. The empty pattern always occurs.
 
-**Formal verification.** Lean checks the finite bound and the two-threshold limit. OpenAI Codex assisted with the proof and formalization.
+**Formal verification.** Lean checks the finite bound and the two-threshold limit. Discovered using GPT-6.2 Astra.
 
 ## References
 

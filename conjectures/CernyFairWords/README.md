@@ -42,7 +42,7 @@ $$
 
 labelings, also when $k<r$, in which case the product vanishes. We have $2\le r<d$ because constant words are palindromes and the case of $d$ letters was settled above. Removing the common factor $k$ leaves integer polynomials of degree at most $d-2$, each vanishing at 1. Their sum is the required $p_n$.
 
-**Formal verification.** Lean checks the palindrome criterion, the expansion in falling factorials and all the polynomial conditions. OpenAI Codex assisted with the argument and formalization.
+**Formal verification.** Lean checks the palindrome criterion, the expansion in falling factorials and all the polynomial conditions. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

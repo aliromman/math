@@ -46,9 +46,9 @@ A long cycle of length $k>n/2$ is unique when present. Choosing its letters and 
 
 For an odd prime $k$, inversion attains the smallest possible loss per moved point, namely $1/2$. Any exponent attaining this must have $a^2\equiv1\pmod k$ and $a\not\equiv1\pmod k$, hence must act by inversion. For $k=2$ the exponent is even, so every affected permutation loses its transposition and becomes fixed after one step.
 
-For composite $k$, put $u=a-1$ and let $p$ be its least prime factor. Both $p$ and $k/p$ are proper divisors of $k$, hence divide $u$. Therefore $k\mid u^2$ and $k\mid pu$, while $k\nmid u$. The binomial theorem gives $a^d\equiv1+du\pmod k$. The additive order of $u$ modulo $k$ divides $p$ and exceeds one, hence equals $p$. Every affected orbit has length $p$. This gives exactly the listed weights.
+For composite $k$, let $p$ be the least prime factor of $k$ and put $u=a-1$. Both $p$ and $k/p$ are proper divisors of $k$, hence divide $u$. Therefore $k\mid u^2$ and $k\mid pu$, while $k\nmid u$. The binomial theorem gives $a^d\equiv1+du\pmod k$. The additive order of $u$ modulo $k$ divides $p$ and exceeds one, hence equals $p$. Every affected orbit has length $p$. This gives exactly the listed weights.
 
-**Formal verification.** Lean proves the equivalence with maximization for the connected components of the power graph and checks the example at $n=8$. OpenAI Codex assisted with the argument and formal proof.
+**Formal verification.** Lean proves the equivalence with maximization for the connected components of the power graph and checks the example at $n=8$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

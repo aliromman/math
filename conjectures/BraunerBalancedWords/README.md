@@ -43,9 +43,9 @@ Yet the $2k$ positions from C through D contain both rare letters, and the next 
 
 The density vector alone cannot distinguish the obstruction. Repeating $X^{2k-1}Y$ and alternating A and B on the X occurrences and C and D on the Y occurrences realizes the same frequencies by expansion. The four-letter density analysis in Theorem 5.4 of Brauner et al. thus addresses different information from the ordering required in Conjecture 4.1. Restivo and Rosone had already printed a different period-16 balanced example. The family here supplies unbounded periods.
 
-**Formal verification.** Lean checks the spelling and interval counts, the divisibility obstruction for arbitrary finite expansions, the least periods and the failure of finiteness up to translation. OpenAI Codex assisted with the construction and formalization.
+**Formal verification.** Lean checks the spelling and interval counts, the divisibility obstruction for arbitrary finite expansions, the least periods and the failure of finiteness up to translation. Discovered using GPT-6.2 Astra.
 
 ## References
 
 1. N. Brauner, Y. Crama, E. Delaporte, V. Jost and L. Libralesso, [Do balanced words have a short period?](https://doi.org/10.1016/j.tcs.2019.06.017), *Theoretical Computer Science* **793** (2019), 169–180, Definitions 2.7–2.8, Conjecture 4.1 and Theorem 5.4.
-2. A. Restivo and G. Rosone, [On the product of balanced sequences](https://www.numdam.org/item/10.1051/ita/2011116.pdf), *RAIRO – Theoretical Informatics and Applications* (2012), p. 144.
+2. A. Restivo and G. Rosone, [On the product of balanced sequences](https://www.numdam.org/item/10.1051/ita/2011116.pdf), *RAIRO – Theoretical Informatics and Applications* **46** (2012), 131–145, especially p. 144.

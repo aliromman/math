@@ -86,7 +86,7 @@ of weight $32(h-l)$. This gives 544 points of total weight $W=30720$. Normalize 
 
 For a reproducible count, sort by horizontal coordinate and fix the first and fourth points of a potential copy, with heights $y_1<y_4$. Scan the intervening points from left to right, accumulating the weight above $y_4$. Each time a point lies below $y_1$, multiply its weight by this accumulated weight. Sum these products and multiply by both endpoint weights. Summing over endpoints gives $S=3\thinspace 886\thinspace 611\thinspace 419\thinspace 267\thinspace 072$. Accounting for the 24 labelings gives the asserted lower bound $24S/W^4$. The exact optimal rate remains undetermined.
 
-**Formal verification.** Lean checks the variation, support condition, rectangle separation and failure of optimality. It certifies the rational lower bound independently by subdividing boxes and counting only strict comparisons valid throughout them. OpenAI Codex assisted with the argument and formalization.
+**Formal verification.** Lean checks the variation, support condition, rectangle separation and failure of optimality. It certifies the rational lower bound independently by subdividing boxes and counting only strict comparisons valid throughout them. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

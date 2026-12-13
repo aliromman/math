@@ -41,7 +41,7 @@ $$
 
 Solving for the branch of constant term zero gives the stated radical.
 
-**Formal verification.** Lean checks the decomposition from the successor edges, the two counts and the formal series identities over the rationals. OpenAI Codex assisted with the argument and formalization. Pan also uses the cut at 2 and treats a related case with the additional exclusion of 4321.
+**Formal verification.** Lean checks the decomposition from the successor edges, the two counts and the formal series identities over the rationals. Discovered using GPT-6.2 Astra. Pan also uses the cut at 2 and treats a related case with the additional exclusion of 4321.
 
 ## References
 
