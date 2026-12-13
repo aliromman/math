@@ -2,7 +2,7 @@
 
 This collection records proofs, counterexamples, and partial investigations of questions from the mathematical literature. Ali Romman created and maintains it.
 
-Ali Romman (2026). *Mathematical conjectures* (v1.0.0). Zenodo. [DOI 10.5281/zenodo.24577194](https://doi.org/10.5281/zenodo.24577194)
+Ali Romman (2026). *Mathematical conjectures* (v1.1.0). Zenodo. [DOI 10.5281/zenodo.25134469](https://doi.org/10.5281/zenodo.25134469)
 
 The 105 merged results include 103 with Lean proofs and 2 partial investigations. [Source audit](research/audit.md) · [Research ledger](research/ledger.md) · [Publication notes](research/publication.md) · [Verification](#verification)
 
