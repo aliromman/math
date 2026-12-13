@@ -1,56 +1,42 @@
 # Proof of Liu’s Conjecture 1 on Walker’s inequality with side-power weights
 
-Jian Liu conjectured that every acute triangle with sides $a,b,c$ satisfies
+**Abstract.** We prove Liu's side-power form of Walker's inequality for all real exponents $k\le4$, including right triangles. Two comparisons with the same nonnegative difference control the only potentially negative summand at exponent four.
+
+## The side-power inequality
+
+**Theorem.** If $a,b,c$ are the sides of a non-obtuse triangle and $k\le4$ is real, then
 
 $$
-\sum_{\mathrm{cyc}}(a-b)(a-c)(b^2+c^2-a^2)a^k \ge 0
-\qquad\text{for every real } k\le 4.
+\sum_{\mathrm{cyc}}(a-b)(a-c)(b^2+c^2-a^2)a^k\ge0.
 $$
 
-The theorem below proves the conjecture. At $k=2$ the sum gives Walker's inequality through Liu's identity (7.1). Liu proved $k=1$ in Corollary 11 and $k=0$ in Corollary 12. [J. Liu, *AIMS Mathematics* 5 (2020), 6657–6672, Conjecture 1, equation (7.3), p. 6671](https://www.aimspress.com/fileOther/PDF/Math/math-05-06-428.pdf#page=15)
+This proves Liu's Conjecture 1 [1, (7.3)]. The case $k=2$ gives Walker's inequality via [1, (7.1)]. Liu proved $k=1$ and $k=0$ in Corollaries 11 and 12. In the later two-parameter problems [2, (5.1)–(5.2)], the theorem gives the range $n=0$, $m\le4$.
 
 ## Proof
 
-The sum is symmetric. Order the sides as $a\le b\le c$. The middle term is the only one that can be negative. Acuteness gives
+The cyclic sum is symmetric because each summand is symmetric in the other two sides. Order them as $a\le b\le c$. Every squared-side factor is nonnegative by the cosine law, so only the term at $b$ can be negative. After removing the common factor $b-a$ from the first two terms, it suffices to show
 
 $$
-D=(b^2-a^2)(a^2+b^2-c^2)\ge0.
+a^k(c-a)(b^2+c^2-a^2)\ge b^k(c-b)(c^2+a^2-b^2).
 $$
 
-Expanding $D$ in two ways gives
+We compare the two factors separately, attaching the square of the corresponding side to each. Indeed put $D=(b^2-a^2)(a^2+b^2-c^2)\ge0$. Expansion gives
 
 $$
-\begin{aligned}
-a^2(c^2-a^2)-b^2(c^2-b^2)&=D,\\
-a^2(b^2+c^2-a^2)-b^2(c^2+a^2-b^2)&=D.
-\end{aligned}
+a^2(c^2-a^2)-b^2(c^2-b^2)=D,
 $$
 
-The first line gives $a^2(c-a)\ge b^2(c-b)$ after division by $c+a$, since $c+b\ge c+a$. Multiply this inequality by the second comparison. All four factors are nonnegative. This shows that
-
 $$
-a^4(c-a)(b^2+c^2-a^2) \ge b^4(c-b)(c^2+a^2-b^2).
+a^2(b^2+c^2-a^2)-b^2(c^2+a^2-b^2)=D.
 $$
 
-Since $a^{k-4}\ge b^{k-4}>0$, the same comparison holds with exponent $k$. Multiply by $b-a$. The term at $a$ then offsets the term at $b$, and the term at $c$ is nonnegative.
+In the first identity divide by $c+a$ and use $(c+b)/(c+a)\ge1$ to obtain $a^2(c-a)\ge b^2(c-b)$. Multiplying by the comparison in the second identity is legitimate because all four factors are nonnegative. This proves the desired inequality at $k=4$.
 
-## Verification
+For $k\le4$ we have $a^{k-4}\ge b^{k-4}>0$. Multiplying the left and right sides by their respective factors preserves the comparison. Restoring $b-a$ and the nonnegative term at $c$ finishes the proof.
 
-The formal statement follows equation (7.3) and uses three positive real side lengths. By the law of cosines, the three strict squared-side inequalities characterize acute triangles. They also imply the strict triangle inequalities. Liu's introduction includes non-obtuse triangles in its terminology. The theorem `LiuWalkerOne.nonobtuse` proves the result with weak squared-side inequalities and includes right triangles. [Statement.lean](Statement.lean) · [Solution.lean](Solution.lean)
+Lean proves the inequality for positive real lengths with all three weak squared-side inequalities, then specializes to the strict hypotheses of the acute case. Discovered using GPT-6.2 Astra.
 
-Run these commands from the repository root with the pinned Lean and Mathlib versions.
+## References
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
-
-The build checks the axiom report for `LiuWalkerOne.result`. Its transitive axioms are `propext`, `Classical.choice`, and `Quot.sound`. The final command replays both project modules in the Lean kernel.
-
-## Prior work and attribution
-
-In 2024, Liu used a comparison of ordered terms to prove equation (2.19) with weight $a(b+c-a)$. He also asked for the full range of two exponents in equations (5.1) and (5.2). This proof gives $n=0$, $m\le 4$ for both questions. [Liu (2024), §§2 and 5](https://scik.org/aia/article/2024-1/aia-2024-1.pdf)
-
-On 24 November 2026, searches by title, DOI, formula, and conjecture number, together with the OpenAlex and Semantic Scholar citation records, located no earlier proof of the full range $k\le4$. The citation indexes returned two other papers by Liu on related inequalities. Unindexed work may exist. [OpenAlex citation record](https://api.openalex.org/works?filter=cites:W3080239477) · [Liu (2021)](https://doi.org/10.7153/jmi-2021-15-92) · [Liu (2022)](https://doi.org/10.1007/s00022-022-00630-w)
-
-OpenAI Codex derived the argument and wrote the Lean proof.
+1. J. Liu. [Further generalization of Walker’s inequality in acute triangles and its applications](https://doi.org/10.3934/math.2020428). *AIMS Mathematics* **5** (2020), 6657–6672, §7.
+2. J. Liu. [Inequalities concerning the circumradius, inradius and semiperimeter of a non-obtuse triangle](https://doi.org/10.28919/aia/8682). *Advances in Inequalities and Applications* (2024), article 1, §§2, 5.

@@ -8,28 +8,36 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\area}[1]{\lvert #1\rvert}
 \newcommand{\tri}[3]{\triangle #1#2#3}
-\title{The sharp area ratio for a largest inscribed triangle with a side on the boundary}
+\title{Erd\H{o}s--Purdy--Straus Problem 3.4\\
+\large The sharp area ratio for a largest inscribed triangle with a boundary side}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 \vspace{-2.5em}
 \begin{abstract}
-Let $T$ be a largest-area triangle in a planar convex body $K$.
-If a whole side of $T$ lies on the boundary of $K$, the largest possible
-value of $\area K/\area T$ is $\pi-4\arctan t-t^2=2.3075689464\ldots$,
-where $(1+t)^4=2(1+t^2)$ and $0<t<1/4$.
-This answers Problem 3.4 of Erd\H{o}s, Purdy and Straus (1982).
-We construct an attaining body with elliptic arcs. The proof pairs
-horizontal sections by an involution. The same involution certifies the
-upper bound for every body, including bodies with no symmetry.
+Among planar convex bodies $K$ admitting a maximum-area triangle $T$
+with one whole side on the boundary, the maximum of $\area K/\area T$
+is $\pi-4\arctan t-t^2=2.3075689464\ldots$, where $(1+t)^4=2(1+t^2)$
+and $0<t<1/4$. This solves Problem 3.4 of Erd\H{o}s, Purdy and Straus.
+The two coefficients in a necessary inequality for section widths
+determine an involution of heights. Pairing the sections gives an upper
+bound without any symmetry assumption. We construct a symmetric body
+bounded by elliptic arcs and segments for which every paired inequality
+is an equality.
 \end{abstract}
 
 \section{The problem}
 
 Write $M(K)$ for the largest area of a triangle contained in a compact
 convex set $K\subset\mathbb R^2$ with interior. Such a triangle exists
-by compactness. Without a restriction on its edges, the sharp bound is
+by compactness. Requiring the three vertices to lie on the boundary
+gives the same value. Fix two vertices and vary the third along a line
+through it. The absolute area is convex on that section, so an endpoint
+has at least the original area. Repeating for all three vertices proves
+the assertion.
+
+Without a restriction on its edges, the sharp bound is
 $\area K/M(K)\le4\pi/(3\sqrt3)$, with equality for ellipses
 \cite[Theorem 1.2]{EPS}. Problem 3.4 of Erd\H{o}s, Purdy and Straus
 asks for the sharp bound when a largest triangle has a side on
@@ -89,6 +97,15 @@ Set $z=1$ and use $f(1)\ge0$ for the last assertion.
 
 \section{The extremizing body}\label{attainment}
 
+To optimize the integral of the width, look for a decreasing pairing
+$z=s(y)$ on an interval $[t,1]$ where \eqref{constraint} is tight.
+If two widths $f$ and $w$ satisfy the inequality and $w$ attains equality
+at this pair, then their difference $D=f-w$ satisfies
+$D(y)\le -(y/z)D(z)$. We want $y/z$ to be the absolute Jacobian of the
+pairing so that the integral on the right is the negative of the one on
+the left. Thus $s'(y)=-y/s(y)$, or $s(y)^2+y^2=1+t^2$. This gives an
+involution. Below $t$ we use the linear bound in Lemma~\ref{widthbound}.
+
 Expanding the parameter equation gives
 $t^4+4t^3+4t^2+4t-1=0$. This polynomial is strictly increasing on
 $[0,\infty)$ and has opposite signs at $0$ and $1/4$. Define
@@ -133,7 +150,7 @@ the largest absolute double area at these heights is
  \tfrac12\big((z-y)w(x)+(z-x)w(y)+(y-x)w(z)\big).
 \]
 The difference of the expression in parentheses and its value at $x=0$ is
-$(z-y)(w(x)-1)-x(w(y)+w(z))$. This is at most zero:
+$(z-y)(w(x)-1)-x(w(y)+w(z))$. This is nonpositive because
 \eqref{sandwich} gives $w(x)-1\le x$ and
 $w(y)+w(z)\ge1-y\ge z-y$. It suffices to verify
 \eqref{constraint} for $w$ at every pair $y\le z$.
@@ -145,8 +162,8 @@ $(z,s(z))$ and $(s(y),y)$ gives $zs(y)+ys(z)\le R$. Also
  \ \ge\ \lvert z(1-y/m)-y(1-z/m)\rvert=z-y.
 \]
 Substitution in \eqref{candidate} proves \eqref{constraint}.
-For $y\le m$ and $z=s(y)$, both inequalities are equalities:
-the two vectors coincide, and $y\le m\le z$.
+For $y\le m$ and $z=s(y)$, both inequalities are equalities
+since the two vectors coincide and $y\le m\le z$.
 If $y<t\le z$, the left side of \eqref{constraint} is
 $2z+y(z-1+w(z))$. Its coefficient of $y$ is nonnegative by
 \eqref{sandwich}, so its value at $y=t$ is an upper bound.
@@ -241,7 +258,7 @@ pentagons. We give the details of the finite-polygon comparison because
 it identifies the valid application of this assertion in later work.
 
 For a polygon, some largest triangle has all its vertices among the
-vertices of the polygon: its oriented area is affine in each vertex.
+vertices of the polygon since its oriented area is affine in each vertex.
 In the extremal-pentagon argument of Fleischer et al.\ \cite[Lemmas
 A.1--A.4 and the proof of Theorem A.6]{FMRWY}, one may choose a
 largest-ratio instance among polygons with at most five vertices in
@@ -308,14 +325,13 @@ lemma. Here $\lambda(K,4)$ is the dilation factor for a common line
 transversal to a finite family of translates of $K$ when every four
 members have one.
 
-\paragraph{Proof verification and acknowledgments.}
-OpenAI Codex developed the mathematical proof and its Lean
-formalization. The formal theorem constructs an attaining body, bounds
-all other admissible bodies, and checks the integral. Its source and
-reproduction instructions are available in the public research
-repository \cite{Lean}. Edgardo Rold\'an-Pensado reviewed the argument,
-believes the sharp bound is correct, and confirmed that the pentagon
-bound suffices for Theorem~3 despite the general error in Lemma~S.
+\paragraph{Formal verification.}
+Lean checks the equivalence of the boundary and whole-body area tests,
+the affine normalization, the extremizing body and its triangle bound,
+the comparison of widths, and the integral in Theorem~\ref{main}.
+It also verifies uniqueness of the parameter and the strict comparison
+with $\sqrt5$. The historical polygonal comparisons above are separate
+from that formal proof. Discovered using GPT-6.2 Astra.
 
 \begin{thebibliography}{9}
 \bibitem{EPS}
@@ -338,9 +354,5 @@ E.~G.~Straus. Some extremal problems in combinatorial geometry.
 In \emph{Combinatorial Mathematics}, Lecture Notes in Mathematics
 \textbf{686}, Springer (1978), 308--312.
 \href{https://doi.org/10.1007/BFb0062546}{doi:10.1007/BFb0062546}.
-\bibitem{Lean}
-\emph{Erd\H{o}s--Purdy--Straus, Problem 3.4}. Lean 4 formalization,
-PR~81, November 2026.
-\href{https://github.com/aliromman/math/pull/81}{Repository and verification}.
 \end{thebibliography}
 \end{document}

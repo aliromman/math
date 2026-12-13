@@ -1,50 +1,46 @@
 # Proof of the sharp lattice-square ratio in Bárány and Füredi’s covering-radius conjecture
 
-The square with vertices $(0,0),(2,1),(1,3),(-1,2)$ has area 5 and lattice covering radius $3/5$. Its longest line of lattice points contains three points, so its lattice diameter is 2. Thus
+**Abstract.** For lattice squares the sharp upper bound on area times covering radius divided by lattice diameter is $3/2$. We compute all three quantities from one side vector. Solutions to the negative Pell equation then give counterexamples to Bárány and Füredi's proposed factor $(1+\sqrt2)/2$ at arbitrarily large diameters.
 
-```math
-\frac{\mathop{\mathrm{area}}(P)\,\mu(P)}{\ell(P)}=\frac32.
-```
+## The comparison
 
-This is the largest possible ratio for a square with lattice vertices. There are also squares of arbitrarily large lattice diameter that exceed the proposed constant $(1+\sqrt2)/2$.
+The lattice diameter $\ell(P)$ is one less than the largest number of lattice points on a line in $P$. The covering radius $\mu(P)$ is the infimum of positive $r$ for which $\mathbb Z^2+rP$ covers the plane. Bárány and Füredi [1, §3, after (6)] proposed comparing $|P|\mu(P)$ with $(1+\sqrt2)\ell(P)/2$. Their own example $Q^6(t)$ gives ratio $16/13$ at $t=1$, already exceeding this factor. We determine the optimum within the class of squares with lattice vertices.
 
-## The original comparison
+**Theorem.** Every nondegenerate lattice square satisfies $|P|\mu(P)\le3\ell(P)/2$. Equality holds for the square with vertices $(0,0),(2,1),(1,3),(-1,2)$.
 
-Bárány and Füredi define $\ell(P)$ as the greatest number of lattice points on a line in $P$, less one. The covering radius $\mu(P)$ is the least scale at which integer translates of the scaled polygon cover the plane. After equation (6), the authors compare $\mathop{\mathrm{area}}(P)\mu(P)$ with $\ell(P)$ and propose the factor $(1+\sqrt2)/2$. Their own example $Q^6(t)$ already yields $16/13>(1+\sqrt2)/2$ at $t=1$. Their paper gives both numbers. The results proved here determine the sharp constant for all lattice squares and show that the proposed factor still fails at unbounded lattice diameter. [Bárány and Füredi, *On the lattice diameter of a convex polygon*, Discrete Mathematics 241 (2001), pp. 41–50, §3](https://www.renyi.hu/~barany/cikkek/84.pdf#page=5)
+## Three exact formulas
 
-## The three exact quantities
-
-Translate the square and apply a symmetry of the integer grid. Its side vectors can be written as $(a,b)$ and $(-b,a)$ with integers $a\ge b\ge0$ and $a>0$. Put $D=a^2+b^2$. Then
+By a lattice translation and grid symmetries take adjacent side vectors $(a,b)$ and $(-b,a)$ at the origin with integers $a\ge b\ge0$, $a>0$. Put $D=a^2+b^2$. We claim
 
 $$
-\mathop{\mathrm{area}}(P)=D,\qquad
-\mu(P)=\frac{a+b}{D},\qquad
-\ell(P)=a+\left\lfloor\frac{b^2}{a}\right\rfloor.
+|P|=D,\qquad \mu(P)=\frac{a+b}{D},\qquad
+\ell(P)=\left\lfloor\frac Da\right\rfloor.
 $$
 
-The first formula is the determinant. To see the second, center the square at the origin. In the two perpendicular directions its defining inequalities are $|ax+by|\le D/2$ and $|ay-bx|\le D/2$. Round each coordinate of a target point to the nearest integer. Both errors in these inequalities are at most $(a+b)/2$. At $(1/2,1/2)$, for any choice of lattice point, the two coordinate errors both have magnitude at least $1/2$. One of the two linear forms adds their magnitudes with coefficients $a,b$, which proves equality.
+The determinant gives the area. Centering the square at the origin translates every covering by the same vector at fixed scale, so it does not affect the radius. The centered square has defining inequalities $|ax+by|\le D/2$ and $|ay-bx|\le D/2$. Rounding each coordinate to the nearest integer leaves both forms bounded in absolute value by $(a+b)/2$. At $(1/2,1/2)$ the coordinate errors from every lattice point have magnitudes at least $1/2$. According to their relative signs, one of the two forms adds the magnitudes with coefficients $a,b$. This proves equality.
 
-For any nonzero lattice direction $(i,j)$, at least one of $|ai+bj|$ and $|aj-bi|$ is at least $a$. A lattice string of length $k$ therefore satisfies $ka\le D$. On the horizontal line $y=b$, the square contains the integer points from $x=-\lfloor b^2/a\rfloor$ to $x=a$. This gives the third formula.
+On a line with at least two lattice points, all lattice points occur at integer steps of a primitive direction $(i,j)$. Convexity fills the string between the first and last. For any nonzero integer direction, at least one of $|ai+bj|,|aj-bi|$ is at least $a$. For an axial direction this is immediate, and otherwise one form adds the magnitudes. Each form has range of length $D$ on $P$, so a string of $k$ steps has $ka\le D$. Conversely, on $y=b$ the uncentered square contains every point with $-b^2/a\le x\le a$, by substitution in $0\le ax+by,ay-bx\le D$. This gives the required string.
 
-To bound the ratio, set $m=\lfloor b^2/a\rfloor$. We need $2(a+b)\le3(a+m)$. For $a\ge4$, the opposite inequality would give $a(2b-a)\ge3am+a>3b^2-2a$. But $a^2-2ab+3b^2=(a-b)^2+2b^2\ge2a^2/3>2a$. Direct substitution settles $a=1,2,3$ and gives equality at $(2,1)$.
+## Sharpness and large diameters
 
-## Arbitrarily large counterexamples
-
-Take positive solutions of $p^2-2q^2=-1$ starting at $(7,5)$ and send $(p,q)$ to $(3p+4q,2p+3q)$. Set $(a,b)=(q,p-q)$. Since $D/q=4q-2p-1/q$, the ratio is
+Write $m=\lfloor b^2/a\rfloor$. We need $2(a+b)\le3(a+m)$. A violation would give $2b-a\ge3m+1$, hence
 
 $$
-\frac{p}{4q-2p-1}>\frac{1+\sqrt2}{2}.
+a(2b-a)\ge3am+a>3b^2-2a.
 $$
 
-The strict inequality reduces to $`2\sqrt2\,p>4q-1`$. Squaring and using the Pell equation gives $8q>9$. The diameters are at least $q$, which grows without bound.
+For $a\ge4$ this contradicts $a^2-2ab+3b^2=3(b-a/3)^2+2a^2/3>2a$. For $a=1,2,3$ the respective maxima of $(a+b)/(a+m)$ over $0\le b\le a$ are $1,3/2,4/3$. At $(2,1)$ the area, radius and diameter are $5,3/5,2$.
 
-## Verification and attribution
+For the unbounded family start at $(p,q)=(7,5)$ and iterate $(p,q)\mapsto(3p+4q,2p+3q)$. This preserves $p^2-2q^2=-1$ and increases $q$ without bound. Take $(a,b)=(q,p-q)$, admissible since $q\le p<2q$. Then $D/q=4q-2p-1/q$, so
 
-`Statement.lean` defines Lebesgue area, the covering radius, and the lattice diameter using arbitrary collinear sets of lattice points. `Lines.lean` proves the equivalence with consecutive lattice strings in a convex region. The final theorems include `five`, `resolution`, `sharp_bound`, and `unbounded`.
+$$
+\frac{|P|\mu(P)}{\ell(P)}=\frac p{4q-2p-1}>\frac{1+\sqrt2}{2}.
+$$
 
-```sh
-# Run at the merge commit for PR #48.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Indeed the inequality reduces to $2\sqrt2\,p>4q-1$. Squaring gives $8q>9$ by the Pell equation. Since $\ell(P)\ge q$, the excess persists at arbitrarily large lattice diameter.
 
-OpenAI Codex developed the square formulas and Pell construction and formalized the proofs. An independent agent audited the geometric definitions, the covering argument and the use of lattice-point counts. Searches for the authors, the proposed constant, square counterexamples and Pell constructions found no previous statement of the sharp square bound or of this unbounded family.
+Lean verifies the line and string definitions, the formulas for the normalized squares, the sharp bound and the unbounded family. The area-five example refutes both the lattice-polygon and general convex-body comparisons. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+1. I. Bárány and Z. Füredi. [On the lattice diameter of a convex polygon](https://www.renyi.hu/~barany/cikkek/84.pdf). *Discrete Mathematics* **241** (2001), 41–50, §3.

@@ -1,88 +1,72 @@
 # Obstructions to 33-point extensions of specified order types in Erdős Problem 107
 
-In the classical 32-point example, erase any two points. Keep only the clockwise
-or counterclockwise orientation of every triple of the remaining 30. A finite
-SAT search excludes a heptagon-free set of 33 points with those orientations.
-All 496 choices of the erased pair are covered. One particular set of just 27
-points also suffices. The general 33-point question remains open.
+**Abstract.** We study the heptagon case of the Erdős–Szekeres conjecture by prescribing part of a 33-point order type. A finite satisfiability calculation excludes every extension of the 30-point order types obtained by deleting any two labels from a classical 32-point example. One specified 27-point order type also suffices. The unrestricted 33-point assertion remains open.
 
-Erdős and Szekeres asked for the least number of points in the real plane, with
-no three collinear, that guarantees the vertices of a convex $k$-gon. Other
-points may lie inside the polygon. They conjectured $2^{k-2}+1$ for every
-$k\geq 3$. Their construction gives 32 points with no convex heptagon. Seven
-is the first open polygon size. [Original conjecture, p. 464](https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3) · [Lower-bound construction](https://www.renyi.hu/~p_erdos/1960-09.pdf) · [Baek and Balko](https://doi.org/10.4230/LIPIcs.SoCG.2025.13)
+## The extension problem
 
-## What the search excludes
+Erdős and Szekeres [1, 2] asked for the least size of a planar point set in general position that forces $k$ points in convex position. Here general position excludes three collinear points, and the convex polygon may contain other points. Their proposed threshold $2^{k-2}+1$ is [Erdős Problem 107](https://www.erdosproblems.com/107). The first unsettled case is $k=7$, with proposed threshold 33. Baek and Balko [4] proved the conjecture for decomposable sets.
 
-Label the integer realization $p_i=(i,y_i)$ for $0\leq i<32$. The replay lists
-the 32 heights in order. For the 27-point test, erase labels
-$0,2,12,17,28$. All 27 retained coordinates may move as long as their triple
-orientations agree. The six additional points have arbitrary positions in
-general position. The corresponding Boolean formula is unsatisfiable. For
-the two-deletion test, relabeling in reverse order and reflecting the plane
-reduce the 496 choices to 44 orientation tables. Two encodings agreed on all
-44. [Integer coordinates, §2.4](https://erdosproblemaday.com/report/107)
+One-point saturation of the classical construction is known [3]. We allow several points to change and keep only the signs of the oriented areas of triples of the retained points. These signs form the *order type*. The coordinates of all retained points are free to move subject to those signs.
 
-The extra point $(-1,-6)$ illustrates how close the classical construction
-comes. There is exactly one convex heptagon. Its vertices are the seven points
+Use $p_i=(i,y_i)$ for $0\le i<32$, with heights from [5, §2.4] in the following order.
+
+~~~text
+    0     5     9    12    14    15   193    196
+  198   199   221   223   224   229   230    232
+ 3537  3539  3540  3545  3546  3548  3570   3571
+ 3573  3576 49798 49799 49801 49804 49808 280909
+~~~
+
+**Computational result.** Every general-position set of 33 points containing one of the following order types has seven points in convex position.
+
+* Retain any 30 of the 32 labels.
+* Retain the 27 labels left after deleting $0,2,12,17,28$.
+
+For comparison, adding $(-1,-6)$ to the full example produces exactly one convex heptagon. Its vertices are $(x,(11x-x^2)/2)$ for $x=-1,0,\ldots,5$. This can be checked by the four-point test below. Other 33-point examples with a single heptagon appear in [6, §38].
+
+## Necessary conditions on signs
+
+Write $[a,b,c]$ for the sign of $\det(b-a,c-a)$. Assign one Boolean variable to each increasing triple with at least one new point. Fix all other increasing triples by the coordinates and extend by alternation. We derive constraints that every heptagon-free realization would satisfy. Sufficiency for realizability is unnecessary.
+
+**Orders at a pivot.** At each pivot $p$ choose another point $e$ and set $E=e-p$. For $A=a-p$ with $a\ne p,e$ the number
 
 $$
-\left(x,\frac{11x-x^2}{2}\right),\qquad x=-1,0,1,2,3,4,5.
+h(A)=\frac{E\cdot A}{\det(E,A)}
 $$
 
-One-point saturation of the classical construction was already known, and
-33-point examples with one convex heptagon have been reported independently.
-[Damásdi et al.](https://doi.org/10.4230/LIPIcs.SoCG.2024.46) · [Georgiev et al., §38](https://arxiv.org/html/2511.02864v3#S38)
+is defined. For two such vectors the numerator of $h(A)-h(B)$ over the common denominator $\det(E,A)\det(E,B)$ is $\|E\|^2\det(A,B)$. Its sign after division is therefore $[p,e,a][p,e,b][p,a,b]$. These products specify a strict order. For each triple of comparisons forbid both directed three-cycles. Number the retained labels first, starting at zero. Use reference label zero except at pivot zero, where the reference is one. At that pivot label the new points in decreasing order of $h$, which loses no realizations.
 
-## Why the computation applies to geometry
+**Four-point test.** For a quadruple $a,b,c,d$, the coefficients of its affine dependence have signs, up to a common reversal,
 
-The variables give the sign $[a,b,c]$ of each oriented triangle. At a point $p$,
-choose a reference ray with vector $E$. For each other ray vector $A$, the ratios
-$(E\cdot A)/\det(E,A)$ have a strict order. The sign of the difference for
-rays $A,B$ is the product of the signs of $\det(E,A)$, $\det(E,B)$ and
-$\det(A,B)$. The replay enforces transitivity and labels the new points by this
-order at one pivot.
+$$
+([b,c,d],-[a,c,d],[a,b,d],-[a,b,c]).
+$$
 
-For four points the signs of their affine dependence are
-$([b,c,d],-[a,c,d],[a,b,d],-[a,b,c])$. A two-against-two split means the
-four points form a convex quadrilateral. Seven points form a convex heptagon
-exactly when all their four-point subsets are convex. Indeed, any interior
-point lies in a triangle of three of the others. The formula requires each
-seven-point subset to contain a nonconvex quadruple. It also excludes a new
-point that sees exactly one edge of a convex hexagon of retained points.
-Every real counterexample containing the prescribed orientations would give
-a satisfying assignment.
+They cannot all agree, since the coefficients sum to zero. In a one-against-three split, the lone point is inside the triangle of the others. A two-against-two split gives intersecting diagonals and hence a convex quadrilateral. Seven points are in convex position exactly when every quadruple is convex. Indeed a nonextreme point lies in a triangle of the others by planar Carathéodory and general position.
 
-## Reproduce
+For retained quadruples fix a convexity flag by this test. For each remaining quadruple exclude equal signs and require every two-against-two split to imply its flag. In each seven-set require at least one false flag. The one-way implication suffices because it forces all 35 flags of a convex heptagon.
 
-From the repository root, build the exact Lean statement. Generate the default
-27-point test with Python 3 and solve it with the CaDiCaL executable included
-with Lean.
+**Hexagon test.** For every convex hexagon of retained points, take four cyclically consecutive vertices $a,b,c,d$ counterclockwise. For each new point $q$ forbid
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-mkdir -p scratch
-python3 conjectures/ErdosSzekeres/replay.py 33 > scratch/heptagon.cnf
-lake env cadical -q --lrat --no-binary scratch/heptagon.cnf scratch/heptagon.lrat
-curl -fsSLo scratch/lrat-check.c https://raw.githubusercontent.com/marijnheule/drat-trim/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check.c
-cc -O2 scratch/lrat-check.c -o scratch/lrat-check
-scratch/lrat-check scratch/heptagon.cnf scratch/heptagon.lrat
-```
+$$
+[a,b,q]=+1,\qquad [b,c,q]=-1,\qquad [c,d,q]=+1
+$$
 
-CaDiCaL 2.1.2 reports `UNSATISFIABLE` and exits with status 20. The independent
-LRAT checker reports `VERIFIED`. Use `32` in place of `33` for the satisfiable
-control. Use `pairs` to print the 44 representative deletion pairs, then
-`33 --omit i j` to generate the instance for a chosen pair. [LRAT checker source](https://github.com/marijnheule/drat-trim/blob/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/lrat-check.c)
+simultaneously. A point outside a convex polygon sees a consecutive chain of edges, those whose supporting lines have the point on the exterior side. Here the chain consists of $bc$ alone. Replacing that edge by $bq,qc$ would give a convex heptagon.
 
-Codex and collaborating AI agents designed the searches and checked the
-geometric encoding. A separate search made 101 complete plane-arrangement
-scans, covering 11,015,962 placement regions across the scans in about 1 minute.
-Each scan reached a minimum of one heptagon. A search using small clusters
-around eight centers also found no counterexample. An unrestricted search
-in projective coordinates stopped after about 1 CPU minute without a decision.
-Lean checks the original conjecture statement.
-The finite exclusions have Boolean certificates. A Lean proof of the geometric
-exclusions and a resolution of the conjecture are both open tasks.
+## Finite calculation and scope
 
-The Erdős Problems catalogue lists the original convex-polygon conjecture as [Erdős Problem 107](https://www.erdosproblems.com/107).
+For each of the $\binom{32}{2}=496$ deletion pairs, list the increasing-triple signs of its 30 remaining labels. Do this in both forward and reverse label order, reversing all signs when necessary to make the first sign positive. Keeping the lexicographically smaller string gives 44 distinct tables. Relabeling and reflection preserve the existence of an extension.
+
+CaDiCaL reports unsatisfiability for all 44 tables and for the 27-label test with six new labels. In the latter test the encoding has 33,147 variables and 943,668 clauses. The corresponding 32-point control is satisfiable. Every geometric counterexample with the specified signs would supply a satisfying assignment, which proves the stated exclusions subject to the finite calculation.
+
+Lean records the full threshold conjecture and the 33-point upper-bound statement. The finite exclusions use a separate Boolean computation. Neither the geometric reduction nor a solution of Problem 107 is proved in Lean here. The extension tests were developed using GPT-6.2 Astra.
+
+## References
+
+1. P. Erdős and G. Szekeres. [A combinatorial problem in geometry](https://www.numdam.org/item/CM_1935__2__463_0.pdf). *Compositio Mathematica* **2** (1935), 463–470.
+2. P. Erdős and G. Szekeres. [On some extremum problems in elementary geometry](https://www.renyi.hu/~p_erdos/1960-09.pdf). *Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica* **3–4** (1961), 53–62.
+3. G. Damásdi, Z. Dong, M. Scheucher and J. Zeng. [Saturation results around the Erdős–Szekeres problem](https://doi.org/10.4230/LIPIcs.SoCG.2024.46). *SoCG 2024*, LIPIcs **293**, article 46.
+4. J. Baek and M. Balko. [The Erdős–Szekeres conjecture revisited](https://doi.org/10.4230/LIPIcs.SoCG.2025.13). *SoCG 2025*, LIPIcs **332**, article 13.
+5. Erdős Problem a Day. [Erdős Problem 107, working report](https://erdosproblemaday.com/report/107). 28 July 2026, §2.4.
+6. B. Georgiev, J. Gómez-Serrano, T. Tao and A. Z. Wagner. [Mathematical exploration and discovery at scale](https://arxiv.org/html/2511.02864v3#S38). arXiv:2511.02864v3, §38.
