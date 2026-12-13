@@ -1,113 +1,71 @@
 # Proof of Borg’s Conjecture 1.4 on intersecting systems of signed sets
 
-Let $\mathcal F$ be a finite, nonempty family of nonempty finite sets. Give
-each element of a member of $\mathcal F$ one of $k\ge2$ labels. Two signed sets intersect if they agree on
-the label of a common element. Among all pairwise intersecting families,
-one of maximum size consists of all signed sets with a fixed label at a fixed
-element. Borg’s conjecture also specifies when a family of maximum size can
-have no common signed element. [Borg, *Intersecting Systems of Signed Sets*,
-Conjecture 1.4, EJC 14 (2007), R41](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r41)
+**Abstract.** In a family of partially labelled sets, two members intersect if they agree somewhere on their common domain. We prove that a largest intersecting family can always be obtained by prescribing one label at one coordinate. A largest family without a common labelled coordinate exists exactly when the labels are binary and three coordinates of maximum weighted degree occur in exactly the same supports.
 
-For a support family $\mathcal F$, the star at coordinate $i$ has size
+## The problem
+
+Let $\mathcal F$ be a nonempty family of nonempty subsets of a finite set $V$. A signed set is a word $b:B\to\mathbb Z/k\mathbb Z$ on a support $B\in\mathcal F$, where $k\ge2$. An intersecting family $\mathcal A$ contains only pairs of words that agree at some common coordinate. A **star** consists of all words taking a prescribed value at a prescribed coordinate $i$. Its size is
 
 $$
-D_i=\sum_{B\in\mathcal F:i\in B}k^{|B|-1}.
+D_i=\sum_{B\in\mathcal F,\ i\in B} k^{|B|-1}.
 $$
 
-Write $M=\max_i D_i$. A nonstar family of size $M$ exists exactly when
-$k=2$ and three distinct coordinates occur in precisely the same supports
-and have stars of size $M$. In that case take all words with label zero at
-two or more of the three coordinates. Any two accepted words share a zero,
-and the rule accepts four of the eight binary patterns.
+**Theorem (Borg [1], Conjecture 1.4).** Put $M=\max_{i\in V}D_i$. Every intersecting family has size at most $M$. A family of size $M$ that is not a star exists if and only if $k=2$ and there are three distinct coordinates of degree $M$ such that every support contains all three or none.
 
-## Proof
+Borg proved special cases including families compressed toward one coordinate [1]. The size bound also follows by combining his reduction to decreasing weights on a hereditary family [2] with the weighted inequality of Chang, Liu and Liu [3]. We give a direct argument. Its main feature is that equality forces the entire choice of words to depend on coordinates that always occur together.
 
-Let $\mathcal A$ be an intersecting family on the ground set $V$.
-A full word assigns labels in $\mathbb Z/k\mathbb Z$ to all of $V$.
-All extensions of members of $\mathcal A$ form an intersecting set of
-full words. A word and any of its nonzero global label shifts disagree
-everywhere. Thus this set meets each orbit of global shifts at most once.
-Extend it to a set $U$ that takes exactly one word in every orbit.
-On the uniform probability space of full words put $`h=k\,1_U-1`$. Its
-mean is zero and its mean square is $k-1$.
+## One representative per orbit
 
-For $B\in\mathcal F$, let $h_B$ be the mean of $h$ with the
-coordinates in $B$ fixed. Write $\mathcal A_B$ for the selected words
-with support $B$. Each word $b\in\mathcal A_B$ forces $h_B=k-1$.
-Each of its $k-1$ other shifts forces $h_B=-1$. Distinct selected
-words on $B$ have disjoint shift orbits. Consequently
+Complete the words of $\mathcal A$ in every possible way to words on $V$. Any two completions still agree somewhere. Adding the same nonzero element to every coordinate changes every letter, so each orbit of these global shifts contains at most one completion. Choose one representative from every orbit, keeping all the completions. Call the resulting set $U$. Only its representative property will be needed.
+
+On the uniform space of full words put $h=k\mathbf1_U-1$. Then $\mathbb E h=0$ and $\mathbb E h^2=k-1$. Let $h_B$ be the average of $h$ with the letters on $B$ fixed. Each selected word on $B$ forces $h_B=k-1$. Each of its other $k-1$ shifts forces $h_B=-1$, since shifting any extension back gives a completion already in $U$. The shift orbits of selected words on $B$ are disjoint. Writing $\mathcal A_B$ for these words, we get
 
 $$
-\frac{k(k-1)|\mathcal A_B|}{k^{|B|}}\leq \mathbb E[h_B^2].
+k(k-1)|\mathcal A_B|\le k^{|B|}\mathbb E h_B^2.
+\tag{1}
 $$
 
-Decompose $h$ into the orthogonal components $u_S$ of a finite product
-space. The component $u_S$ depends only on $S$ and has mean zero in each
-coordinate of $S$. To obtain it, apply the coordinate-averaging operator
-at each coordinate outside $S$, and the identity minus this operator at
-each coordinate in $S$. These commuting projections give
-$h_B=\sum_{S\subseteq B}u_S$. The masses $m_S=\mathbb E[u_S^2]/(k-1)$
-sum to one, with $m_\varnothing=0$. The preceding inequality and
-orthogonality give
+To add these inequalities without counting the same variation many times, let $P_i$ average over coordinate $i$. Expand the product of the identities $P_i+(1-P_i)$ applied to $h$. The term $u_S$ using $1-P_i$ exactly on $S$ depends only on $S$ and averages to zero in each of its coordinates. Distinct terms are orthogonal by averaging over a coordinate in their symmetric difference. Thus
 
 $$
-|\mathcal A|\leq\sum_{S\ne\varnothing}m_S
-  \sum_{B\in\mathcal F:S\subseteq B} k^{|B|-1}\leq M.
+h_B=\sum_{S\subseteq B}u_S,\qquad
+m_S=\frac{\mathbb E u_S^2}{k-1},\qquad
+m_\varnothing=0,\qquad\sum_S m_S=1.
 $$
 
-The last inequality holds since, for each $i\in S$, the inner sum is at
-most $D_i$.
+By (1),
 
-In equality, every positive-mass $S$ has inner sum $M$. Therefore each
-coordinate of $S$ has a largest star, and every support containing one
-coordinate of $S$ contains them all. Group the components by classes of
-coordinates that occur in the same supports. This expresses $h$ as a sum
-of functions on disjoint coordinate sets. Two nonconstant terms would give
-at least three different sums, while $h$ has only two values. Thus $U$
-depends on one class $C$ whose stars are largest.
+$$
+|\mathcal A|\le \sum_{S\ne\varnothing}m_S
+\sum_{B\in\mathcal F,\ S\subseteq B} k^{|B|-1}\le M.
+$$
 
-The accepted patterns on $C$ have density $1/k$. Equality in the bound
-implies that $\mathcal A_B$ consists of all extensions of these patterns
-whenever $C\subseteq B$, and is empty otherwise. The patterns on $C$ are
-themselves intersecting. If two disagreed everywhere, they could be
-extended to disagree on every remaining coordinate of a support containing
-$C$. The full-word theorem of Berge and Livingston gives a star for $k>2$.
-In the binary case on at most two coordinates, a half-sized intersecting
-family is also a star. Thus a nonstar maximum requires $k=2$ and at least
-three coordinates in one class. The binary construction above attains it.
-[Full-word theorem and its attribution, Borg, Theorem 1.1](https://staff.um.edu.mt/peter.borg/publications/v14i1r41.pdf)
+Indeed the inner sum is at most $D_i$ for any $i\in S$. A star of degree $M$ attains the bound.
 
-## Prior work and verification
+## Equality forces a single class of coordinates
 
-Borg proved the conjecture for support families compressed toward one
-coordinate and for uniform support families that already have the
-Erdős–Ko–Rado property. His later work covers sufficiently large alphabets.
-[2007 paper](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r41) ·
-[2009 restatement](https://doi.org/10.1016/j.disc.2008.09.039) ·
-[2013 paper, Theorem 2.4](https://www.sciencedirect.com/science/article/pii/S0012365X13002033)
+Suppose $|\mathcal A|=M$. For each $S$ with $m_S>0$ the inner sum must equal $D_i=M$ for every $i\in S$. All summands are positive. Hence every support containing any member of $S$ contains all of $S$.
 
-The bound on the size of an intersecting family also follows from two
-earlier results. Borg reduced it to a weighted star bound on a hereditary
-family. The weights in his reduction are nonnegative and decrease under
-inclusion. Proposition 5.3 of Chang, Liu and Liu gives the required bound
-for these weights. The orbit argument above proves the bound directly and
-determines exactly when a maximum family can fail to be a star. A search
-of papers citing Borg and of the equivalent signed-word formulations found
-no earlier proof of this general equality criterion.
-[Borg, Theorem 4.2 and Lemma 4.3](https://staff.um.edu.mt/peter.borg/publications/conjectures%20gen.pdf#page=6) ·
-[Chang, Liu and Liu, Proposition 5.3](https://arxiv.org/html/2609.19123v1#S5)
+Group coordinates into classes according to the supports containing them. Grouping the $u_S$ accordingly expresses $h$ as a sum of functions on disjoint classes. If two summands were nonconstant, varying those classes independently from their minimum to their maximum would give at least three distinct values. But $h$ has only two. Thus $U$ depends on a single class $C$ of degree $M$.
 
-[Statement.lean](Statement.lean) states both clauses.
-[Solution.lean](Solution.lean) proves them in Lean, including an actual maximizing
-star, the binary construction, and the full-word rigidity theorem. Run the following command
-from the repository root.
+Let $D$ be the accepted patterns on $C$. Its density is $1/k$. On a support disjoint from $C$ we have $h_B=0$, so (1) excludes any selected word. On a support containing $C$, every selected word restricts to $D$, and all such extensions together have size $M$ across the supports. Equality therefore selects all of them. In particular $D$ is intersecting, since two patterns disagreeing everywhere could be extended to disagree everywhere on any support containing $C$.
 
-~~~sh
-python3 scripts/verify.py --fetch-cache
-~~~
+## Rigidity on a full support
 
-OpenAI Codex assisted with the proof and its formalization. An independent
-audit compared the two clauses with the original paper and checked the orbit
-count, orthogonality argument, and equality cases. A separate exact
-enumeration checked all nonempty support families on three coordinates
-with two and three labels, and on four coordinates with two labels.
+Here is the full-word argument underlying the theorem of Berge and Livingston discussed in [1, Theorem 1.1]. Arrange $k$ words in rows so each column is a permutation of the alphabet. Exactly one row lies in $D$. Indeed, at most one can, and a uniformly random such array has expected count $k/k=1$.
+
+Start with a pattern in $D$ and change one letter at a time until reaching a nonzero global shift of it, which lies outside $D$. At the first exit, write $x$ for the last pattern in $D$ and $a\to b$ for the change at coordinate $i$. Choose any other letters off $i$ that differ everywhere from those of $x$. The word with these letters and value $b$ at $i$ disagrees everywhere with $x$. Include both as rows of an array, filling each column independently. Swap their entries at $i$. The first row has left $D$, so the second must enter. We have reproduced the same boundary at the new letters off $i$.
+
+For $k\ge3$, any two assignments off $i$ have an intermediate assignment differing everywhere from both. Two applications of the swap therefore give every word with value $a$ at $i$. This is a full star by cardinality. For $|C|\le2$ there is at most one coordinate off $i$, so at most one swap suffices even for $k=2$. In both cases the description of $\mathcal A$ by all extensions of $D$ makes $\mathcal A$ a star.
+
+Finally suppose $k=2$ and three distinct coordinates of maximum degree belong to exactly the same supports. Select the words having at least two zeros on those three coordinates. Any two such words share a zero. Exactly four of the eight patterns qualify, giving size $M$. No coordinate has a fixed label throughout the family, so this maximum is not a star.
+
+## Formal verification
+
+Lean proves the existence of a maximizing star and both directions of the exceptional-case criterion, including the full-support argument. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. P. Borg. [Intersecting systems of signed sets](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r41). *Electronic Journal of Combinatorics* **14** (2007), R41.
+2. P. Borg. [On Chvátal’s conjecture and a conjecture on families of signed sets](https://staff.um.edu.mt/peter.borg/publications/conjectures%20gen.pdf). Manuscript (2010), Theorem 4.2 and Lemma 4.3.
+3. F. Chang, H. Liu and M. Liu. [A proof of Chvátal’s conjecture via a sharp correlation inequality](https://arxiv.org/abs/2609.19123). arXiv:2609.19123 (2026), Proposition 5.3.
