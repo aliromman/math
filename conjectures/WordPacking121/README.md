@@ -1,6 +1,6 @@
 # Proof of the Burstein–Hästö–Mansour conjecture on the packing density of the vincular pattern 12-1
 
-**Abstract.** The maximum number of copies of $12\!-\!1$ in an $n$-letter word is $\lfloor n(n-1)/6\rfloor$ on every ordered alphabet of size at least two. The binary construction of Burstein and Mansour is therefore optimal even when more letters are available. A count by increasing runs proves the bound.
+**Abstract.** The maximum number of copies of $12\text{-}1$ in an $n$-letter word is $\lfloor n(n-1)/6\rfloor$ on every ordered alphabet of size at least two. The binary construction of Burstein and Mansour is therefore optimal even when more letters are available. A count by increasing runs proves the bound.
 
 ## The adjacent rise
 
@@ -38,5 +38,5 @@ This product of consecutive integers is nonnegative. At $d=\lfloor n/3\rfloor$ i
 
 ## References
 
-1. A. Burstein and T. Mansour, [Conference version of the pattern-packing problem](https://citeseerx.ist.psu.edu/document?doi=5f392d5108197f3b3fe013bb083985c9c350e79b&repid=rep1&type=pdf), 2003, Proposition 4.7.
+1. A. Burstein and T. Mansour, [Packing patterns into words](https://arxiv.org/abs/math/0212343v1), arXiv:math/0212343v1 (2002), Proposition 4.7.
 2. A. Burstein, P. Hästö and T. Mansour, [Packing patterns into words](https://doi.org/10.37236/1692), *Electronic Journal of Combinatorics* **9** (2003), R20, §3.2, following Proposition 3.7.
