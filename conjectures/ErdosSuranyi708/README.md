@@ -209,6 +209,7 @@ The remaining terms are nonnegative. If fewer than two primes occur, $Z(t)\le1$.
 $$
 \sum_{t=1}^M\max(Z(t)-2,0)\le\sum_{b\in I}F(b).
 $$
+
 The upper estimate proves (3), and hence the theorem.
 
 ## Formal verification
