@@ -1,37 +1,51 @@
 # Disproof of the pointwise bound in Sobolewski’s Conjecture 2 on monochromatic progressions in binary pattern sequences
 
-Color each nonnegative integer by the parity of the number of occurrences of the binary pattern `100000` in its expansion. The 32 multiples
-$0,d,2d,\ldots,31d$ with $d=2^{14}-1=16383$ all have color zero. Sobolewski’s proposed bound on their number is less than 17.
+**Abstract.** For the binary pattern consisting of a one followed by $j$ zeros, the first $2^j$ multiples of $2^{2j+4}-1$, starting with zero, all avoid the pattern. Sobolewski's proposed upper bound on the monochromatic length stays below 17. For $j=5$ this gives a progression of length 32 with step 16383.
 
-For every $j\ge5$, the same construction gives at least $2^j$ terms where the proposed bound stays below 17. This refutes Conjecture 2 of *On monochromatic arithmetic progressions in binary words associated with pattern sequences*. The pattern varies with $j$. The question concerning the optimal asymptotic intercept for each fixed pattern remains open. [Journal article, Proposition 5.3 and Conjecture 2](https://doi.org/10.1016/j.tcs.2024.114815) · [Preprint, Proposition 5.4 and Conjecture 2](https://arxiv.org/pdf/2204.05287#page=25)
+## The bound and its constants
 
-## Why the progression is monochromatic
+Color a nonnegative integer by the parity of the number of occurrences of a binary word $v$ in its expansion, counting overlaps and prefixing as many zeros as $v$ has leading zeros. Write $A_v(0,d)$ for the supremum of lengths of monochromatic progressions $0,d,2d,\ldots$. For words of length $m\ge2$ other than the all-zero word and the two-bit word $11$, Conjecture 2 of Sobolewski includes the assertion
 
-Use the pattern $v=10^j$, a one followed by $j$ zeros, and set $K=2j+4$ and $d=2^K-1$. For $1\le n<2^j$,
+$$
+A_v(0,d)\le C_v d+B_v\qquad(d\ge2^{2m+1}).
+$$
 
-$$nd=(n-1)2^K+(2^K-1-(n-1)).$$
+**Theorem.** For $v=10^j$ in word notation and $d=2^{2j+4}-1$, every $j\ge1$ satisfies
 
-The binary expansion therefore joins $n-1$ to its complement in a block of $K$ bits. The upper part has at most $j$ bits. The lower part starts with ones and its last $j$ bits cannot all be zero, since $n-1<2^j-1$. Neither part contains a one followed by $j$ zeros, and the intervening ones prevent a match across the boundary. Zero has no occurrence either.
+$$
+A_v(0,d)\ge2^j,\qquad C_vd+B_v=17-2^{-j}-2^{-2j}.
+$$
 
-## The proposed bound
+In particular, the assertion fails for every $j\ge5$.
 
-Write $A_v(0,d)$ for the maximal length of a monochromatic progression of step $d$ starting at zero. Sobolewski predicted $A_v(0,d)\le C_vd+B_v$ for every $d\ge2^{2|v|+1}$, with a precise equality condition. The constants come from the lexicographically first pair of binary blocks satisfying the parity condition of Proposition 5.3 in the journal version.
+**Computing the constants.** Here $m=j+1$ and the pattern has $j$ trailing zeros. The definition in Proposition 5.3 asks for the lexicographically first pair of $j$-bit words $x,y$ for which the total occurrence count in the three words
 
-For $v=10^j$, that pair has values $(1,1)$. When the first block is zero, the two potentially nonzero occurrence counts agree and cancel modulo two. The pair $(1,0)$ also gives zero. For $(1,1)$, the word of value $2^j+1$ misses the pattern and the word of value $2^j$ contains it once. Hence
+$$
+x,\qquad yx,\qquad y0^j
+$$
 
-$$C_v=2^{-2j},\qquad B_v=1-2^{-j},\qquad C_vd+B_v=17-2^{-j}-2^{-2j}.$$
+is odd. Juxtaposition means concatenation. The first word is too short. If $x$ is zero, the other words are identical. For the pair of numerical values $(1,0)$ neither contains the pattern. For $(1,1)$ the word $yx$ has two ones separated by only $j-1$ zeros, while $y0^j$ has one occurrence. Thus the first pair is $(1,1)$ and
 
-The step $d$ exceeds the conjecture’s threshold. A remark after Proposition 5.6 gives zero as the second block in this case. The calculation above uses the defining parity condition. The disproof holds with its larger, corrected intercept.
+$$
+C_v=\frac{x}{2^{j+m-1}}=2^{-2j},\qquad B_v=y-2^j C_v=1-2^{-j}.
+$$
 
-## Verification and prior work
+This uses the defining parity test. The value zero for the second block in the remark after Proposition 5.6 would give a smaller intercept. Substitution of $d$ gives the stated expression, and $d\ge2^{2j+3}$ as required.
 
-The author's computations reported in the supplement cover patterns of length at most four. Searches using the conjecture number, the general pattern sequence, and the runs of zeros found no previous refutation of this bound. The Thue–Morse and Rudin–Shapiro conjectures concern different patterns. OpenAI Codex derived the construction and wrote the Lean proof. [Author’s computation files](https://github.com/BartoszSobolewski/Monochromatic-arithmetic-progressions)
+## A complemented block
 
-The proof checks overlapping occurrences, the leading-zero convention, the extremal pair of blocks, the step threshold and the full family of progressions. The conjecture statement also includes the proposed asymptotic intercept and the equality condition.
+Put $K=2j+4$. For $1\le n<2^j$, write
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
+$$
+nd=(n-1)2^K+\bigl(2^K-1-(n-1)\bigr).
+$$
 
-Bartosz Sobolewski, “On monochromatic arithmetic progressions in binary words associated with pattern sequences,” Theoretical Computer Science (2024), article 114815, Conjecture 2, DOI 10.1016/j.tcs.2024.114815. See also arXiv:2204.05287v2, p. 25. [Publication](https://arxiv.org/pdf/2204.05287v2#page=25)
+The low $K$ bits are the complement of the padded expansion of $n-1$. They start with $K-j$ ones. Their last $j$ bits cannot all be zero, since $n-1<2^j-1$. Hence the low block has no run of $j$ zeros. The high block has at most $j$ bits, too few for $v$, and the initial ones of the low block prevent any occurrence crossing the join. Zero itself also avoids $v$, proving the theorem.
+
+The pattern varies with $j$. This argument leaves open the proposed sharp asymptotic intercept for each fixed pattern.
+
+**Formal verification.** Lean checks the occurrence convention, minimal pair, step threshold and family estimate. It uses $j=5$ to refute the conjecture. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+B. Sobolewski, [On monochromatic arithmetic progressions in binary words associated with pattern sequences](https://doi.org/10.1016/j.tcs.2024.114815), *Theoretical Computer Science* (2024), article 114815, Proposition 5.3 and Conjecture 2. The [preprint](https://arxiv.org/pdf/2204.05287v2#page=25) numbers the proposition 5.4.

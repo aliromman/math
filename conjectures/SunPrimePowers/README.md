@@ -1,44 +1,49 @@
 # Disproof of the exponent-1/2000 case of Sun’s Conjecture 2.1
 
-Panaitopol’s nine-prime example already implies that Sun’s real-power bound fails for all sufficiently small positive exponents. This note gives the explicit exponent $1/2000$: the first nine primes, raised to that power, have geometric mean above the proposed arithmetic-mean bound.
+**Abstract.** At exponent $1/2000$ the first nine primes violate Sun's proposed upper bound for the mean of prime powers. Even the geometric mean exceeds the bound. Panaitopol's earlier example explains why small exponents work, and three rational comparisons certify an explicit choice.
 
-Let $p_n$ be the $`n`$th prime. Sun conjectured that for every real $\alpha>0$ and every $n\ge 2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$,
+## From the geometric mean to a small exponent
+
+Let $p_k$ denote the prime of index $k$, starting with $p_1=2$. Sun [1, Conjecture 2.1] proposed that for all real $\alpha>0$ and integers $n\ge2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$,
 
 $$
-\frac1n\sum_{k=1}^n p_k^\alpha < \frac{p_n^\alpha}{1+\alpha}.
+\frac1n\sum_{k=1}^n p_k^\alpha<\frac{p_n^\alpha}{1+\alpha}.
 $$
 
-At $\alpha=1$ this is Mandl’s inequality. Sun reported checking the integer exponents from 2 through 700 up to $n=10^6$. The counterexample uses a small positive exponent. [Zhi-Wei Sun, *Conjectures involving arithmetical sequences*, Conjecture 2.1 and Remark 2.1 (2013)](https://arxiv.org/pdf/1208.2683#page=2)
+At $\alpha=1$ this is Mandl's inequality. For $0<\alpha\le1$ the lower limit on $n$ stays at nine, even as $\alpha$ approaches zero.
 
-## Proof
+Write $G$ for the geometric mean of the first nine primes. Panaitopol [2, p. 54] observed that $G>23/e$. Thus $G^\alpha$ and $23^\alpha/(1+\alpha)$ agree at zero, but their derivatives there satisfy $\log G>\log23-1$. For all sufficiently small positive exponents, therefore, even the geometric mean lies above the proposed bound.
 
-At $\alpha=1/2000$ the threshold is $n=9$, with $p_9=23$. Write $P=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=223092870$. The arithmetic mean is at least $P^{1/18000}$ by AM–GM. This exceeds the proposed bound because
+## An explicit counterexample
+
+Take $n=9$ and $\alpha=1/2000$. We have $p_9=23$ and
+
+$$
+P=G^9=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23
+=223092870.
+$$
+
+The arithmetic mean is at least $P^{1/18000}$. Raising the desired strict comparison of this lower bound with Sun's right side to the power $18000$ reduces it to
 
 $$
 P\left(\frac{2001}{2000}\right)^{18000}>23^9.
 $$
 
-Three rational comparisons give a shorter exact check:
+The following inequalities follow by integer multiplication after clearing denominators.
 
 $$
-\left(\frac{2001}{2000}\right)^{80}>\frac{1301}{1250},\qquad
-\left(\frac{1301}{1250}\right)^{25}>\frac{125}{46},\qquad
+\left(\frac{2001}{2000}\right)^{80}\ge\frac{1301}{1250},
+\qquad
+\left(\frac{1301}{1250}\right)^{25}\ge\frac{125}{46},
+\qquad
 P\left(\frac{125}{46}\right)^9>23^9.
 $$
 
-Panaitopol had already found that the geometric mean of the first nine primes exceeds $23/e$. Applied to Sun’s later conjecture, this gives a disproof for sufficiently small positive exponents. The derivative at zero of $P^{\alpha/9}-23^\alpha/(1+\alpha)$ is positive. The integer certificate above gives an explicit exponent. [Panaitopol (1999), p. 54](https://nntdm.net/papers/nntdm-05/NNTDM-05-2-52-54.pdf#page=3)
+Since $80\cdot25\cdot9=18000$, they prove the claim.
 
-Panaitopol’s observation supplies the obstruction. The certificate here specifies an exponent and verifies the strict inequality with integers. Work on the classical inequality includes [Axler (2019)](https://doi.org/10.5802/jtnb.1081) and [Alzer and Hassani (2024)](https://doi.org/10.13137/2464-8728/36463).
+Lean verifies the prime enumeration, the threshold, the rational comparisons and the arithmetic–geometric mean argument. The counterexample concerns the real-exponent assertion and leaves the positive integer cases untouched. The explicit certificate was discovered using GPT-6.2 Astra.
 
-## Verification
+## References
 
-From the repository root run
-
-```sh
-# Run at the merge commit for PR #16.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
-
-The proof computes the ninth prime and the product of the first nine primes. OpenAI Codex found the counterexample and wrote the argument and Lean proof.
-
-Zhi-Wei Sun, “Conjectures involving arithmetical sequences” (2013), Conjecture 2.1 and Remark 2.1, arXiv:1208.2683v9, p. 2. [Publication](https://arxiv.org/pdf/1208.2683v9#page=2)
+1. Z.-W. Sun. [Conjectures involving arithmetical sequences](https://arxiv.org/pdf/1208.2683v9#page=2). arXiv:1208.2683v9 (2013), p. 2, Conjecture 2.1 and Remark 2.1.
+2. L. Panaitopol. [An inequality concerning prime numbers](https://nntdm.net/volume-05-1999/number-2/52-54/). *Notes on Number Theory and Discrete Mathematics* **5** (1999), no. 2, 52–54.
