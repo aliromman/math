@@ -1,4 +1,4 @@
-# Gallian and Rusin’s conjecture on solution dice with p²q faces
+# Proof of Gallian and Rusin’s conjecture on solution dice with p²q faces
 
 **Abstract.** For distinct primes $p,q$ exactly 22 dice with $p^2q$ faces can occur in games with the ordinary sum distribution. Each occurs in a game of three. The count is uniform in the primes because nonnegativity imposes two simple inequalities on the cyclotomic exponents.
 
@@ -52,7 +52,7 @@ For $c>0$ use the first pairing above. There are now $b$ factors $A_p(x^p)$ and 
 
 The inequalities give $7,8,7$ choices for $a=0,1,2$ respectively. To check completion, list the triples $(a,c,d)$ by taking $c=0,\ldots,a+1$ and $d=0,\ldots,2-a+\mathbf1_{c>0}$. For each listed triple $v$, run through this same list for $w$ and test membership of $(3,3,3)-v-w$. The numbers admitting a match are again $7,8,7$. The three $b$ exponents then also sum to three, as required. This realizes every product in a game of three. Unique factorization separates all 22 products.
 
-**Formal verification.** Lean proves the coefficient obstructions for all distinct primes, checks the companion triples and establishes the classification, three-dice realization and count.
+**Formal verification.** Lean proves the coefficient obstructions for all distinct primes, checks the companion triples and establishes the classification, three-dice realization and count. Discovered using GPT-6.2 Astra.
 
 ## References
 

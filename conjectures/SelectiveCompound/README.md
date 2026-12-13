@@ -1,4 +1,4 @@
-# A sharp threshold for the selective compound of an impartial game and a Nim heap
+# Solution to Beideman, Bowen and Müyesser’s Question 3 on selective compounds
 
 **Abstract.** Add a Nim heap of size $k$ to an impartial position of depth $d$. If a move may affect either component or both, the Grundy value is $k+d$ as soon as $k\ge\lfloor d^2/4\rfloor$. This threshold is best possible at every depth, with no restriction on branching.
 
@@ -48,7 +48,7 @@ For $k\ge iq$, retaining $j=k-q,\ldots,k$ stones on moving to the preceding row 
 
 Take $p=\lfloor d/2\rfloor$ and $q=d-p$. The first heap size giving equality is exactly $pq$ (also for $p=0$). At depth ten the last deficient value is $F_{A_5}(24)=28$, followed by $F_{A_5}(25)=35$.
 
-**Formal verification.** Lean proves the deficit estimate and saturation for arbitrary finite-depth positions. It constructs the chain for every $p,q$ and verifies the exact threshold.
+**Formal verification.** Lean proves the deficit estimate and saturation for arbitrary finite-depth positions. It constructs the chain for every $p,q$ and verifies the exact threshold. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

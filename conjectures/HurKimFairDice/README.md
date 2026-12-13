@@ -1,4 +1,4 @@
-# An isolated fair triple of dice disproving Hur and Kim’s Conjecture 1
+# Disproof of Hur and Kim’s fair dice conjecture (Conjecture 1)
 
 **Abstract.** Three eight-sided dice are fair in every pairwise contest and admit no nontrivial move of either kind proposed by Hur and Kim. Their word cannot be reduced to the conjectured block form, even when successive blocks may use different permutations.
 
@@ -38,7 +38,7 @@ For a prefix of length $i$, let $D_i=(A_i-C_i,B_i-C_i)$, where the subscripts de
 
 These are all the permutations appearing as consecutive triples. None can slide. Every sequence of moves thus fixes the word. Its first two letters agree, whereas those of any proposed block differ.
 
-**Formal verification.** Lean counts the wins, tests both moves at every pair of endpoints and proves isolation under any finite sequence. It excludes both arbitrary block concatenations and repetitions of one fixed block.
+**Formal verification.** Lean counts the wins, tests both moves at every pair of endpoints and proves isolation under any finite sequence. It excludes both arbitrary block concatenations and repetitions of one fixed block. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

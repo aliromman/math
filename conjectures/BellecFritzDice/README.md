@@ -1,4 +1,4 @@
-# Beat the Average: the unattained supremum and the exact range of win probabilities
+# Solution to Bellec and Fritz’s attainment question for the Beat the Average game
 
 **Abstract.** For $m\ge3$ independent rolls of the same atomless nonnegative die, the probability that the first roll lies below the sample mean ranges over exactly $(1/m,(m-1)/m)$. The upper bound is strict for every real-valued die. In particular no continuous law attains the three-roll supremum $2/3$ of Bellec and Fritz [1].
 
@@ -36,7 +36,7 @@ $$
 
 The first-order terms at zero and one give limits $(m-1)/m$ and $1/m$, respectively. Continuity supplies every intermediate probability. For $m=3$ the ratio simplifies to $(2-q)/3$, so $q=1/5$ gives exactly $3/5$.
 
-**Formal verification.** Lean proves the strict bounds for real laws with atomlessness required only for the lower bound. It constructs the digit laws, computes their probabilities and proves the exact range for atomless nonnegative laws at each $m\ge3$.
+**Formal verification.** Lean proves the strict bounds for real laws with atomlessness required only for the lower bound. It constructs the digit laws, computes their probabilities and proves the exact range for atomless nonnegative laws at each $m\ge3$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

@@ -1,4 +1,4 @@
-# Gallian and Rusin’s maximum game-size problem for 30-sided dice
+# Proof of Gallian and Rusin’s conjecture on the maximum game-size of 30-sided dice
 
 **Abstract.** Exactly 44 different 30-sided dice can occur in games with the ordinary sum distribution. Of these, 43 can play in a game of three dice. The remaining die needs four. The key is a bound on cyclotomic multiplicities that is independent of the number of dice in the game.
 
@@ -44,7 +44,7 @@ A vector $v$ in $T$ plays in a game of three exactly when $3\mathbf 1-v-u$ belon
 
 For this exception take two copies of $(0,1,1,1)$ and one of $(1,2,2,2)$. All belong to $T$, and the four vectors sum to $4\mathbf 1$. This realizes the last die. Expanding $\Phi_2\Phi_3\Phi_5\Phi_6^3$ gives the stated counts.
 
-**Formal verification.** Lean proves the auxiliary-prime bound, checks the finite products and companion tests, and proves the count, the unique exception and the maximum game-size.
+**Formal verification.** Lean proves the auxiliary-prime bound, checks the finite products and companion tests, and proves the count, the unique exception and the maximum game-size. Discovered using GPT-6.2 Astra.
 
 ## References
 

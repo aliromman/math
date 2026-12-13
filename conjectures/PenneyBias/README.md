@@ -1,4 +1,4 @@
-# Bias monotonicity in Penney’s ante fails at every length cap from four onward
+# Disproof of Drexel, Peng and Richey’s Conjecture 1 on bias monotonicity in Penney’s ante
 
 **Abstract.** The race between $1100$ and $000$ has a tie at a bias $r\approx0.4508661$. For each length cap $n\ge4$, the number of ordered pairs favoring the longer word is strictly greater just to the right of $r$ than at $r$. This disproves Conjecture 1 of Drexel, Peng and Richey [1].
 
@@ -30,7 +30,7 @@ Each pair counted at $r$ has win probability greater than $1/2$ by some finite t
 
 For a fixed cap only finitely many pairs are counted. Intersect their neighborhoods. All those pairs persist, while $(1100,000)$ is absent at the tie and enters immediately to the right. This proves the assertion. The strict threshold is essential to the comparison at the tie.
 
-**Formal verification.** Lean defines the eventual win probability as the supremum over finite horizons. It derives the race probability and proves the common crossing with a right neighborhood allowed to depend on $n$.
+**Formal verification.** Lean defines the eventual win probability as the supremum over finite horizons. It derives the race probability and proves the common crossing with a right neighborhood allowed to depend on $n$. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

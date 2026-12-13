@@ -1,4 +1,4 @@
-# Gallian and Rusin’s conjecture on 105-sided solution dice
+# Proof of Gallian and Rusin’s conjecture on 105-sided solution dice
 
 **Abstract.** Exactly 40 labelings of a 105-sided die can occur in a game with the ordinary sum distribution. Each is a sum of three arithmetic progressions, and each occurs in a game of three dice. A norm estimate for odd face counts reduces games of arbitrary length to a finite calculation.
 
@@ -41,7 +41,7 @@ Evaluation at one forces $\Phi_3,\Phi_5,\Phi_7$ to occur once each. Let $v$ reco
 
 The last test follows from $S_r(X^h)=(X^{rh}-1)/(X^h-1)$ and $r\nmid h$. Its cyclotomic factors have indices $rs$ for $s\mid h$. Hence the vector describes precisely the product $S_3(X^a)S_5(X^b)S_7(X^c)$, which encodes the claimed labels. Unique factorization distinguishes the 40 multisets.
 
-**Formal verification.** Lean checks the odd-order bound and the finite certificates, proves the equivalence with the progression formula, and verifies the count and the three-dice realization.
+**Formal verification.** Lean checks the odd-order bound and the finite certificates, proves the equivalence with the progression formula, and verifies the count and the three-dice realization. Discovered using GPT-6.2 Astra.
 
 ## References
 

@@ -1,4 +1,4 @@
-# Mean length of the accelerated Zeckendorf game
+# Proof of Conjecture 1.11 on the mean length of the accelerated Zeckendorf game
 
 **Abstract.** Starting with $n$ ones, the accelerated Zeckendorf game has expected length $O((\log n)^3)$. This proves the sublinear mean conjectured by Garcia-Fernandezsesma and coauthors [1, Conjecture 1.11]. The proof uses the fact that a rule with many possible batch sizes is both more likely to be chosen and more effective when chosen.
 
@@ -51,7 +51,7 @@ $$
 
 The conditional expected drop of $2A\log(1+V)$ is therefore at least $2V/(1+V)\ge1$ while play continues. Freeze the process at termination. Summing expected drops through turn $5n$ bounds the sum of the probabilities that each turn is played, namely $E_n$, by the initial potential. This proves the theorem.
 
-**Formal verification.** Lean identifies the supremum of the finite-horizon means with the mean through turn $5n$. It checks the displayed bound and, for $u=\log(1+5n)\ge1$, the estimate $E_n\le18C(2C+6)u^3$ with $C=2(1/\log 2+1)$, and proves the conjectured limit.
+**Formal verification.** Lean identifies the supremum of the finite-horizon means with the mean through turn $5n$. It checks the displayed bound and, for $u=\log(1+5n)\ge1$, the estimate $E_n\le18C(2C+6)u^3$ with $C=2(1/\log 2+1)$, and proves the conjectured limit. Discovered using GPT-6.2 Astra.
 
 ## Reference
 
