@@ -1,48 +1,54 @@
 # Disproof of Brown and Mol’s conjecture on uniqueness of node-reliability fixed points in graphs with two or more cut vertices
 
-Keep each vertex of a graph independently with probability $p$. Write $R_G(p)$ for the probability that the surviving vertices form a nonempty connected graph. Brown and Mol proved that if a connected graph has at least two cut vertices, then $R_G(p)=p$ at least once in $(0,1)$. They conjectured uniqueness for every graph with at least two cut vertices. For every integer $t$, we construct such a graph with at least $t$ distinct interior fixed points. [*The shape of node reliability*, §4, immediately after Corollary 4.2](https://arxiv.org/pdf/1703.10573#page=16)
+Retain the vertices of a finite simple graph $G$ independently with probability $p$. Its node reliability $R_G(p)$ is the probability that they induce a nonempty connected graph. Brown and Mol [1] proved that $R_G(p)=p$ has an interior solution for every connected graph with at least two cut vertices. They conjectured uniqueness for graphs with at least two cut vertices. We give a connected example on 36 vertices with at least three solutions and show that their number is unbounded.
 
-## A counterexample on 36 vertices
+## A path of cliques
 
-Take ten cliques in a row with the following sizes.
+Replace the vertices of a path by nonempty cliques, called layers. Join all pairs of vertices in consecutive layers and add no other edges. Call a layer occupied if at least one of its vertices survives. The surviving graph is connected and nonempty exactly when the occupied layers form one nonempty interval.
 
-```math
-1,\;1,\;5,\;5,\;5,\;5,\;8,\;4,\;1,\;1.
-```
+Take layer sizes
 
-Join every vertex in each clique to every vertex in the next one. The second and ninth cliques each consist of a cut vertex. The surviving graph is connected and nonempty exactly when the occupied cliques form one nonempty interval.
+$$
+1,\ 1,\ 5,\ 5,\ 5,\ 5,\ 8,\ 4,\ 1,\ 1.
+$$
+
+The second and ninth layers each consist of a cut vertex. To compute reliability, scan the layers from left to right. For prefixes with at most one occupied interval, let $E,A,F$ be the probabilities that the interval is empty, reaches the current layer, or has already ended. Start at $(1,0,0)$. A layer of size $w$ is empty with probability $e=(1-p)^w$, so the update is
+
+$$
+(E,A,F)\longmapsto (Ee,\ (E+A)(1-e),\ (A+F)e).
+$$
+
+An occupied layer after a finished interval would disconnect the graph, so its probability is discarded. At the end $R_G(p)=A+F$. Rational evaluation gives the following signs, with values rounded to six places.
 
 | $p$ | $1/8$ | $1/4$ | $1/3$ | $1/2$ |
 |---|---:|---:|---:|---:|
-| $R_G(p)-p$, rounded | $+0.097511$ | $-0.003132$ | $+0.002013$ | $-0.021785$ |
+| $R_G(p)-p$ | $+0.097511$ | $-0.003132$ | $+0.002013$ | $-0.021785$ |
 
-The signs give three roots in disjoint intervals by continuity. Here is a short way to reproduce the calculation with rational arithmetic. Scan the cliques from left to right. Let $E,A,F$ be the probabilities that the occupied interval is empty, reaches the current clique, or has already ended. Start at $(1,0,0)$. A clique of size $w$ is empty with probability $e=(1-p)^w$. Update the three probabilities by
+Since reliability is a polynomial, each successive pair of arguments brackets a distinct fixed point.
 
-```math
-(E,A,F)\longmapsto\big(Ee,\;(E+A)(1-e),\;(A+F)e\big).
-```
+## Arbitrarily many crossings
 
-At the end $R_G(p)=A+F$. The formal proof evaluates the equivalent sum over the occupied intervals at all four rational points.
+For every nonnegative integer $t$ we construct a connected graph with at least two cut vertices and at least $t$ distinct fixed points in $(0,1)$. The idea is to separate two large layers by two smaller ones. When both large layers are likely to be occupied, connectivity requires two further successes. As $p$ increases, the smaller layers fill in before the next large layer becomes active.
 
-## Arbitrarily many fixed points
+Put $n=3t+4$ and $B=2^n+2$. Start with a layer of size $B^{64\cdot16^t}$. For $j=0,\ldots,t-1$, set $q=16^{t-1-j}$ and append the triple
 
-For every $t$, one connected graph with two cut vertices has at least $t$ distinct fixed points in $(0,1)$. Its cliques form a path. At some values of $p$ the active cliques usually form a single interval. At others, two large active cliques have two very small cliques between them. Both small cliques must be active to connect the large ones.
+$$
+B^{4q},\quad B^{4q},\quad B^{32q}.
+$$
 
-Here is an explicit family. Use $n=3t+4$ layers and set $B=2^n+2$. Start with a clique of size $B^{64\cdot 16^t}$. For $j=0,\ldots,t-1$ let $q=16^{t-1-j}$ and append three cliques of sizes $B^{4q},B^{4q},B^{32q}$. Finish with three singleton layers. Removing the first or second of those last three vertices disconnects the graph.
+Finish with three singleton layers. The first two of these singletons are cut vertices.
 
-At $p=B^{-12q}$, the initial clique and the current large clique each have probability at most $p/B$ of being empty. This follows from $(1-p)^w\le 1/(1+wp)$ for a clique of size $w$. If they are both active, each intermediate clique of size $B^{4q}$ must be active. The probability that both are active is at most $(pB^{4q})^2\le p/B$. Thus each connected occupation pattern has probability at most $p/B$. There are $2^n<B$ patterns, so reliability is strictly below $p$.
+A layer of size $w$ has occupancy probability at most $wp$ by the union bound, and empty probability at most $1/(1+wp)$ since $(1-p)^{-w}\ge1+wp$. Fix a triple.
 
-At $p=B^{-3q}$, prescribe that every layer up to the current large clique is active and that every later layer is empty. Earlier layers have size at least $B^{3q+1}$, and later layers have size at most $B^{3q-1}$. Each prescribed outcome has probability at least $1-1/B\ge 1/2$. The layers are independent. This connected pattern has probability at least $2^{-n}>p$, so reliability is strictly above $p$. The $t$ intervals $(B^{-12q},B^{-3q})$ are disjoint. Continuity gives one fixed point in each.
+**At $p=B^{-12q}$**, the initial layer and the final layer of this triple both have size at least $B^{32q}$. Each has empty probability at most $B^{-20q}\le p/B$. If both are occupied, any connected pattern requires the intervening pair of size-$B^{4q}$ layers to be occupied. By independence this has probability at most $(pB^{4q})^2=B^{-16q}\le p/B$. Thus every connected pattern has probability at most $p/B$. There are at most $2^n<B$ patterns, so $R_G(p)<p$.
 
-## Prior work and verification
+**At $p=B^{-3q}$**, require every layer through this triple to be occupied and all later layers to be empty. The former have size at least $B^{3q+1}$. The latter have size at most $B^{3q-1}$, since the next triple, if present, has largest exponent $32q/16=2q$. Each requirement holds with probability at least $1-1/B\ge1/2$. This one connected pattern therefore gives $R_G(p)\ge 2^{-n}>p$.
 
-Brown and Mol also found graphs without cut vertices that have two interior fixed points. Brown later proved that node reliability can have arbitrarily many intervals of decrease and inflection points. Yu studied intersections of reliability polynomials and tabulated fixed points for two finite graph classes. Searches by title, author, cut vertex and fixed point found no previous counterexample to the uniqueness conjecture or proof of the unbounded fixed-point theorem. [Brown, *Discrete Applied Mathematics* 313 (2022)](https://doi.org/10.1016/j.dam.2022.02.002) · [Yu, *Properties of Node Reliability Polynomials* (2022)](https://repository.tudelft.nl/record/uuid:1e3f4a48-50b5-4e7d-9907-6f052fcc3216)
+The intervals $(B^{-12q},B^{-3q})$ are disjoint because consecutive values of $q$ decrease by a factor of 16. Each contains a fixed point.
 
-Run these commands from the repository root. The theorem `three` gives the three intervals. Theorem `resolution` refutes uniqueness, and `unbounded_fixed_points` gives the family.
+Brown’s earlier unboundedness theorem [2] concerns intervals of decrease and inflection points. Here the signs compare the reliability curve directly with the diagonal. Lean checks the four rational signs by summing over occupied intervals, the cut vertices, and the unbounded family. OpenAI Codex assisted with both constructions and the proofs.
 
-```sh
-# Run at the merge commit for PR #101.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## References
 
-OpenAI Codex found the example and the family and wrote the mathematical and Lean proofs.
+1. J. I. Brown and L. Mol. [The shape of node reliability](https://doi.org/10.1016/j.dam.2017.11.035). *Discrete Applied Mathematics* **238** (2018), 41–55. See the [conjecture after Corollary 4.2](https://arxiv.org/pdf/1703.10573#page=16).
+2. J. Brown. [Maximal intervals of decrease and inflection points for node reliability](https://doi.org/10.1016/j.dam.2022.02.002). *Discrete Applied Mathematics* **313** (2022), 40–44.

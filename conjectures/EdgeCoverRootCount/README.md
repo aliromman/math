@@ -1,42 +1,44 @@
 # Proof of Alikhani’s Conjecture 5 on the minimum degree and the number of distinct edge-cover roots
 
-If every vertex of a finite simple graph has at least $d$ incident edges, its edge-cover polynomial has at least $d$ distinct complex roots. For example, the triangle has minimum degree two and edge-cover polynomial $3x^2+x^3$. Its two roots are $0$ and $-3$.
+An edge cover of a finite simple graph $G$ is a set of edges incident with every vertex. Let
 
-Saeid Alikhani states this bound as Conjecture 5 in *Graphs Whose Certain Polynomials Have Few Distinct Roots* and attributes it to Saieed Akbari and Mohammad Reza Oboudi. The bound converts a local incidence condition into a lower bound on the number of different zeros of a graph polynomial. [Alikhani, Conjecture 5](https://doi.org/10.1155/2013/195818) · [Akbari and Oboudi, *On the edge cover polynomial of a graph*](https://doi.org/10.1016/j.ejc.2012.05.005)
+$$
+P(x)=\sum_{S\ \mathrm{an\ edge\ cover}}x^{|S|}.
+$$
+
+**Theorem.** The number of distinct complex roots of $P$ is at least the minimum degree $\delta(G)$.
+
+This is Conjecture 5 of Alikhani [1], attributed there to Akbari and Oboudi. The triangle gives equality. Its polynomial $3x^2+x^3$ has just the two roots $0$ and $-3$.
 
 ## Proof
 
-Let $m$ be the number of edges and $d$ the minimum degree. The case $d=0$ is immediate. An edge cover is a set of edges that meets every vertex. Write $P(x)$ for the sum of $x^{|S|}$ over all edge covers and $B(x)$ for the same sum over all other edge sets. Then
+Write $d=\delta(G)$ and $m=|E(G)|$. The assertion is vacuous for $d=0$, including the graph with no vertices under the convention $\delta(\varnothing)=0$. Suppose $d>0$.
+
+The highest $d$ coefficients of $P$ agree with those of $(1+x)^m$. Indeed, any set of edges that misses a vertex omits at least $d$ edges. Thus, as in Akbari and Oboudi [2, proof of Theorem 19],
 
 $$
-P(x)+B(x)=(1+x)^m,\qquad \deg B\le m-d.
+P(x)=(1+x)^m-B(x),\qquad \deg B\le m-d,
 $$
 
-Akbari and Oboudi give this identity and degree bound in their proof of Theorem 19. A set counted by $B$ omits all the edges at some vertex. The full edge set is a cover and the empty set is not. Thus $P$ has degree $m$ and $B$ is nonzero.
+where $B$ counts the edge sets that fail to cover the graph. In particular $B(0)=1$ and $\deg P=m$.
 
-Differentiate the identity and form
-
-$$
-Q(x)=(1+x)P'(x)-mP(x)=mB(x)-(1+x)B'(x).
-$$
-
-If $B$ has degree $b<m$, the leading coefficient of $Q$ is $m-b$ times that of $B$. In particular, $Q$ is nonzero and has degree at most $m-d$. Each root of $P$ of multiplicity $r$ contributes at least $r-1$ to the degree of $Q$. If $P$ has $t$ distinct complex roots, then
+To detect repeated roots, apply a first-order differential operator that kills the binomial term. We get
 
 $$
-m-t\le \deg Q\le m-d,
+Q=(1+x)P'-mP=mB-(1+x)B'.
 $$
 
-which proves $t\ge d$.
+If $B$ has degree $b$, the leading coefficient of $Q$ is $m-b$ times that of $B$. Thus $Q\ne0$ and $\deg Q=b$. On the other hand, a root of $P$ of multiplicity $r$ is a root of $Q$ of multiplicity at least $r-1$ when $r>1$. If $P$ has $t$ distinct roots, the sum of these lower bounds is $m-t$. Hence
 
-## Verification and prior work
+$$
+m-t\le b\le m-d,
+$$
 
-The Lean statement counts all edge covers of a finite simple graph and counts its complex roots without multiplicity. From the repository root, run
+as claimed.
 
-```sh
-lake exe cache get
-python3 scripts/verify.py
-```
+Lean checks the edge-set decomposition and the multiplicity bound over $\mathbb C$. It counts each root once. If an isolated vertex makes $P$ the zero polynomial, the formal root list is empty and the minimum degree is zero. OpenAI Codex assisted with the differential argument and the formal proof.
 
-Searches for the authors, the conjecture, and lower bounds on the number of distinct edge-cover roots found no earlier proof. Akbari and Oboudi used the degree bound to study real roots with multiplicity. The derivative combination above counts distinct complex roots. [Akbari and Oboudi, proof of Theorem 19](https://janos.cs.technion.ac.il/COURSES/236603-11/oboudi.pdf#page=17) Bencs, Csikvári and Regts bounded the locations of all edge-cover roots. OpenAI Codex derived the derivative argument and wrote the Lean proof. [Bencs, Csikvári and Regts](https://doi.org/10.37236/10185)
+## References
 
-Saeid Alikhani, “Graphs Whose Certain Polynomials Have Few Distinct Roots” (2013), article 195818, Conjecture 5, DOI 10.1155/2013/195818. Alikhani attributes it to Saieed Akbari and Mohammad Reza Oboudi, “On the edge cover polynomial of a graph,” DOI 10.1016/j.ejc.2012.05.005. [Publication](https://onlinelibrary.wiley.com/doi/10.1155/2013/195818)
+1. S. Alikhani. [Graphs whose certain polynomials have few distinct roots](https://doi.org/10.1155/2013/195818). *International Scholarly Research Notices* (2013), article 195818, Conjecture 5.
+2. S. Akbari and M. R. Oboudi. [On the edge cover polynomial of a graph](https://doi.org/10.1016/j.ejc.2012.05.005). *European Journal of Combinatorics* **34** (2013), 297–321.

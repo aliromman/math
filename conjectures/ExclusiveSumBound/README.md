@@ -1,36 +1,44 @@
 # Solution to Haslegrave’s Question 3 on exclusive sum numbers and bounded sum index
 
-A graph that can be labelled with only $s$ distinct edge sums can be recognized using at most
+An injective integer labelling of a graph may give an edge and a nonedge the same sum. We show how to distinguish them by appending one ternary digit for each edge sum. This gives an explicit upper bound for the exclusive sum number and answers Haslegrave’s Question 3 in the negative.
 
-```math
-s\,3^{s-1}
-```
+## Two kinds of sum labelling
 
-allowed sums. Thus the exclusive sum number stays bounded whenever the sum index stays bounded. This answers John Haslegrave’s Question 3 in the negative. [*Sum Index, Difference Index and Exclusive Sum Number of Graphs*, Graphs and Combinatorics 39 (2023), Proposition 1 and Question 3](https://doi.org/10.1007/s00373-023-02624-0)
+The **sum index** of a finite simple graph $G$ is the minimum number of distinct sums $f(x)+f(y)$ on edges $xy$, over all injective maps $f:V(G)\to\mathbb Z$. In the characterization of Haslegrave [1, Proposition 1], the **exclusive sum number** is the least size of a set $T$ of positive integers for which an injective positive integer labelling $g$ satisfies
 
-Both parameters use distinct integer labels on the vertices. An ordinary sum labelling counts the different sums on edges. A nonedge can have one of those same sums. An exclusive labelling uses positive vertex labels and a set of positive integers $T$ such that, for distinct vertices $x,y$, their label sum belongs to $T$ exactly when $xy$ is an edge. By Haslegrave’s Proposition 1 the least possible $|T|$ is the exclusive sum number.
+$$
+xy\in E(G)\quad\Longleftrightarrow\quad g(x)+g(y)\in T
+$$
+
+for every pair of distinct vertices.
+
+**Theorem.** A graph of sum index $s\ge1$ has exclusive sum number at most $s\,3^{s-1}$. For $s=0$ the exclusive sum number is zero. In particular, bounded sum index forces bounded exclusive sum number.
 
 ## Proof
 
-Choose an optimal ordinary labelling and list its $s$ edge sums. Give each vertex a second label with $s$ ternary digits. Digit $i$ is one if the vertex has a neighbor with which it makes edge sum $i$, and zero otherwise.
+An edgeless graph admits $T=\varnothing$. Otherwise choose an optimal labelling $f$ and translate all its labels by the same integer to make them positive. This shifts all edge sums by the same amount. List the resulting sums as $a_0,\ldots,a_{s-1}$.
 
-Translate the old labels until all are positive. Append the ternary digits on the right. When two new labels are added, their lower $s$ digits add without a carry. The remaining part therefore records the sum of the old labels.
+For a fixed sum $a_i$, each vertex has at most one possible partner because the partner’s label is determined. It therefore suffices to remember whether that partner is a neighbor. Put $\epsilon_i(x)=1$ if $x$ is incident to an edge of sum $a_i$, and zero otherwise. Define
 
-Suppose vertices $x,y$ have the $`i`$th old edge sum. Their new sum is allowed exactly when the $`i`$th ternary digit is two. Indeed, if the digit is two, $x$ has some neighbor $z$ making the same old sum. Cancelling the label of $x$ shows that $z$ and $y$ had the same old label. Injectivity gives $z=y$. Conversely, the two endpoints of every edge both have digit one in that edge’s coordinate.
+$$
+g(x)=3^s f(x)+\sum_{i=0}^{s-1}\epsilon_i(x)3^i.
+$$
 
-For a fixed old edge sum, one digit is fixed at two and each of the other $s-1$ digits has three possibilities. The $s$ possible old edge sums give the claimed bound. For an edgeless graph the allowed set is empty.
+Division by $3^s$ recovers $f(x)$ as the quotient, so $g$ is injective. The digits of two such remainders add without carries, even into the quotient.
 
-## Verification and attribution
+For each $i$ put into $T$ all numbers
 
-From the repository root, run
+$$
+3^s a_i+\sum_{j=0}^{s-1}d_j3^j,\qquad
+d_j\in\lbrace0,1,2\rbrace,\quad d_i=2.
+$$
 
-```sh
-# Run at the merge commit for PR #56.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Every edge of old sum $a_i$ has digit one at position $i$ at both ends, so its new sum belongs to $T$. Conversely, membership in the block for $a_i$ implies $f(x)+f(y)=a_i$ and $\epsilon_i(x)=1$. Thus $x$ has a neighbor $z$ with $f(x)+f(z)=a_i$. Cancellation gives $f(y)=f(z)$, so $y=z$ and $xy$ is an edge.
 
-`Statement.lean` defines the two parameters and the original boundedness question. `Ternary.lean` checks that the lower digits add without a carry and retain their individual values. `Solution.lean` constructs the labels for every finite simple graph and checks both implications in the adjacency rule.
+Each of the $s$ blocks has one prescribed digit and $s-1$ free digits. This gives the claimed bound.
 
-OpenAI Codex devised the incidence encoding and formalized it. A search of work on exclusive sum labellings, including subsequent papers on the sum and difference indices, found no earlier bound in terms of the sum index alone.
+Lean verifies the ternary arithmetic, both directions of the adjacency criterion and the uniform bound over finite simple graphs. OpenAI Codex assisted with the encoding and formal proof.
 
-John Haslegrave, Sum Index, Difference Index and Exclusive Sum Number of Graphs, Question 3 in the journal article, Question 5.4 in arXiv:2104.06959. [Publication](https://link.springer.com/article/10.1007/s00373-023-02624-0)
+## Reference
+
+1. J. Haslegrave. [Sum index, difference index and exclusive sum number of graphs](https://doi.org/10.1007/s00373-023-02624-0). *Graphs and Combinatorics* **39** (2023), article 32, Proposition 1 and Question 3. See also [preprint, Question 5.4](https://arxiv.org/abs/2104.06959).

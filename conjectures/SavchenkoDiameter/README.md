@@ -1,33 +1,47 @@
 # Disproof of Savchenko’s conjecture on minimum cycle counts in tournaments of bounded diameter
 
-Two tournaments on 22 vertices have diameter eight. Savchenko’s proposed minimizer has **68 directed four-cycles**. Moving one vertex from an end block to the middle gives **67**. A second example on 18 vertices reduces the number of five-cycles from 44 to 42.
+A single vertex moved from the end of a tournament to its middle reduces the number of directed four-cycles from 68 to 67 without changing the diameter. A second example reduces the five-cycle count from 44 to 42. These examples refute the proposed lower bound in Savchenko’s Conjecture 1 [2].
 
-In 2012, Sergey Savchenko conjectured that a single tournament $T_{d,n}$ minimizes the number of directed cycles of every length among all strongly connected tournaments on $n$ vertices with diameter at most $d$. The conjecture holds when $d=n-1,n-2,n-3$. His later paper states the full inequality and an equality condition as Conjecture 1. [Original paper, *Journal of Graph Theory* 70 (2012), 361–383](https://doi.org/10.1002/jgt.20615) · [Conjecture 1, pp. 2–3](https://arxiv.org/pdf/2311.13377#page=3)
+## The proposed minimizer
 
-## The counterexample
+For $n\ge4$ and $3\le d<n$, arrange $d+1$ nonempty blocks in a line. Orient each block transitively. Every block beats its immediate successor, and between blocks farther apart every arc points toward the earlier block. In Savchenko’s $T_{d,n}$ the interior blocks are singletons, and the end sizes are the floor and ceiling of $(n-d+1)/2$.
 
-Line up nine blocks. Every block beats the next block. Between blocks farther apart, all arcs point back toward the earlier block. Inside each block, an earlier vertex beats each later vertex.
+Savchenko [1, 2] conjectured that among tournaments on $n$ vertices with all directed distances at most $d$, this model minimizes the number of simple directed $k$-cycles for each $3\le k\le n$. We count cycles up to rotation.
 
-| Tournament | Block sizes from left to right | Four-cycles |
-| --- | --- | ---: |
-| $T_{8,22}$ | 7, 1, 1, 1, 1, 1, 1, 1, 8 | 68 |
-| Competitor | 7, 1, 1, 1, 2, 1, 1, 1, 7 | 67 |
+The following table specifies only the first, middle and last sizes. All other blocks have one vertex.
 
-Going from the first block to the last takes eight arcs. Every other ordered pair is reachable within eight arcs. In particular, two vertices in the same block can travel in either direction through a directed triangle of blocks.
+| $(n,d)$ | Length | Model sizes | Count | Competing sizes | Count |
+|---|---:|---|---:|---|---:|
+| $(22,8)$ | $4$ | $(7,1,8)$ | $68$ | $(7,2,7)$ | $67$ |
+| $(18,10)$ | $5$ | $(4,1,5)$ | $44$ | $(4,2,4)$ | $42$ |
 
-Each four-cycle passes through either four consecutive blocks or three consecutive blocks with two vertices in one of them. For four blocks, choose one vertex in each. For three, choose the pair in its required internal order and one vertex in each other block. These cases exhaust the cycles because a step forward advances at most one block, and two separated visits to the same block would require two directed circuits of blocks, each of length at least three.
+Each diameter is exactly $d$. Going forward from the first block to the last requires $d$ arcs and takes exactly that many. A backward step between adjacent blocks can be made in two arcs around a triangle of three consecutive blocks. Larger backward steps are direct. Within a block one can use a triangle of blocks to reach any other vertex in three arcs.
 
-Start with one vertex per block. There are six four-cycles, one for each run of four consecutive blocks. Enlarging an end block to size $t$ adds $\binom{t}{2}+t-1$ cycles. Enlarging the middle block to size $t$ adds $3\binom{t}{2}+4(t-1)$. No run of four blocks includes two of the three enlarged blocks. Shrinking the last block from eight vertices to seven therefore removes eight cycles, while doubling the middle block adds seven.
+## Counting short cycles
 
-The five-cycle example uses eleven blocks. The proposed model has end sizes 4 and 5. The competitor has end sizes 4 and 4 and doubles the middle block. The distance from end to end is ten. In the proposed model each five-cycle passes through three, four or five consecutive blocks. Shrinking the last block removes $1+4+\binom{4}{2}=11$ cycles. Doubling the middle block adds $5+4=9$.
+Contract each consecutive run of a cycle within one block. The resulting closed walk on blocks has length at least three, since internal orders are transitive and opposite arcs are impossible. If a block occurred twice, splitting the walk there would give two closed walks of length at least three each. Thus for lengths four and five the blocks are distinct after contraction. Starting with the least block, the walk must advance one block at a time until it returns, since every other backward step would revisit a block. Within each run the selected vertices have a unique increasing order.
 
-## Verification and attribution
+No run of $k$ consecutive blocks in the table contains two of the three designated blocks. Their effects can therefore be added separately. With all blocks singletons the count is $d+2-k$.
 
-The proof enumerates each directed cycle once, starting at its least vertex. It also computes the vertices reachable from each starting point to check the diameter exactly in both counterexamples. Searches for the original article, the later paper and results on the minimum number of short cycles at fixed diameter located the known special cases and no earlier counterexample. OpenAI Codex found the examples and formalized the disproof.
+For $k=4$ an end block of size $t$ contributes an increase of
 
-```sh
-# Run at the merge commit for PR #91.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+$$
+(t-1)+\binom t2.
+$$
 
-`Statement.lean` defines the proposed extremal tournament and the full conjecture. `Solution.lean` proves `resolution` and verifies both examples.
+The terms count extra choices on four and three consecutive blocks. The model thus has $6+27+35=68$ cycles. Shrinking the last block to seven removes eight. Doubling the middle block adds four choices on four blocks and three on three blocks, giving 67.
+
+For $k=5$ the increase at one end is
+
+$$
+(t-1)+\binom t2+\binom t3.
+$$
+
+The model has $7+13+24=44$ cycles. Shrinking the last block removes eleven. Doubling the middle block adds five choices on five blocks and four on four blocks, giving 42.
+
+Lean counts cycles independently by fixing the least vertex first and extending through unused vertices. It verifies all four counts and both competitors’ exact diameters. These examples refute the inequality itself and do not address the separate equality condition in its restricted range. OpenAI Codex assisted with the examples and formal proof.
+
+## References
+
+1. S. V. Savchenko. [Non-critical vertices and long circuits in strong tournaments of order n and diameter d](https://doi.org/10.1002/jgt.20615). *Journal of Graph Theory* **70** (2012), 361–383.
+2. S. V. Savchenko. [Moon-type theorems on circuits in strongly connected tournaments of order N and diameter D](https://arxiv.org/pdf/2311.13377#page=3). arXiv:2311.13377 (2023), Conjecture 1, pp. 2–3.
