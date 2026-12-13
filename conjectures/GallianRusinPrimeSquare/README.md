@@ -1,49 +1,60 @@
-# Proof of Gallian and Rusin’s conjecture on the number of solution dice with p²q sides
+# Proof of Gallian and Rusin’s conjecture on solution dice with p²q faces
 
-For any two distinct primes $p,q$, **exactly 22** labelings of a $p^2q$-sided die can appear in a game with the sum frequencies of ordinary dice. Every one occurs in a game of three dice. Thus 12-sided dice and 18-sided dice, for example, have the same count despite their different face counts.
+**Abstract.** For distinct primes $p,q$ exactly 22 dice with $p^2q$ faces can occur in games with the ordinary sum distribution. Each occurs in a game of three. The count is uniform in the primes because nonnegativity imposes two simple inequalities on the cyclotomic exponents.
 
-Gallian and Rusin allow any finite number of dice greater than one. Labels are positive integers and can repeat. Labelings that differ only in the order of the faces count once. The authors exhibited 22 labelings and conjectured these were all. Chao, Gabel, Larson, and Nasr later classified the eight games with two dice. [Gallian and Rusin, pp. 245 and 259](https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/nonstandarddice.pdf#page=15) · [Chao et al., Theorem 4.6](https://arxiv.org/html/2408.10331v1#S4.Thmtheorem4)
+Gallian and Rusin [1, p. 259] constructed 22 dice and asked whether their list was complete. Chao and coauthors classified the two-dice case [2, Theorem 4.6 of the preprint]. We allow any number $n\ge2$ of independent dice with equally likely faces, positive integer labels and repetitions. Two dice are identical if their label multisets agree.
 
-## Which dice work?
+## Classification
 
-Write $A_r=1+x+\cdots+x^{r-1}$ and let $\Phi_j$ be the $`j`$th cyclotomic polynomial. Encode a die by $P(x)$, with the coefficient of $x^k$ equal to the number of faces labeled $k+1$. The 22 polynomials are
+Write $\Phi_r$ for the $r$-th cyclotomic polynomial and $A_r=1+x+\cdots+x^{r-1}$. Encode each face labeled $i+1$ by a term $x^i$. A die is a *solution die* if its polynomial occurs in a product of $n$ dice equal to $A_{p^2q}^n$. This equality counts each possible sum with its multiplicity.
+
+**Theorem.** The solution dice are precisely the products
 
 $$
-P=A_q A_p^a A_p(x^p)^b\Phi_{pq}^c\Phi_{p^2q}^d,\qquad
-a+b=2,\quad c\le a+1,\quad d\le b+\boldsymbol{1}_{c>0},
+P=A_q A_p^a A_p(x^p)^b C^c D^d,\qquad C=\Phi_{pq},\quad D=\Phi_{p^2q},
 $$
 
-where all exponents are nonnegative integers. The choices $a=0,1,2$ give 7, 8, and 7 polynomials. For example, $a=2$ and $b=c=d=0$ gives the labels $1+i+j+k$ with $0\le i,j<p$ and $0\le k<q$.
+where the exponents are nonnegative integers satisfying
 
-In an $n$-dice game the polynomials multiply to $A_{p^2q}^n$. Unique factorization gives just five possible factors. Evaluation at 1 gives the displayed powers of the three prime-power factors. The factors $\Phi_{pq}$ and $\Phi_{p^2q}$ both take the value 1 there. The coefficient of $x$ is $a+1-c$, which gives the first inequality.
+$$
+a+b=2,\qquad c\le a+1,\qquad d\le b+\mathbf 1_{c>0}.
+$$
 
-## Why the last exponent is bounded
+Indeed, the five factors displayed are precisely the cyclotomic factors $\Phi_r$ for $r>1$ dividing $p^2q$. They are irreducible and their product is $A_{p^2q}$. In a game the positive integer leading coefficients multiply to one, so each die is monic. The first three factors take values $q,p,p$ at one. Thus $C(1)=D(1)=1$, since they are positive integers whose product is one. Evaluating a die at one now forces $A_q$ to occur once and $a+b=2$. The identities $A_p C=A_p(x^q)$ and $D=C(x^p)$ show that the linear coefficient of $P$ is $1+a-c$, giving the bound on $c$.
 
-Put $D=\Phi_{p^2q}$. The identity $A_p(x^p)D=A_p(x^{pq})$ lets us remove one copy of $D$ from $P$ by multiplying by $A_p(x^p)$, as far as coefficients below degree $pq$ are concerned. This preserves their nonnegativity. It therefore suffices to rule out the *first* excess exponent.
+## Detecting an excess power of D
 
-When $c>0$, write $u=c-1$, $t=a-u$, and $B=A_p^t A_p(x^q)^u$. At $d=b+2$, the coefficients below $\min(p^2,pq)$ equal those of $(1-x^p)B$. To see this, use $A_q\Phi_{pq}=A_q(x^p)$, $A_q(x^p)D=A_q(x^{p^2})$, and $(1-x^{p^2})D=(1-x^p)A_p(x^{pq})$.
+Since $A_p(x^p)D=A_p(x^{pq})$, multiplying a product containing $D$ by $A_p(x^p)$ removes one $D$ in degrees below $pq$. This operation preserves nonnegativity. Thus to exclude all excessive $d$ it suffices to find a negative coefficient below $pq$ at the first forbidden value.
 
-Since $t+u\le2$, there are only six forms of $B$. For $1,A_p,A_p(x^q),A_p(x^q)^2$, the difference is negative at degree $p$. For $A_p^2$, it is negative at $2p-1$. For the mixed product $A_p A_p(x^q)$ set $h=\lfloor p/q\rfloor$. The coefficients at $qh$ and $p+qh$ are $h+1$ and $h$. Their difference is $-1$, at degree $p+qh<2p$.
+**Case 1.** Suppose $c>0$ and $d=b+2$. Put $u=c-1$, $t=a-u$ and $B=A_p^t A_p(x^q)^u$. Pair $u$ copies of $C$ with $A_p$ and the last with $A_q$, using $A_p C=A_p(x^q)$ and $A_q C=A_q(x^p)$. Pair $b$ copies of $D$ with $A_p(x^p)$ and one with $A_q(x^p)$ to give $A_q(x^{p^2})$ from the latter pair. Since $(1-x^{p^2})D=(1-x^p)A_p(x^{pq})$, below degree $\min(p^2,pq)$ the product agrees with
 
-When $c=0$, set $s=p^2$, $U=A_p^{a+1}$, and $N=(a+1)(p-1)$. At $d=b+1$ there is an exact identity
+$$
+(1-x^p)B.
+$$
+
+There are six possibilities since $t+u\le2$. For $B=1,A_p,A_p(x^q),A_p(x^q)^2$ the coefficient at $p$ is negative. For $A_p^2$ use degree $2p-1$. For $B=A_p A_p(x^q)$ write $h=\lfloor p/q\rfloor$. Counting representations as $i+qj$ with $0\le i,j<p$ gives $h+1$ at $qh$ and $h$ at $p+qh$. The difference is $-1$ at $p+qh<2p$.
+
+**Case 2.** Suppose $c=0$ and $d=b+1$. Set $s=p^2$, $U=A_p^{a+1}$ and $N=(a+1)(p-1)$. Cancelling geometric sums gives
 
 $$
 (1-x^s)P=(1-x^q)U A_p(x^{pq})^{b+1}.
 $$
 
-The support of $U$ is the entire interval $[0,N]$ and $N<s$. Extend its coefficients periodically by $v_i=[x^{i\bmod s}]U$. For $q\le i<pq$, the identity gives $[x^i]P=v_i-v_{i-q}$. Write $r=q\bmod s>0$. If $N+1<s$ and $N+1<pq$, choose $j=\max(0,N+1-r)$. Then $v_j>0$, $v_{q+j}=0$, and $q+j<pq$. This gives a negative coefficient.
+The support of $U$ is $[0,N]$ with $N<s$. Let $v_i$ be its coefficient at degree $i\bmod s$. Dividing by $1-x^s$ gives the coefficient $v_{q+j}-v_j$ at every degree $q+j<pq$ for $j\ge0$.
 
-These two inequalities hold except possibly when $a=2$ and one prime is 2. If $p=2$, the period is $(1,3,3,1)$. Choose $j=2$ for $q\equiv1\pmod4$, or $j=1$ for $q\equiv3\pmod4$. If $q=2$, the coefficient at $2p-1$ is $`[x^{2p-1}](1-x^2)A_p^3=2-2p<0`$.
+Suppose $N+1<\min(s,pq)$. Take $r=q\bmod s>0$ and $j=\max(0,N+1-r)$. Then $j\le N$ and $N+1\le r+j<s$, so the difference is negative. If $q<s$, then $q+j=\max(q,N+1)<pq$. Otherwise $j<s\le q$, which also suffices.
 
-Conversely, every allowed product splits into three geometric sums. Pair $\Phi_{pq}$ with $A_p$ or $A_q$, and pair $D$ with $A_p(x^p)$ or $A_q(x^p)$. These pairings give nonnegative coefficients and $p^2q$ faces. For each allowed exponent tuple, two more allowed tuples bring every exponent total to 3. The three polynomials therefore multiply to $A_{p^2q}^3$. Lean verifies these 22 finite choices and proves the products are distinct.
+If $a\le1$ then $N+1\le2p-1<\min(s,pq)$. If both primes are odd then $N+1\le3p-2<\min(s,pq)$. Thus only $a=2$ with one prime equal to two remains. For $p=2$ the period is $(1,3,3,1)$. Take $j=2$ when $q\equiv1\pmod4$ and $j=1$ otherwise. For $q=2$ the coefficient at $2p-1$ in $(1-x^2)A_p^3$ is $2-2p$, as follows by expanding $(1+x)(1-x^p)^3/(1-x)^2$.
 
-## Verification
+## Realizing the list
 
-From the repository root, run
+For $c>0$ use the first pairing above. There are now $b$ factors $A_p(x^p)$ and one $A_q(x^p)$ available to absorb copies of $D$. For $c=0$ the $b$ factors suffice. In either case we obtain three geometric sums, hence nonnegative coefficients summing to $p^2q$.
 
-```sh
-# Run at the merge commit for PR #65.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+The inequalities give $7,8,7$ choices for $a=0,1,2$ respectively. To check completion, list the triples $(a,c,d)$ by taking $c=0,\ldots,a+1$ and $d=0,\ldots,2-a+\mathbf1_{c>0}$. For each listed triple $v$, run through this same list for $w$ and test membership of $(3,3,3)-v-w$. The numbers admitting a match are again $7,8,7$. The three $b$ exponents then also sum to three, as required. This realizes every product in a game of three. Unique factorization separates all 22 products.
 
-`Statement.lean` states the original conjecture using the shared [dice model](../GallianRusin/Die.lean). The axiom checks in `Solution.lean` cover the classification, the three-dice realization, and the exact count. Searches for the conjecture, polynomial dice, nonstandard number generators, and subsequent work on dice relabeling found the two-dice result above and no earlier proof for games of arbitrary size. AI developed the proof and Lean formalization. Gallian and Rusin introduced the cyclotomic representation and the lower bound of 22.
+**Formal verification.** Lean proves the coefficient obstructions for all distinct primes, checks the companion triples and establishes the classification, three-dice realization and count. Discovered using GPT-6.2 Astra.
+
+## References
+
+1. J. A. Gallian and D. J. Rusin. [Cyclotomic polynomials and nonstandard dice](https://doi.org/10.1016/0012-365X(79)90161-4). *Discrete Mathematics* **27** (1979), 245–259.
+2. Y. Chao, J. Gabel, C. Larson and G. D. Nasr. [Revisiting dice relabeling using cyclotomic polynomials](https://doi.org/10.54550/ECA2025V5S2R9). *Enumerative Combinatorics and Applications* **5** (2025), S2R9. [Preprint](https://arxiv.org/abs/2408.10331).
