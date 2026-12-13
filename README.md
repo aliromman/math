@@ -51,13 +51,13 @@ The 105 merged results include 103 with Lean proofs and 2 partial investigations
 
 | Title | PR | Status |
 | --- | --- | --- |
-| [Solution to Beideman, Bowen and Müyesser’s Question 3 for finite-depth impartial games](conjectures/SelectiveCompound/README.md) | [#50](https://github.com/aliromman/math/pull/50) | Answered |
+| [Solution to Beideman, Bowen and Müyesser’s Question 3 on selective compounds](conjectures/SelectiveCompound/README.md) | [#50](https://github.com/aliromman/math/pull/50) | Answered |
 | [Solution to Bellec and Fritz’s attainment question for the Beat the Average game](conjectures/BellecFritzDice/README.md) | [#90](https://github.com/aliromman/math/pull/90) | Answered |
-| [Proof of Conjecture 1.11 of Garcia-Fernandezsesma and coauthors on the mean length of the accelerated Zeckendorf game](conjectures/AcceleratedZeckendorf/README.md) | [#92](https://github.com/aliromman/math/pull/92) | Proved |
+| [Proof of Conjecture 1.11 on the mean length of the accelerated Zeckendorf game](conjectures/AcceleratedZeckendorf/README.md) | [#92](https://github.com/aliromman/math/pull/92) | Proved |
 | [Disproof of Drexel, Peng and Richey’s Conjecture 1 on bias monotonicity in Penney’s ante](conjectures/PenneyBias/README.md) | [#74](https://github.com/aliromman/math/pull/74) | Disproved |
 | [Proof of Gallian and Rusin’s conjecture on the maximum game-size of 30-sided dice](conjectures/GallianRusinGame/README.md) | [#63](https://github.com/aliromman/math/pull/63) | Proved |
-| [Proof of Gallian and Rusin’s conjecture on the number of 105-sided solution dice](conjectures/GallianRusinDice/README.md) | [#62](https://github.com/aliromman/math/pull/62) | Proved |
-| [Proof of Gallian and Rusin’s conjecture on the number of solution dice with p²q sides](conjectures/GallianRusinPrimeSquare/README.md) | [#65](https://github.com/aliromman/math/pull/65) | Proved |
+| [Proof of Gallian and Rusin’s conjecture on 105-sided solution dice](conjectures/GallianRusinDice/README.md) | [#62](https://github.com/aliromman/math/pull/62) | Proved |
+| [Proof of Gallian and Rusin’s conjecture on solution dice with p²q faces](conjectures/GallianRusinPrimeSquare/README.md) | [#65](https://github.com/aliromman/math/pull/65) | Proved |
 | [Disproof of Hur and Kim’s fair dice conjecture (Conjecture 1)](conjectures/HurKimFairDice/README.md) | [#32](https://github.com/aliromman/math/pull/32) | Disproved |
 
 ### Euclidean and discrete geometry
@@ -110,7 +110,7 @@ The 105 merged results include 103 with Lean proofs and 2 partial investigations
 | [Disproof of Elizalde et al.’s Conjecture 5.4(b) on order-ideal sizes under fence rowmotion](conjectures/FenceRowmotion/README.md) | [#51](https://github.com/aliromman/math/pull/51) | Disproved |
 | [Solution to Faustini and Vargas’s Problem 6.7 on flag vectors of connected split matroids](conjectures/SplitMatroidFlags/README.md) | [#40](https://github.com/aliromman/math/pull/40) | Answered |
 | [Solution to Ferroni and Schröter’s Problem 3.5 on the initial entries of matroid base polytope f-vectors](conjectures/FerroniFacePrefix/README.md) | [#30](https://github.com/aliromman/math/pull/30) | Answered |
-| [Solution to the generalized-permutohedron part of Defant’s Question 6.1 on real-rooted Narayana sums](conjectures/DefantNarayana/README.md) | [#22](https://github.com/aliromman/math/pull/22) | Answered |
+| [Disproof of real-rootedness for Narayana sums of generalized permutohedra in Defant’s Question 6.1](conjectures/DefantNarayana/README.md) | [#22](https://github.com/aliromman/math/pull/22) | Answered |
 | [Proof of Kölbl’s Conjecture 3 on canonical-line Ehrhart roots of reflexive polytopes with unimodal numerators](conjectures/KolblSimplexRoots/README.md) | [#21](https://github.com/aliromman/math/pull/21) | Proved |
 | [Formalization of Mantra Patel’s 13-gon counterexample to Lundström and Saud Maia Leite’s Question 6.4](conjectures/PolygonEhrhart/README.md) | [#93](https://github.com/aliromman/math/pull/93) | Formalization |
 | [Disproof of Olarte, Santos, Spreer and Stump’s Conjecture 3.5 on dual pairs in flag complexes](conjectures/OlarteSantosSpreerStump/README.md) | [#114](https://github.com/aliromman/math/pull/114) | Disproved |
@@ -119,10 +119,10 @@ The 105 merged results include 103 with Lean proofs and 2 partial investigations
 
 | Title | PR | Status |
 | --- | --- | --- |
-| [Disproof of Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.2](conjectures/BekkOrder/README.md) | [#96](https://github.com/aliromman/math/pull/96) | Disproved |
-| [Disproof of Campbell’s coupon-collection conjecture in “Games of chance with multiple objectives”](conjectures/CampbellCoupons/README.md) | [#82](https://github.com/aliromman/math/pull/82) | Disproved |
-| [Proof of a corrected form of Aldous and Fill’s Example 7.22](conjectures/AldousFillAdjacent/README.md) | [#102](https://github.com/aliromman/math/pull/102) | Correction |
-| [Proof of the stationary upper-tail exponent for Matrix event-graph width](conjectures/MatrixWidth/README.md) | [#99](https://github.com/aliromman/math/pull/99) | Proved |
+| [Disproof of Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.2 on optimal bases for k-wise independent bits](conjectures/BekkOrder/README.md) | [#96](https://github.com/aliromman/math/pull/96) | Disproved |
+| [Disproof of Campbell’s coupon-collection conjecture](conjectures/CampbellCoupons/README.md) | [#82](https://github.com/aliromman/math/pull/82) | Disproved |
+| [Proof of a corrected form of Aldous and Fill’s Example 7.22 on cyclic adjacent transpositions](conjectures/AldousFillAdjacent/README.md) | [#102](https://github.com/aliromman/math/pull/102) | Correction |
+| [Proof of positive recurrence and the stationary tail exponent for Matrix event-graph width](conjectures/MatrixWidth/README.md) | [#99](https://github.com/aliromman/math/pull/99) | Proved |
 | [Proof of Khovanova and Wang’s Conjecture 7.1 on uniform final shadows in two-sided chip dispersion](conjectures/ChipShadow/README.md) | [#100](https://github.com/aliromman/math/pull/100) | Proved |
 | [Proof of the Nagaev–Chebotarev conjecture on the exact binomial–Poisson distance at mean one](conjectures/PoissonApproximation/README.md) | [#79](https://github.com/aliromman/math/pull/79) | Proved |
 | [Disproof of Weinberger and Shayevitz’s Conjecture 1 on greedy dictatorship for the binary erasure channel](conjectures/WeinbergerShayevitz/README.md) | [#98](https://github.com/aliromman/math/pull/98) | Disproved |
@@ -166,7 +166,7 @@ The 105 merged results include 103 with Lean proofs and 2 partial investigations
 | [Disproof of Fang’s Conjecture 5.7 on the length of a most frequent subsequence](conjectures/FangSubwordLength/README.md) | [#42](https://github.com/aliromman/math/pull/42) | Disproved |
 | [Disproof of the finite layered-maximizer assertion in Burstein, Hästö and Mansour’s Conjecture 2.8](conjectures/LayeredWordPacking/README.md) | [#17](https://github.com/aliromman/math/pull/17) | Disproved |
 | [Disproof of Hwang’s conjecture on adding cells to a triangular permutation board](conjectures/HwangPermanent/README.md) | [#44](https://github.com/aliromman/math/pull/44) | Disproved |
-| [Proof of an infinite four-letter family for Brauner et al.’s Conjecture 4.1](conjectures/BraunerBalancedWords/README.md) | [#49](https://github.com/aliromman/math/pull/49) | Extension |
+| [Four-letter counterexamples to Brauner et al.’s Conjecture 4.1 on balanced words](conjectures/BraunerBalancedWords/README.md) | [#49](https://github.com/aliromman/math/pull/49) | Extension |
 | [Solution to Larson’s Question 2 on optimal power maps of symmetric groups](conjectures/LarsonPowerMap/README.md) | [#45](https://github.com/aliromman/math/pull/45) | Answered |
 | [Disproof of Presutti and Stromquist’s Conjecture 10.1 on the proposed packing-density optimizer for 2413](conjectures/PresuttiStromquist/README.md) | [#84](https://github.com/aliromman/math/pull/84) | Disproved |
 

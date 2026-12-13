@@ -1,43 +1,54 @@
-# Disproof of Campbell’s coupon-collection conjecture in “Games of chance with multiple objectives”
+# Disproof of Campbell’s coupon-collection conjecture
 
-In four independent draws, **two copies of each of two types** have probability $3/8$. **One copy of each of three types** has probability $4/9$. Both games use equally likely types. Campbell conjectured that the first probability was at least the second.
+**Abstract.** In four draws, collecting two copies of both types is less likely than collecting one copy of all three types. This disproves Campbell’s conjecture. The ratio against the proposed ordering grows like $\sqrt{ek/(2\pi)}$ along a family of examples. For fixed goals with at least two types and two copies, the proposed ordering eventually holds strictly.
 
-Let $P(m,k;T)$ be the probability of collecting at least $m$ copies of each of $k$ types in $T$ draws. Campbell proposed that $P(m,k;T)\ge P(m-1,k+1;T)$ whenever $m\ge k-1$, with $T\ge km$. This compares two ways of changing the collection goal. The comparison can fail by an arbitrarily large factor, although it holds for every sufficiently late turn when $m,k\ge2$ are fixed. [Campbell, *Games of chance with multiple objectives*, §6, p. 311 (2007)](https://doi.org/10.1007/s00184-006-0112-5)
+Draw independently and uniformly from $k$ coupon types. Write $P(m,k;T)$ for the probability of at least $m$ copies of every type after $T$ draws. Campbell [1, §6] conjectured that for positive integers $m,k$ with $m\ge k-1$ and $T\ge km$,
 
-## Counting four draws
+$$
+P(m,k;T)\ge P(m-1,k+1;T).
+$$
 
-There are $\binom42=6$ successful words among the $2^4=16$ binary words. For three types, exactly one type occurs twice. Choose that type in three ways and arrange the four coupons in $4!/2!=12$ ways. This gives $36/81=4/9$. At five draws the ordering reverses again: $P(2,2;5)=5/8>50/81=P(1,3;5)$.
+## Four draws and five
 
-## An unbounded reversal
+For $m=k=2$ and $T=4$, success requires two occurrences of each type. There are $\binom42=6$ successful words out of 16. In the three-type game exactly one type must occur twice, giving $3\cdot4!/2!=36$ successful words out of 81. Thus
 
-Take $m=k$ and $T=k^2$. In the first game each type must occur exactly $k$ times. In the second game one of the $k+1$ types occurs $k$ times and each other type occurs $k-1$ times. Multinomial counting gives
+$$
+P(2,2;4)=3/8<4/9=P(1,3;4).
+$$
+
+One more draw reverses the comparison. The binary counts must be two and three, giving $2\binom52=20$ words. Inclusion–exclusion gives $3^5-3\cdot2^5+3=150$ ternary words containing every type. Hence $P(2,2;5)=5/8>50/81=P(1,3;5)$.
+
+## Growing goals
+
+Take $m=k$ and $T=k^2$. The first game requires the unique occupancy profile with every count equal to $k$. The second requires $k-1$ copies of each of $k+1$ types, leaving exactly one extra coupon. Its type can be chosen in $k+1$ ways. Dividing the two multinomial counts and accounting for the different alphabet sizes gives
 
 $$
 \frac{P(k-1,k+1;k^2)}{P(k,k;k^2)}
 =\frac{(k+1)k^k}{k!}\left(\frac{k}{k+1}\right)^{k^2}
-\sim \sqrt{\frac{e k}{2\pi}}.
+\sim\sqrt{\frac{ek}{2\pi}}.
 $$
 
-The asymptotic follows from Stirling’s formula and $k^2\log(1+1/k)=k-1/2+o(1)$.
+Indeed Stirling’s formula gives $k^k/k!\sim e^k/\sqrt{2\pi k}$, while $k^2\log(1+1/k)=k-1/2+o(1)$. The reversal is therefore unbounded.
 
-## Fixed goals at late times
+## Fixed goals
 
-For fixed $k,m\ge2$, the $k$-type game fails only if some type appears fewer than $m$ times. For each type and each count $j<m$, there are $\binom Tj(k-1)^{T-j}$ such words. Summing gives at most $kmT^m(k-1)^T$ failed words for $T\ge1$. The $(k+1)$-type game fails whenever a specified type is missing. Consequently
+Fix any $m,k\ge2$. Failure in the first game requires a type with count $j<m$. For $T\ge1$ a union bound gives at most
+
+$$
+k\sum_{j=0}^{\min(m-1,T)}\binom Tj(k-1)^{T-j}\le kmT^m(k-1)^T
+$$
+
+failed words. In the second game it suffices to miss one specified type, an event of probability $(k/(k+1))^T$. Consequently
 
 $$
 \frac{1-P(m,k;T)}{1-P(m-1,k+1;T)}
-\le kmT^m(1-1/k^2)^T\longrightarrow 0.
+\le kmT^m(1-1/k^2)^T\longrightarrow0.
 $$
 
-Thus $P(m,k;T)>P(m-1,k+1;T)$ for all sufficiently large $T$.
+Thus $P(m,k;T)>P(m-1,k+1;T)$ for all sufficiently large $T$, even without $m\ge k-1$.
 
-## Verification and prior work
+**Formal verification.** Lean counts equiprobable words, verifies both small comparisons, proves the exact ratio and its normalized limit, and establishes eventual strict comparison for each fixed $m,k\ge2$. Discovered using GPT-6.2 Astra.
 
-The Lean statement counts words in the uniform experiment. The proof identifies the number of words with a given vector of occupancies and proves each limit from that model. [Statement](Statement.lean) · [Disproof and axiom checks](Solution.lean) · [Exact ratio and its limit](Asymptotic.lean) · [Late-time comparison](Tails.lean)
+## Reference
 
-Searches for the conjecture, stochastic comparisons between the two collection goals, and publications citing Campbell found no earlier disproof. The classical multiple-collection limit theorems concern the distribution of the completion time. OpenAI Codex developed the counterexample, both extensions, and the Lean formalization. [OpenAlex citation record](https://openalex.org/W1981223868)
-
-~~~sh
-# Run at the merge commit for PR #82.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-~~~
+1. P. J. Campbell. [Games of chance with multiple objectives](https://doi.org/10.1007/s00184-006-0112-5). *Metrika* **66** (2007), 305–313, §6, p. 311.

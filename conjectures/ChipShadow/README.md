@@ -1,18 +1,20 @@
 # Proof of Khovanova and Wang’s Conjecture 7.1 on uniform final shadows in two-sided chip dispersion
 
-Start with $N\ge2$ chips in consecutive rooms of the integer line. Choose an adjacent occupied pair uniformly. Move its left chip to the nearest vacant room on the left and its right chip to the nearest vacant room on the right. Continue until no adjacent pair remains. Exactly one gap then has two empty rooms. Each of its $N-1$ possible positions has probability
+**Abstract.** Start with $N\ge2$ chips in consecutive rooms of the integer line. In the final configuration one gap contains two empty rooms and all other gaps contain one. We prove Khovanova and Wang’s Conjecture 7.1 [1] that the exceptional gap is uniform among its $N-1$ possible positions. The proof uses a rational function whose conditional mean is unchanged by every move.
 
-$$
-\frac1{N-1}.
-$$
+## The process and its terminal states
 
-This proves Conjecture 7.1 of Tanya Khovanova and Rich Wang. They classified the possible final configurations and checked uniformity through $N=13$. The probability of a specific configuration depends on its location. For example, four chips can end in five configurations with probabilities $1/6,1/6,1/3,1/6,1/6$, in order of increasing sum of room numbers. Grouping translations gives three gap positions of probability $1/3$ each. [Khovanova and Wang, “Ending States of a Special Variant of the Chip-Firing Algorithm,” §7.1](https://ecajournal.kms-ks.org/Volume2024/ECA2024_S2A20.pdf#page=11)
+Choose uniformly among adjacent occupied pairs. Move the left chip to the nearest vacancy on the left and the right chip to the nearest vacancy on the right. Continue until no pair remains. A *shadow* records the configuration up to translation. Uniformity concerns shadows, since the probabilities of individual locations can differ.
 
-## Proof
+Order the occupied rooms as $x_0<\cdots<x_{N-1}$ after each move. Put $w_i=x_i-2i$ and translate initially so that the $w_i$ are $N-1,N-2,\ldots,0$. In a maximal consecutive run these numbers descend by one from $H$ to $L$. A cut at an adjacent pair shifts the rooms of the left part one step left and those of the right part one step right, when read in rank order. If the cut separates $p+1$ from $p$, this replaces the two extremes $H,L$ in the multiset by $p,p+1$.
 
-Number the chips from left to right, starting at zero. Write $x_i$ for the room of chip $i$ and put $w_i=x_i-2i$. Translate the starting configuration so that the initial knots $w_i$ are $N-1,N-2,\ldots,0$.
+Thus all $w_i$ stay in $[0,N-1]$. Also $w_j\le w_i+1$ for $i\le j$ persists. Within the run the only increase across ranks is the unit rise at the cut. For comparisons with outside ranks, the new values remain between the old extremes, so the old comparisons with those extremes suffice.
 
-Within any run of consecutive rooms, the knots descend by one at each rank. Suppose their extremes are $H>L$. After a cut, the lower ranks shift one room left and the upper ranks shift one room right. In the multiset of knots, this replaces $L,H$ by $p,p+1$, once for each $p=L,\ldots,H-1$. Consequently the rational function $F_w(z)=\prod_i(z-w_i)^{-1}$ is preserved in conditional expectation. The entire calculation is
+The integer $\sum_i2^i w_i$ strictly increases. The gain at the first rank moving right exceeds all preceding losses. Boundedness therefore gives a common finite stopping time bound. At termination the $w_i$ are nondecreasing and the last cut left a strict rise. They consist of $r$ copies of $h$ followed by $N-r$ copies of $h+1$, where $1\le r<N$. This puts the double gap after the first $r$ chips.
+
+## A conserved rational function in expectation
+
+Set $F_w(z)=\prod_i(z-w_i)^{-1}$. Conditional on choosing a given run, each $p=L,\ldots,H-1$ occurs once among its equally likely cuts. The unchanged factors cancel in the comparison because
 
 $$
 \sum_{p=L}^{H-1}\frac1{(z-p)(z-p-1)}
@@ -20,25 +22,28 @@ $$
 =\frac{H-L}{(z-L)(z-H)}.
 $$
 
-For each $j\ge1$, sum the coefficients of $(z-h)^{-j}$ in the Laurent expansions of $F_w$ at all integer knots $0\le h<N$. Each sum is also preserved in expectation. Initially all poles are simple, and the sum of their residues is zero since $F_w(z)=O(z^{-2})$ at infinity. The entire vector of sums therefore starts at zero.
+Dividing by $H-L$ recovers the old pair of factors. Hence the conditional expectation of the new function equals $F_w$, also after averaging over runs with their actual selection probabilities.
 
-The knots stay in $[0,N-1]$, and $w_j\le w_i+1$ holds whenever $i\le j$. The integer $\sum_i2^i w_i$ strictly increases at each move. The gain at the first rank that shifts right outweighs all preceding losses. Thus every path stops within a common finite time. At that time the knots are nondecreasing, and the last cut left a strict increase. They have the form $h,\ldots,h,h+1,\ldots,h+1$. The break marks the double gap.
+For each $j\ge1$ sum the Laurent coefficients of $(z-h)^{-j}$ over integer poles $h$. These sums are linear and translation invariant. Initially all poles are simple and the residues sum to zero because the function decays as $O(z^{-2})$ at infinity. Thus the whole vector of sums has expectation zero at termination, by iterating to the common time bound and holding after absorption.
 
-Let $V(a,b)$ be the vector of coefficient sums for $a$ copies of $h$ and $b$ copies of $h+1$. Translation does not affect it. Write $e_j$ for the unit vector at pole order $j$. Partial fractions give
+## The only relation among shadows
+
+Let $V(a,b)$ denote this vector for $a$ copies of $h$ and $b$ copies of $h+1$. With $e_j$ the unit vector of pole order $j$, partial fractions give
 
 $$
 V(0,j)=V(j,0)=e_j,\qquad V(a,b)=V(a-1,b)-V(a,b-1)\quad(a,b>0).
 $$
 
-Suppose $\sum_{r=1}^{N-1}p_rV(r,N-r)=0$. The recurrence gives $(p_1-p_{N-1})e_{N-1}$ and a combination on the preceding diagonal, with coefficients $p_{r+1}-p_r$. Vectors on the interior of that diagonal have zero coordinate at order $N-1$. Hence $p_1=p_{N-1}$ and the preceding combination vanishes. Induction from $N=2$ makes the successive differences constant. They sum to zero, so all $p_r$ are equal. Applying this to the terminal probabilities gives $p_r=1/(N-1)$.
+If $\sum_{r=1}^{N-1}p_rV(r,N-r)=0$, the recurrence gives
 
-## Verification and attribution
+$$
+(p_1-p_{N-1})e_{N-1}+\sum_{r=1}^{N-2}(p_{r+1}-p_r)V(r,N-1-r)=0.
+$$
 
-The statement records uniform random choice among all moves. The formal proof also identifies the indexed moves with adjacent occupied rooms, proves termination, and derives the terminal probabilities from the Laurent coefficients. The result concerns the position of the gap up to translation. The paper's recursive-tree conjecture 7.2 concerns the finer distribution of absolute positions.
+All vectors in the sum have pole order at most $N-2$, so $p_1=p_{N-1}$. By induction from the single coefficient at $N=2$, the successive differences are constant. They sum to zero, hence vanish. Taking the $p_r$ to be the terminal probabilities yields $p_r=1/(N-1)$.
 
-```sh
-# Run at the merge commit for PR #100.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+**Formal verification.** Lean identifies cuts with adjacent occupied pairs and proves termination and the Laurent coefficient identities. With $n=N-1$ it verifies that the indicator of each of the $n$ possible final shadows has expectation $1/n$ at all sufficiently late times. Discovered using GPT-6.2 Astra.
 
-Searches by author, title, clusterons, two-sided dispersion, uniform gaps, and splines located no earlier proof of Conjecture 7.1. OpenAI Codex developed the argument and formal proof.
+## Reference
+
+1. T. Khovanova and R. Wang. [Ending states of a special variant of the chip-firing algorithm](https://ecajournal.kms-ks.org/Volume2024/ECA2024_S2A20.pdf). *Enumerative Combinatorics and Applications* **4** (2024), no. 3, S2R20, §7.1, Conjecture 7.1.
