@@ -1,21 +1,21 @@
 # Research ledger
 
-The catalogue contains **104 merged mathematical notes**: **47 proved**, **33 disproved**, **13 answered**, **7 extensions**, **1 formalization**, **1 correction**, and **2 partial**. Of these, 102 contain a Lean proof of the reported result. These are counts of mathematical coverage. The number of worldwide first resolutions remains undetermined. [Result catalogue](../README.md#results) · [Source audit for all 104 notes](audit.md)
+The catalogue contains **105 merged mathematical notes**: **48 proved**, **33 disproved**, **13 answered**, **7 extensions**, **1 formalization**, **1 correction**, and **2 partial**. Of these, 103 contain a Lean proof of the reported result. These are counts of mathematical coverage. The number of worldwide first resolutions remains undetermined. [Result catalogue](../README.md#results) · [Source audit](audit.md)
 
 ## Publication audit
 
 | Status | In the four research registers | Outside the registers | All merged notes |
 | --- | ---: | ---: | ---: |
-| Proved | 44 | 3 | 47 |
+| Proved | 44 | 4 | 48 |
 | Disproved | 31 | 2 | 33 |
 | Answered | 13 | 0 | 13 |
 | Extension | 5 | 2 | 7 |
 | Formalization | 1 | 0 | 1 |
 | Correction | 1 | 0 | 1 |
 | Partial | 0 | 2 | 2 |
-| **Total** | **95** | **9** | **104** |
+| **Total** | **95** | **10** | **105** |
 
-The 13 answers are PRs 12, 22, 24, 30, 40, 45, 47, 50, 53, 56, 71, 81 and 90. PR 93 formalizes the October 13-gon counterexample. PR 102 corrects Aldous and Fill’s Example 7.22. The seven extensions are PRs 16, 36, 48, 49, 75, 83 and 88. PRs 6 and 9 are the partial investigations. PR 76 proves the leaf-extension theorem. PR 99 proves the stationary tail exponent. The nine notes outside the four registers are PRs 1–4, 6, 7, 9, 36 and 48. The [source audit](audit.md) identifies the primary target and finding for each PR. [Partial results and extensions](#partial-results-and-extensions)
+The 13 answers are PRs 12, 22, 24, 30, 40, 45, 47, 50, 53, 56, 71, 81 and 90. PR 93 formalizes the October 13-gon counterexample. PR 102 corrects Aldous and Fill’s Example 7.22. The seven extensions are PRs 16, 36, 48, 49, 75, 83 and 88. PRs 6 and 9 are the partial investigations. PR 76 proves the leaf-extension theorem. PR 99 proves the stationary tail exponent. The ten notes outside the four registers are PRs 1–4, 6, 7, 9, 36, 48 and 120. The [source audit](audit.md) identifies the primary target and finding for each PR. [Partial results and extensions](#partial-results-and-extensions)
 
 The Open Problems Catalog and Mantra Patel had already given the 13-gon answer
 formalized in PR 93. The hexagon of Fleischer and coauthors already refuted
@@ -29,16 +29,11 @@ The five later drafts merged after separate reviews and protected checks on
 successive merge candidates. Their sources, provenance and distinct theorem
 statements remain in their historical PRs. [#114 verification](https://github.com/aliromman/math/actions/runs/46180155240/job/141087669559) · [#115](https://github.com/aliromman/math/actions/runs/46180383128/job/141088369677) · [#116](https://github.com/aliromman/math/actions/runs/46180529531/job/141088826340) · [#117](https://github.com/aliromman/math/actions/runs/46180774365/job/141089573234) · [#118](https://github.com/aliromman/math/actions/runs/46181001092/job/141090279079)
 
-PR 120 is an open draft independent of these 104 entries. Its first verified revision proves the sharp
-asymptotic upper bound for Erdős Problem 708. A separate review branch formalizes
-the matching historical lower bound and the limit for the least universal budget.
-[Original asymptotic check](https://github.com/aliromman/math/actions/runs/46065363469/job/140729250564) · [Historical construction and limit](https://github.com/aliromman/math/blob/6696e099365f72e693821a7ae78b6f8ad3a16f1d/conjectures/ErdosSuranyi708/README.md)
+[PR 120](https://github.com/aliromman/math/pull/120) merged on 29 November 2026. It proves $g(n)\le2n$ for every $n\ge1$ and formalizes the Erdős–Surányi lower bound. Together they give $g(n)/n\to2$. [Proof of Erdős Problem 708](../conjectures/ErdosSuranyi708/README.md) · [Verification](https://github.com/aliromman/math/actions/runs/46316679824/job/141515055613)
 
-The later pointwise draft claims the bound for every positive input size. Its final hosted check passed at 22:17 UTC on 28 November. It remains open for a separate maintainer review and contributes no entry to the 104 merged notes. [Checked pointwise argument](https://github.com/aliromman/math/blob/9ec7fe9391540c1053b5bc7b29a27b1e6fd99616/conjectures/ErdosSuranyi708/PointwiseArgument.md) · [Hosted check](https://github.com/aliromman/math/actions/runs/46194835245/job/141133571633) · [PR 120](https://github.com/aliromman/math/pull/120)
+### Verification of the first 104 notes
 
-### Final verification
-
-The final mathematical revision is [commit 9278a806b3](https://github.com/aliromman/math/commit/9278a806b3dbd5e04b99cd003252d515b506a7af). GitHub Actions built this commit from a clean checkout. A separate clean local build used [the identical Lean sources and verifier](https://github.com/aliromman/math/tree/d53df9f03b480b7c543e33337f47080985468048). Both sites replayed all **686 research modules** and checked **15,307 local declarations**. The 104 contract files specify **289 exact transitive axiom lists**. The toolchain was Lean 4.36.0 at both sites. The cutoff is the completed hosted audit on 28 November 2026 at 23:01 UTC. [Full verification log](https://github.com/aliromman/math/actions/runs/46194258212/job/141131792097)
+The 28 November audit covered [commit 9278a806b3](https://github.com/aliromman/math/commit/9278a806b3dbd5e04b99cd003252d515b506a7af). GitHub Actions built this commit from a clean checkout. A separate clean local build used [the identical Lean sources and verifier](https://github.com/aliromman/math/tree/d53df9f03b480b7c543e33337f47080985468048). Both sites replayed all **686 research modules** and checked **15,307 local declarations**. The 104 contract files specify **289 exact transitive axiom lists**. The toolchain was Lean 4.36.0 at both sites. The cutoff is the completed hosted audit on 28 November 2026 at 23:01 UTC. [Full verification log](https://github.com/aliromman/math/actions/runs/46194258212/job/141131792097)
 
 ## Research after v1.0.0
 
