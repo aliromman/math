@@ -34,7 +34,7 @@ $$
 h(A)=\frac{E\cdot A}{\det(E,A)}
 $$
 
-is defined. For two such vectors the numerator of $h(A)-h(B)$ over the common denominator $\det(E,A)\det(E,B)$ is $\|E\|^2\det(A,B)$. Its sign after division is therefore $[p,e,a][p,e,b][p,a,b]$. These products specify a strict order. For each triple of comparisons forbid both directed three-cycles. Number the retained labels first, starting at zero. Use reference label zero except at pivot zero, where the reference is one. At that pivot label the new points in decreasing order of $h$, which loses no realizations.
+is defined. For two such vectors the numerator of $h(A)-h(B)$ over the common denominator $\det(E,A)\det(E,B)$ is $\lVert E\rVert^2\det(A,B)$. Its sign after division is therefore $[p,e,a][p,e,b][p,a,b]$. These products specify a strict order. For each triple of comparisons forbid both directed three-cycles. Number the retained labels first, starting at zero. Use reference label zero except at pivot zero, where the reference is one. At that pivot label the new points in decreasing order of $h$, which loses no realizations.
 
 **Four-point test.** For a quadruple $a,b,c,d$, the coefficients of its affine dependence have signs, up to a common reversal,
 

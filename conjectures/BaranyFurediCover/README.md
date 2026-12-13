@@ -37,7 +37,7 @@ $$
 \frac{|P|\mu(P)}{\ell(P)}=\frac p{4q-2p-1}>\frac{1+\sqrt2}{2}.
 $$
 
-Indeed the inequality reduces to $2\sqrt2\,p>4q-1$. Squaring gives $8q>9$ by the Pell equation. Since $\ell(P)\ge q$, the excess persists at arbitrarily large lattice diameter.
+Indeed the inequality reduces to $2\sqrt2\thinspace p>4q-1$. Squaring gives $8q>9$ by the Pell equation. Since $\ell(P)\ge q$, the excess persists at arbitrarily large lattice diameter.
 
 Lean verifies the line and string definitions, the formulas for the normalized squares, the sharp bound and the unbounded family. The area-five example refutes both the lattice-polygon and general convex-body comparisons. Discovered using GPT-6.2 Astra.
 

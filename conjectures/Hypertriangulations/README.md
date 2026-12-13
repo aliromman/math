@@ -4,7 +4,7 @@
 
 ## Maximality and maximum size
 
-Let $A$ be a finite planar set with no three points collinear. For $1\le k<|A|$, place each $k$-subset of $A$ at the average of its elements. A level-$k$ hypertriangulation triangulates the convex hull of these averages, using some of the labels as vertices. Edge labels must differ by exchanging a single element. Coincident averages are permitted, but at most one label can be used at any location.
+Let $A$ be a finite planar set with no three points collinear. For $1\le k<|A|$, place each $k$-subset of $A$ at the average of its elements. A hypertriangulation of level $k$ triangulates the convex hull of these averages, using some of the labels as vertices. Edge labels must differ by exchanging a single element. Coincident averages are permitted, but at most one label can be used at any location.
 
 A hypertriangulation is *maximal* if no refinement has more triangles. It is *maximum* if no hypertriangulation at this level has more triangles. Edelsbrunner, Garber and Saghafian [1, §6] proved the level-two case of their conjecture and discuss the convex-position case. They also assume no four input points are cocircular. The argument below uses only noncollinearity.
 

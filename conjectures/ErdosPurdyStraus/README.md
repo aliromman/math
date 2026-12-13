@@ -29,7 +29,7 @@ $$
 z-y+zf(y)+yf(z)\le2. \tag{1}
 $$
 
-Taking $z=1$ yields $f(y)\le1+y$. The area is $\int_0^1 f(y)\,dy$, so only widths remain to be optimized.
+Taking $z=1$ yields $f(y)\le1+y$. The area is $\int_0^1 f(y)\thinspace dy$, so only widths remain to be optimized.
 
 ## An extremal width
 
@@ -69,8 +69,8 @@ Subtracting the value of the bracket at $x=0$ gives $(z-y)(w(x)-1)-x(w(y)+w(z))\
 For an arbitrary normalized body put $D=f-w$. We have $D\le0$ below $t$. On $[t,1]$ subtract the equality for $w$ at the paired heights from (1) for $f$, taking the heights in increasing order. This gives $s(y)D(y)+yD(s(y))\le0$. Since $s'(y)=-y/s(y)$,
 
 $$
-\int_t^1D(y)\,dy\le-\int_t^1\frac{y}{s(y)}D(s(y))\,dy
-=-\int_t^1D(z)\,dz.
+\int_t^1D(y)\thinspace dy\le-\int_t^1\frac{y}{s(y)}D(s(y))\thinspace dy
+=-\int_t^1D(z)\thinspace dz.
 $$
 
 Thus the centered body attains the maximum. An antiderivative of $2s(y)/R$ is $\arcsin(y/\sqrt R)+ys(y)/R$, giving integral $\pi/2-2\arctan t$ from $t$ to one. Over the same interval $|1-y/m|$ integrates to $2m-1-t$. Adding $t+t^2/2$ from the lower piece and doubling gives the claimed ratio.

@@ -4,7 +4,7 @@
 
 ## The nonsquare case
 
-A polyomino is a finite nonempty collection of unit grid cells connected along shared sides. It is *$t$-fold totally concave* if each row and column of its bounding box has at least $t$ gaps between occupied runs. Barequet, Madras and Peters [1] proved the minimum area formula for $t\ge3$, constructed square minimizers and gave a $13\times11$ minimizer for $t=3$. They asked whether the nonsquare alternative in their Theorem 7 occurs for any larger $t$. The construction below realizes it for all of them.
+A polyomino is a finite nonempty collection of unit grid cells connected along shared sides. It is $t$-fold totally concave if each row and column of its bounding box has at least $t$ gaps between occupied runs. Barequet, Madras and Peters [1] proved the minimum area formula for $t\ge3$, constructed square minimizers and gave a $13\times11$ minimizer for $t=3$. They asked whether the nonsquare alternative in their Theorem 7 occurs for any larger $t$. The construction below realizes it for all of them.
 
 Put $u=t+1$. At $u=5$ the resulting 149 cells in a $16\times14$ rectangle are as follows.
 
@@ -57,7 +57,7 @@ over occupied side-neighbors $q$ of a cell $p$ of type $T$. It suffices to use $
 Start all offsets $D(T)$ at zero and keep the root offset zero. For each other type update simultaneously by the rule
 
 $$
-D_{\rm new}(T)=\max\left(D(T),\
+D_{\rm new}(T)=\max\left(D(T),\quad
 1+\max_{\text{lists }E\text{ at }T}\min_{(b,V)\in E}(b+D(V))\right).
 $$
 
