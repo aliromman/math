@@ -63,19 +63,19 @@ $$
 
 Fix a large integer $K$, and put $p=K+1$, $q=2K-1$. Taking $N=2^{Kt}$ in the interval estimate gives, for every large integer $t$, a color covering all indices in $[pt,q(t+1))$. Indeed $2^t$ eventually exceeds $D(Kt+1)$ and $2^{t-q}$ eventually exceeds $D$.
 
-Let $A_i^*(t)$ be one plus the number of $j\in F_i$ below $qt$ for which some $h\notin F_i$ satisfies $j<h<q(t+1)$. Each count is nondecreasing, and
+Let $A_i^{\ast}(t)$ be one plus the number of $j\in F_i$ below $qt$ for which some $h\notin F_i$ satisfies $j<h<q(t+1)$. Each count is nondecreasing, and
 
 $$
-0<P(t)=\frac{\prod_i A_i^*(t)}{(qt)^r}\le C^r
+0<P(t)=\frac{\prod_i A_i^{\ast}(t)}{(qt)^r}\le C^r
 $$
 
 for large $t$. The delay ensures that a whole run can be charged at once. For the covering color $i$, let $h$ be the first missing index at or above $pt$. It exists by the density bound, and $u=\lfloor h/q\rfloor>t$. Every index in $[pt,qu)$ now counts at $u$, with witness $h$, and none counted at $t$. Hence
 
 $$
-A_i^*(u)-A_i^*(t)\ge qu-pt.
+A_i^{\ast}(u)-A_i^{\ast}(t)\ge qu-pt.
 $$
 
-If $P(u)\le gP(t)$ for $g>1$, monotonicity of the other factors gives $A_i^*(t)\ge A_i^*(u)(t/u)^r/g$. Thus with $z=t/u$ and $a=A_i^*(u)/(qu)\le C$,
+If $P(u)\le gP(t)$ for $g>1$, monotonicity of the other factors gives $A_i^{\ast}(t)\ge A_i^{\ast}(u)(t/u)^r/g$. Thus with $z=t/u$ and $a=A_i^{\ast}(u)/(qu)\le C$,
 
 $$
 (p/q)z\ge1-a+az^r/g\ge1-C+Cz^r/g.

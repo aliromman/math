@@ -22,7 +22,7 @@ The **shape** of a set is its translate with minimum zero. There are $\binom{n-1
 
 For pairs, take all pairs touching 1 or $n$. The sumset, after subtracting its minimum, has the form $\lbrace0,a,b,a+b\rbrace$, which recovers the two gaps $a,b$ with multiplicity. A pair of gap $a$ can move from the left endpoint to the right by $n-1-a$. Thus the sumset minimum minus two is a subset sum of the two shifts. It determines which pairs moved, up to swapping equal gaps or moving by zero. This gives $2n-3$ pairs.
 
-Fix $k\ge3$. A collision $A+B=C+D$ of shapes is trivial if the unordered pairs agree. List each shape in increasing order. For every entry sum on each side choose a matching entry sum on the other side. There are only finitely many such patterns for fixed $k$. A pattern imposes homogeneous linear equations on the $4(k-1)$ noninitial entries. Let $V$ be the rational solution space. In $V^*$ the coordinate functionals, together with the initial zeros, form four figures with the same sumset equality.
+Fix $k\ge3$. A collision $A+B=C+D$ of shapes is trivial if the unordered pairs agree. List each shape in increasing order. For every entry sum on each side choose a matching entry sum on the other side. There are only finitely many such patterns for fixed $k$. A pattern imposes homogeneous linear equations on the $4(k-1)$ noninitial entries. Let $V$ be the rational solution space. In $V^{\ast}$ the coordinate functionals, together with the initial zeros, form four figures with the same sumset equality.
 
 If a row of noninitial functionals is dependent, its numerical shape satisfies a fixed nonzero linear equation. Fixing all but one coordinate leaves at most one choice for that coordinate. Discarding these shapes for every pattern and row costs $O_k(n^{k-2})$. Each figure in a surviving collision is now the vertex set of a simplex of dimension $k-1$.
 
@@ -64,7 +64,7 @@ It follows that $h_A-h_C$ is linear on linear probes. Indeed, for the top faces 
 
 A linear support difference means that the convex hulls are translates. All points are vertices, so $A,C$ are translates, as are $B,D$. Evaluating at the numerical solution gives translates of shapes with minimum zero, hence identical shapes. The collision is trivial.
 
-Consequently every nontrivial collision has $U_A=U_B$, and the lemma also forces $U_C=U_D=U_A$ (apply the preceding argument to the other side if $U_C\ne U_D$). Each figure contains zero, and all coordinates together span $V^*$. Thus any one row spans $V^*$ and its numerical values determine the whole solution.
+Consequently every nontrivial collision has $U_A=U_B$, and the lemma also forces $U_C=U_D=U_A$ (apply the preceding argument to the other side if $U_C\ne U_D$). Each figure contains zero, and all coordinates together span $V^{\ast}$. Thus any one row spans $V^{\ast}$ and its numerical values determine the whole solution.
 
 ## Separating the survivors
 

@@ -30,7 +30,7 @@ Take independent fair bits on $[0,t)$, $t\ge1$, and let $B$ be the occupied site
 
 $$
 \Pr(0\in B,\ m\text{ holes},\ t-1\text{ a hole})
-\le C\,2^{-m/2-t/256}. \tag{1}
+\le C\thinspace 2^{-m/2-t/256}. \tag{1}
 $$
 
 The factor $2^{-m/2}$ alone would just balance the cost of an empty margin. The extra decay in $t$ makes a first moment summable.
@@ -62,7 +62,7 @@ $$
 when $c\ge(t+1)/2$. For smaller $c$ the last bound follows from $2^c$ alone. Sum over descriptions and divide by $2^t$. Since $w\le t/q+q^2$, choosing $q$ large and absorbing the polynomial factor gives, for any $\epsilon>0$,
 
 $$
-C_\epsilon\,2^{-m/2-(t-m)/8+\epsilon t}.
+C_\epsilon\thinspace 2^{-m/2-(t-m)/8+\epsilon t}.
 $$
 
 With $\epsilon=1/256$ this proves (1) when $t-m\ge t/16$. Otherwise restore $0\in B$. Then $B\subseteq B+B$, so $|B|\le t-m$. Weighting subsets by $8^{-|B|}$ gives a probability at most $8^{t-m}(9/16)^t$, which satisfies (1) since $9/16<2^{-3/4}$.

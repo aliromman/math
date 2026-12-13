@@ -23,7 +23,7 @@ Take independent fair bits on $[0,t)$, $t\ge1$, and let $B$ be the occupied site
 
 $$
 \Pr(0\in B,\ m\text{ holes},\ t-1\text{ a hole})
-\le C\,2^{-m/2-t/256}. \tag{1}
+\le C\thinspace 2^{-m/2-t/256}. \tag{1}
 $$
 
 The factor $2^{-m/2}$ alone would just balance the cost of an empty margin. The extra decay in $t$ makes a first moment summable.
@@ -55,7 +55,7 @@ $$
 when $c\ge(t+1)/2$. For smaller $c$ the last bound follows from $2^c$ alone. Sum over descriptions and divide by $2^t$. Since $w\le t/q+q^2$, choosing $q$ large and absorbing the polynomial factor gives, for any $\epsilon>0$,
 
 $$
-C_\epsilon\,2^{-m/2-(t-m)/8+\epsilon t}.
+C_\epsilon\thinspace 2^{-m/2-(t-m)/8+\epsilon t}.
 $$
 
 With $\epsilon=1/256$ this proves (1) when $t-m\ge t/16$. Otherwise restore $0\in B$. Then $B\subseteq B+B$, so $|B|\le t-m$. Weighting subsets by $8^{-|B|}$ gives a probability at most $8^{t-m}(9/16)^t$, which satisfies (1) since $9/16<2^{-3/4}$.
@@ -81,7 +81,7 @@ With $t,s$ as above, the trimmed sumset contains every integer in $[t,2N-1-s)$. 
 The single-side geometric tail gives a uniform bound tending to zero on the contribution of $t+s>M$ to the first moment as $M\to\infty$. Indeed, $t+s>M$ requires one extent to exceed $M/2$ and their sum is at most twice the larger. On the remaining records the longest start is exactly $t$ for large $N$. Thus the limiting *unnormalized* first moment on occupied-endpoint words with $j$ holes is
 
 $$
-H_j=\sum_{m+\ell=j}\ \sum_{t,s\ge0}t\,p(m,t)p(\ell,s),
+H_j=\sum_{m+\ell=j}\ \sum_{t,s\ge0}t\thinspace p(m,t)p(\ell,s),
 $$
 
 uniformly over any choices in ties, including rules that depend on the removed margins. Estimate (1) and $m\le t$ give $\sum_{m,t}(1+t)2^{m/2}p(m,t)<\infty$. Hence

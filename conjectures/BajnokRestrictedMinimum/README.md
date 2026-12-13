@@ -46,6 +46,6 @@ This proves the ordinary lower bound and completes the disproof. The exact restr
 
 ## References
 
-1. B. Bajnok, [On the minimum size of restricted sumsets in cyclic groups](https://doi.org/10.1007/s10474-015-0546-1), *Acta Mathematica Hungarica* (2015), Conjecture 9 and [the construction of $C_1$](https://arxiv.org/pdf/1305.2141#page=4).
+1. B. Bajnok, [On the minimum size of restricted sumsets in cyclic groups](https://doi.org/10.1007/s10474-015-0546-1), *Acta Mathematica Hungarica* (2015), Conjecture 9 and [the construction on p. 4](https://arxiv.org/pdf/1305.2141#page=4).
 2. B. Bajnok, [Open Problems About Sumsets in Finite Abelian Groups: Minimum Sizes and Critical Numbers](https://doi.org/10.1007/978-3-319-68032-3_2), *Combinatorial and Additive Number Theory II* (2017), 9–23, discussion after Conjecture 5.
 3. B. Bajnok, [A Walk Through Some Newer Parts of Additive Combinatorics](https://doi.org/10.1007/978-3-031-62166-6_2), *Springer Proceedings in Mathematics & Statistics* **462** (2024), 17–33, Problem 9.

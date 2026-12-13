@@ -39,7 +39,7 @@ $$
 C_0=2,\quad C_1=1,\quad C_{k+2}=C_{k+1}+sC_k.
 $$
 
-Indeed, this is the trace of the $k$th power of the two-state transition matrix with rows $(1,s)$ and $(1,0)$, which forbids consecutive selections. It includes loops and doubled edges. For $k\ge3$, $C_k(1)\le7^{k/4}$ by induction from $4,7$ using $1+7^{1/4}\le\sqrt7$. Thus a pair of distinct involutions is missing for at most $7^{n/2}$ sets.
+Indeed, this is the trace of the $k$-th power of the two-state transition matrix with rows $(1,s)$ and $(1,0)$, which forbids consecutive selections. It includes loops and doubled edges. For $k\ge3$, $C_k(1)\le7^{k/4}$ by induction from $4,7$ using $1+7^{1/4}\le\sqrt7$. Thus a pair of distinct involutions is missing for at most $7^{n/2}$ sets.
 
 To omit the product $g$, avoid adjacent vertices in each cycle of $x\mapsto x^{-1}g$. Its square is conjugation by $g^{-1}$. Consequently, all vertices of cycles of length one or two lie in the centralizer of $g$. Each such vertex costs at most $\sqrt3$ choices. For noncentral $g$ at least $n$ vertices lie on longer cycles, each contributing at most $7^{1/4}$ in the same geometric mean sense.
 
@@ -78,7 +78,7 @@ Use polynomials for $F,D,P$, weighting each subset by $s^{|A|}$. Start $F$ at $t
 An upper bound for $D$ is the adjusted $F$ plus the sum of $C_k^{2n/k}$ over ordered distinct involutions $g,h$, with $k=2\operatorname{ord}(gh)$. Here the off-diagonal terms may retain all pairs before cancellation. For each degree $m$, add
 
 $$
-\max\left(-\binom{2n}{m},\,\left\lceil F_m^2/D_m\right\rceil-P_m\right),
+\max\left(-\binom{2n}{m},\thinspace \left\lceil F_m^2/D_m\right\rceil-P_m\right),
 $$
 
 taking the quotient as zero when $D_m=0$. In the following ranges replace this estimate by the sum of the actual signs over the indicated subsets.
