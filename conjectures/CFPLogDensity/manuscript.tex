@@ -23,9 +23,9 @@ $b^r-2rb+r-1=0$. Conlon, Fox and Pham gave a colouring attaining the
 corresponding upper bound and proved sharpness for two colours.
 We prove sharpness for every $r\ge3$, as predicted by their Conjecture~10.
 The proof counts complete dyadic intervals of subset sums.
-Delaying each count until the next gap makes the product of the $r$
-normalized counts increase whenever all the densities fall below the
-claimed value.
+If all densities were below the claimed value, delaying each count
+until the next gap would force the product of the $r$ normalized counts
+to grow geometrically along a subsequence.
 \end{abstract}
 
 \section{The extremal constant}
@@ -98,7 +98,7 @@ We can reach $4N$ steps with $O_r(j+1)$ pairs. To see this, as long as $L\le w<4
 \[
  \frac{\eta N}{2(1+N/w)}\ge\frac{\eta w}{10}
 \]
-of them. Its extreme endpoints differ by a multiple of $d$ between $\eta w/20$ and $w$ for $L$ large enough. Using these two endpoints as the next pair increases the step count by a fixed positive fraction. The resulting logarithmic number of choices leaves the required supply for large $N$.
+of them. The smallest and largest of these lower endpoints differ by a multiple of $d$ between $\eta w/20$ and $w$ for $L$ large enough. Using these two endpoints as the next pair increases the step count by a fixed positive fraction. The resulting logarithmic number of choices leaves the required supply for large $N$.
 
 Reserve $d-1$ more lower endpoints. Their successive partial sums, including zero, represent all residues modulo $d$ and span at most $2N(d-1)$. Translating the progression by these sums therefore fills an integer interval of length at least $4Nd-2N(d-1)>2N$ in the common range. Its lower end is $O_r(N(j+1))$. Each remaining lower endpoint is less than $2N$, so adjoining it extends the interval by its value. A positive proportion of $N$ endpoints remain, each at least $N$, giving the required upper end.
 

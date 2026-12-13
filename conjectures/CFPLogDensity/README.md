@@ -49,7 +49,7 @@ $$
 \frac{\eta N}{2(1+N/w)}\ge\frac{\eta w}{10}
 $$
 
-of them. Its extreme endpoints differ by a multiple of $d$ between $\eta w/20$ and $w$ for $L$ large enough. Using these two endpoints as the next pair increases the step count by a fixed positive fraction. The resulting logarithmic number of choices leaves the required supply for large $N$.
+of them. The smallest and largest of these lower endpoints differ by a multiple of $d$ between $\eta w/20$ and $w$ for $L$ large enough. Using these two endpoints as the next pair increases the step count by a fixed positive fraction. The resulting logarithmic number of choices leaves the required supply for large $N$.
 
 Reserve $d-1$ more lower endpoints. Their successive partial sums, including zero, represent all residues modulo $d$ and span at most $2N(d-1)$. Translating the progression by these sums therefore fills an integer interval of length at least $4Nd-2N(d-1)>2N$ in the common range. Its lower end is $O_r(N(j+1))$. Each remaining lower endpoint is less than $2N$, so adjoining it extends the interval by its value. A positive proportion of $N$ endpoints remain, each at least $N$, giving the required upper end.
 

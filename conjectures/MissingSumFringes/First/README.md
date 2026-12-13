@@ -43,7 +43,7 @@ $$
 
 For $m<w$ the full interval suffices. Otherwise at least $w$ holes lie at or above $m-w$. Split $[0,t)$ into at most $q$ bands of length at most $w$. Some band ending just before $s$ contains a set $S$ of at least $qh$ of these holes. In particular $s\ge m-w$.
 
-In $[0,s)$ join $x,y$ if $x+y\in S$, allowing loops. Starting with all sites available, choose an occupied site whenever it has more than $h$ available neighbors and delete those neighbors. Every deleted site is empty. At most $q^3$ choices are possible. When the procedure stops, let $U$ consist of available sites with at most $h$ available neighbors. This contains every occupied site below $s$ and is determined by $s,S$ and the chosen sites.
+In $[0,s)$ join $x,y$ if $x+y\in S$, allowing loops. Starting with all sites available, choose an occupied site whenever it has more than $h$ available neighbors and delete those neighbors. Every deleted site is empty. Each step removes more than $h$ sites, so there are at most $q^3$ steps. When the procedure stops, let $U$ consist of available sites with at most $h$ available neighbors. This contains every occupied site below $s$ and is determined by $s,S$ and the chosen sites.
 
 For each $a\in S$, the sets $U$ and $a-U$ lie together in an interval of at most $s+w$ integers, so at least $2|U|-s-w$ ordered pairs from $U$ sum to $a$. Counting all such pairs by first entry gives
 

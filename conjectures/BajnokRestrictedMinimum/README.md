@@ -26,7 +26,7 @@ These two parts have sizes 12 and 7. Distinct pairs of elements of $H$ give all 
 
 ## The ordinary minimum cannot explain the example
 
-Write the group as $\mathbb Z/12\mathbb Z\times\mathbb Z/37\mathbb Z$ by the Chinese remainder theorem. For an arbitrary 19-element set $B$, let $B_y$ denote its fibre over $y$, let $S$ be the set of occupied indices and put $r=|S|$. Fix $x$ with $|B_x|=M$ maximal.
+Write the group as $\mathbb Z/12\mathbb Z\times\mathbb Z/37\mathbb Z$ by the Chinese remainder theorem. For an arbitrary 19-element set $B$, put $B_y=\lbrace z\in\mathbb Z/37\mathbb Z:(y,z)\in B\rbrace$ for $y\in\mathbb Z/12\mathbb Z$, let $S$ be the set of occupied indices and put $r=|S|$. Fix $x$ with $|B_x|=M$ maximal.
 
 Cauchy–Davenport gives at least $M+|B_y|-1$ sums at index $x+y$ for every $y\in S$, since $2M-1\le37$. These indices are distinct. Each remaining index in $S+S$ supplies at least one more sum. Hence
 
