@@ -3,7 +3,7 @@
 For every weighted voting game on $n\ge2$ voters, the normalized Banzhaf vector $p$ satisfies
 
 $$
-\left\|p-\frac{(2,\ldots,2,1)}{2n-1}\right\|_1\ge\frac1{18n}.
+\left\lVert p-\frac{(2,\ldots,2,1)}{2n-1}\right\rVert_1\ge\frac1{18n}.
 $$
 
 This proves Kurz’s Conjecture 8 [1]. In fact the same bound holds for every complete simple game. Equal weights give the uniform vector, at distance $2(n-1)/(n(2n-1))$, so the order $1/n$ is optimal. Kurz and Napel [2] gave weighted examples with distance asymptotic to $1/(2n)$.

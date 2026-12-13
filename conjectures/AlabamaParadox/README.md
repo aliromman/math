@@ -10,7 +10,7 @@ We study
 
 $$
 \lim_{N\to\infty}\frac1N
-\#\lbrace 1\le n<N:\ a_j(n+1)<a_j(n)\ \text{for some }j\rbrace.
+\lvert\lbrace 1\le n<N:\ a_j(n+1)<a_j(n)\ \text{for some }j\rbrace\rvert.
 $$
 
 Write $\langle x\rangle=x-\lfloor x\rfloor$. We use the fact that the fractional parts of $n v$ are uniformly distributed on the unit cube when no nonzero integer vector $b$ has $b\cdot v\in\mathbb Z$. Indeed, the averages of $\exp(2\pi i n b\cdot v)$ tend to zero by geometric summation. Approximation by trigonometric polynomials gives the assertion for continuous functions on the torus and then for sets with boundary of measure zero.
