@@ -1,28 +1,54 @@
 # Solution to Questions 4.1 and 4.2 of Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio on Buchweitz sets
 
-Let $G$ consist of the integers from 1 through 35 and the six gaps $42,46,65,66,70,71$. Its complement in the nonnegative integers is a numerical semigroup. Its least positive element is 36, so the sum of two positive elements exceeds the largest gap, 71.
+**Abstract.** A numerical semigroup of genus 41 has Buchweitz set $\lbrace2,4\rbrace$. Its excess over the Buchweitz bound takes the consecutive values $1,0,1$. Thus the obstruction orders need not form an interval and the excess need not be unimodal, even for gapsets.
 
-For $n\ge2$, the Buchweitz obstruction occurs when the sumset $nG$ of $n$ gaps has more than $(2n-1)(|G|-1)$ elements. Buchweitz proved that this rules out a Weierstrass semigroup. Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio asked in Question 4.1 whether the obstruction orders always form an interval, even for an arbitrary finite set of integers. They also asked the question specifically for numerical semigroups. The same gapset answers both versions. [Original paper, §§1 and 4](https://arxiv.org/pdf/2011.09187) · [Published article](https://doi.org/10.1007/s00574-022-00322-8)
+## Two questions about iterated sumsets
 
-| Order $n$ | Size of the sumset | Buchweitz bound | Excess |
-| --- | ---: | ---: | ---: |
-| 2 | 121 | 120 | 1 |
-| 3 | 200 | 200 | 0 |
-| 4 | 281 | 280 | 1 |
+For a finite set $A\subseteq\mathbb Z$, let $nA$ consist of sums of exactly $n$ elements of $A$, with repetitions allowed. Define
 
-The strict inequality fails exactly between two orders where it holds. For $n\ge5$, all sums lie between $n$ and $71n$, so $|nG|\le70n+1\le 40(2n-1)$. Thus the full Buchweitz set is $`\{2,4\}`$. The excesses $1,0,1$ also disprove Question 4.2. On the positive orders of Definition 1.1, the excess drops from 1 to 0 and then rises to 1. The formal theorem checks this strict valley for the same gapset. [Unimodality statement](Statement.lean) · [Proof](Solution.lean)
+$$
+\beta_A(n)=|nA|-(2n-1)(|A|-1),\qquad
+\mathcal B(A)=\lbrace n\ge2:\beta_A(n)>0\rbrace.
+$$
 
-## Checking the counts
+When $A$ is the gapset of a numerical semigroup, any order in $\mathcal B(A)$ obstructs the semigroup from being Weierstrass by Buchweitz's criterion. Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio ask whether $\mathcal B(A)$ must be an interval and whether the excess is unimodal on the positive orders. Even weak unimodality requires $\beta_A(j)\ge\min(\beta_A(i),\beta_A(k))$ whenever $1\le i\le j\le k$.
 
-Reflect the gaps about $71/2$. The resulting set is $[36,70]\cup P$, where $`P=\{0,1,5,6,25,29\}`$. Reflection preserves each sumset size. For $n=2,3,4$, the sums containing an entry from $[36,70]$ fill $[36,70n]$. Indeed, $[36,70]$ and $[72,140]$ miss only 71 between them, and $71=70+1$. Further copies of $[36,70]$ then give overlapping intervals. The sums below 36 come entirely from $P$ and have sizes 16, 25 and 36. This gives the three counts in the table.
+**Theorem.** Both properties fail for the gapset
 
-A 2024 presentation by Marín-Aragón restated the interval question for gapsets. Pontes also listed it as open in her 2024 thesis. Searches for the Buchweitz interval question, disconnected Buchweitz sets, and subsequent work on the original paper found no earlier counterexample. OpenAI Codex derived the construction from the small summands of a reflected gapset and wrote the proof. [2024 presentation](https://imns2024.uca.es/wp-content/uploads/2024/07/Marin_Aragon_Jerez_24.pdf#page=19) · [Pontes, conclusion](https://repositorio.ufjf.br/jspui/bitstream/ufjf/17346/1/letiannealvesvenanciodepontes.pdf)
+$$
+G=[1,35]\cup\lbrace42,46,65,66,70,71\rbrace,
+$$
 
-A UFMT project register also lists a November 2025 presentation on computational tests of the Buchweitz condition. The register gives its title. We could not inspect its proceedings contribution. [UFMT project register](https://sistemas.ufmt.br/sgpp/Publico/Detalhe/15300)
+where intervals denote integers. Its complement in the nonnegative integers contains zero and is closed under addition, since the least positive nongap is 36 and $36+36>71$.
 
-```sh
-# Run at the merge commit for PR #24.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+## Counting from the upper end
 
-Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio, “The Buchweitz Set of a Numerical Semigroup,” Bulletin of the Brazilian Mathematical Society, New Series 54 (2023), article 4, Questions 4.1 and 4.2, DOI 10.1007/s00574-022-00322-8. [Publication](https://link.springer.com/article/10.1007/s00574-022-00322-8)
+Reflecting each gap $g$ to $71-g$ reflects the whole sumset about $71n/2$, preserving cardinality. The reflected set is
+
+$$
+[36,70]\cup P,\qquad P=\lbrace0,1,5,6,25,29\rbrace.
+$$
+
+For $n\ge2$, sums using the interval fill $[36,70n]$. For two terms use $[36,70]+0$, then $70+1$, then $[36,70]+[36,70]$. Adding another summand, either zero or an element of the interval, extends the upper end by 70 without creating a gap.
+
+It remains to count sums below 36. At most one term can be 25 or 29. The other choices are exactly $\lbrace0,1\rbrace+\lbrace0,5\rbrace$. Thus with $D_r=\bigcup_{i=0}^r[5i,5i+r]$ the low sums are
+
+$$
+[0,35]\cap\bigl(D_n\cup(25+D_{n-1})\cup(29+D_{n-1})\bigr).
+$$
+
+Counting these short intervals and adding $70n-35$ gives the following values.
+
+| $n$ | Low sums | $\lvert nG\rvert$ | $40(2n-1)$ | $\beta_G(n)$ |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 16 | 121 | 120 | 1 |
+| 3 | 25 | 200 | 200 | 0 |
+| 4 | 36 | 281 | 280 | 1 |
+
+For $n\ge5$, the inclusion $nG\subseteq[n,71n]$ gives $|nG|\le70n+1\le40(2n-1)$. Therefore $\mathcal B(G)=\lbrace2,4\rbrace$, with a strict valley at order three. The same example settles both the general questions and their restrictions to numerical semigroups.
+
+**Formal verification.** Lean checks the gapset condition, the exact obstruction set and the strict valley for this gapset. OpenAI Codex assisted with the construction and proof.
+
+## Reference
+
+S. Eliahou, J. I. García-García, D. Marín-Aragón and A. Vigneron-Tenorio, [The Buchweitz Set of a Numerical Semigroup](https://doi.org/10.1007/s00574-022-00322-8), *Bulletin of the Brazilian Mathematical Society, New Series* **54** (2023), article 4, Definition 1.1 and Questions 4.1–4.2.

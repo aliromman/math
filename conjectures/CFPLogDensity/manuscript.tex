@@ -55,12 +55,10 @@ root $b>1$. Then
 The cyclic colouring of Conlon, Fox and Pham attains this value.
 \end{theorem}
 
-For three colours this gives $c_3=0.8526248994\ldots$.
 The upper bound and the numerical expression in
 Theorem~\ref{thm:main} are due to Conlon, Fox and Pham. The lower bound
 for $r\ge3$ is the assertion of their Conjecture~10.
-We use their interval lemma to reduce the lower bound to a counting
-argument on the dyadic scale.
+A monochromatic interval of subset sums gives a long run of complete dyadic intervals. We derive the required estimate directly and count a run only after its first subsequent gap.
 
 \section{Intervals on the logarithmic scale}
 
@@ -80,12 +78,29 @@ Indeed, choose $C'$ strictly between the maximum density and $C$.
 At all sufficiently large cutoffs $2^n$ the harmonic mass of each
 $S_i$ is at most $C'n\log 2$, and $1\le (C-C')n$.
 
-Second, a long block of consecutive indices is full for one colour.
-The input from additive combinatorics is Lemma~2 of \cite{cfp}.
-For fixed $r$ it gives constants $a_r,b_r>0$ with the following
-property. If the integers in $[N,eN)$ have $r$ colours, then for some
-colour the subset sums of its elements in this interval include every
-integer between $a_r N$ and $b_r N^2$.
+\subsection*{A supply of complete intervals}
+
+For every sufficiently large $N=2^j$, some colour in $[N,2N)$ has subset sums containing every integer in
+\[
+ [D N(j+1), N^2/D]
+\]
+for a constant $D$ depending only on $r$. Conlon, Fox and Pham's Lemma~2 \cite{cfp} would suffice for the application below. We give the dyadic argument directly.
+
+Put $Q=(r+1)!$. Inside $[N,2N)$ place disjoint groups
+\[
+ x,\ x+Q,\ \ldots,\ x+rQ
+\]
+with $x\equiv1\pmod Q$ and successive starting points spaced by $Q^2$. Each group contains a monochromatic pair. By pigeonholing both its positions and its colour, we obtain at least $\eta N$ pairs for some $\eta>0$ depending only on $r$. Their common difference $d=Qh$, $1\le h\le r$, divides $Q^2$. The lower endpoints are therefore congruent to one another modulo $d$ and coprime to $d$.
+
+Choosing one member of each of $L$ pairs gives a progression of $L$ steps of size $d$. Take $L$ sufficiently large in terms of $r$ alone. If the progression currently has $w$ steps, a fresh pair differing by $ad$ with $1\le a\le w$ extends it to $w+a$ steps. Indeed, the two translates overlap in the same residue class.
+
+We can reach $4N$ steps with $O_r(j+1)$ pairs. To see this, as long as $L\le w<4N$, divide $[N,2N)$ into intervals of length $w$ with a possible shorter last interval. If at least $\eta N/2$ unused lower endpoints remain, one interval contains at least
+\[
+ \frac{\eta N}{2(1+N/w)}\ge\frac{\eta w}{10}
+\]
+of them. Its extreme endpoints differ by a multiple of $d$ between $\eta w/20$ and $w$ for $L$ large enough. Using these two endpoints as the next pair increases the step count by a fixed positive fraction. The resulting logarithmic number of choices leaves the required supply for large $N$.
+
+Reserve $d-1$ more lower endpoints. Their successive partial sums, including zero, represent all residues modulo $d$ and span at most $2N(d-1)$. Translating the progression by these sums therefore fills an integer interval of length at least $4Nd-2N(d-1)>2N$ in the common range. Its lower end is $O_r(N(j+1))$. Each remaining lower endpoint is less than $2N$, so adjoining it extends the interval by its value. A positive proportion of $N$ endpoints remain, each at least $N$, giving the required upper end.
 
 \begin{lemma}\label{lem:interval}
 Fix an integer $K\ge2$, and put $p=K+1$, $q=2K-1$.
@@ -95,10 +110,9 @@ For every sufficiently large integer $t$ there is a colour $i$ with
 \end{equation}
 \end{lemma}
 \begin{proof}
-Apply the interval lemma at $N=2^{Kt}$ with the restricted colouring.
-For all large $t$ we have $a_r2^{Kt}\le2^{pt}$ and
-$2^{q(t+1)}\le b_r2^{2Kt}$. The ratios giving these two inequalities
-are $2^t$ and $2^{q-t}$, respectively.
+Apply the estimate above at $N=2^{Kt}$ with the restricted colouring.
+For all large $t$ we have $D(Kt+1)2^{Kt}\le2^{pt}$ and
+$2^{q(t+1)}\le 2^{2Kt}/D$. Indeed, $2^t/(Kt+1)$ and $2^{t-q}$ both tend to infinity.
 Every dyadic interval indexed in \eqref{eq:block} therefore lies
 inside the interval of subset sums for the same colour.
 \end{proof}
@@ -151,7 +165,7 @@ is bounded above by $C^r$ for all large $t$.
 For each sufficiently large $t$ we now find $u>t$ with
 $P(u)>gP(t)$. Choose $i$ as in Lemma~\ref{lem:interval}, and take the
 least integer $h\ge pt$ outside $F_i$.
-Such a missing index exists: a full tail would violate
+Such a missing index exists because a full tail would violate
 \eqref{eq:cap} since $C<1$. We have $h\ge q(t+1)$. With
 $u=\lfloor h/q\rfloor$, we get $u>t$ and $qu\le h<q(u+1)$.
 Each integer $j\in[pt,qu)$ belongs to $B_i(u)$, with $h$ as its
@@ -210,15 +224,11 @@ After division by $Y$ and passage to the limsup, $\dd(S_i)\le c$ for
 every $i$. The lower bound already proved shows that their maximum is
 exactly $c$, as required.
 
-\section*{Formal verification and AI contribution}
-The Lean~4 theorem \texttt{CFPLogDensity.\allowbreak resolution}
-proves Theorem~\ref{thm:main} \cite{formal}. The formal proof also derives a sufficient monochromatic
-interval estimate directly and relates integer cutoffs to the limsup at
-real cutoffs. OpenAI Codex agents developed the multicolour lower-bound
-argument, wrote the formalization, checked the translation against the
-source, and prepared this manuscript. The cited authors supplied the
-original problem, interval lemma, extremal colouring, and two-colour
-theorem.
+\section*{Formal verification}
+Lean~4 verifies Theorem~\ref{thm:main}, including the dyadic interval
+estimate and the comparison between integer and real cutoffs.
+OpenAI Codex assisted with the multicolour lower bound, formalization
+and exposition.
 
 \begin{thebibliography}{9}
 \bibitem{cfp}
@@ -237,9 +247,5 @@ P. Erd\H{o}s, Miscellaneous problems in number theory, \emph{Congr. Numer.}
 \textbf{34} (1982), 25--45.
 \href{https://renyi.hu/~p_erdos/1982-08.pdf}{Author's collected papers}.
 
-\bibitem{formal}
-\emph{Lean formalization of Conlon, Fox and Pham's Conjecture 10},
-version \texttt{c77c7b27} (26 November 2026).
-\href{https://github.com/aliromman/math/tree/c77c7b27b242d8542ccc79c6454553536347dd9a/conjectures/CFPLogDensity}{Source, proof and reproduction instructions}.
 \end{thebibliography}
 \end{document}

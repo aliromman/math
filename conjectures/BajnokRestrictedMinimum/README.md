@@ -1,61 +1,51 @@
 # Disproof of Bajnok’s Conjecture 9 on the minimum size of restricted double sumsets in cyclic groups
 
-Nineteen residues modulo 444 have only 34 sums of two distinct elements.
-Béla Bajnok’s formula predicts 35. This disproves the formula for cyclic
-groups and its later general form at two summands. The example gives an
-upper bound of 34 for the restricted minimum. [Bajnok, Conjecture 9](https://doi.org/10.1007/s10474-015-0546-1)
+**Abstract.** In the cyclic group of order 444 we construct a set of size 19 with only 34 sums of two distinct elements. Bajnok's proposed minimum is 35. The construction puts a known seven-element example in a coset beside a full subgroup. The subgroup absorbs the mixed sums while the two omissions in the smaller example survive.
 
-## Counterexample
+## The prediction
 
-Let `H = {37j | 0 ≤ j < 12}` in ℤ/444ℤ. In ℤ/12ℤ, take Bajnok’s seven-element
-set `C = {0, 1, 4, 5, 6, 9, 10}`, called `C₁` in his paper. Form the
-19-element set `A = H ∪ {1 + 37c | c ∈ C}`. [Original construction of C₁, p. 4](https://arxiv.org/pdf/1305.2141#page=4)
+In $\mathbb Z/n\mathbb Z$ let $\rho(n,m)$ be the minimum of $|A+A|$ over sets of size $m$, and $\rho^\wedge(n,m)$ the corresponding minimum when the summands must differ. For $3\le m\le n$, Conjecture 9 of Bajnok predicts
 
-Distinct pairs from `H` give every element of `H`, including zero from
-`37 + 407`. Pairs with one element in each part give all of `1 + H`.
-Distinct pairs from `C` give every residue modulo 12 except 0 and 8, so the
-last part gives ten sums in `2 + H`. The three cosets are disjoint. The
-restricted sumset therefore has size `12 + 12 + 10 = 34`.
+$$
+\rho^\wedge(n,m)=\min\bigl(\rho(n,m),2m-3\bigr)
+$$
 
-## Why the formula predicts 35
+with $2m-4$ in place of $2m-3$ if both $n,m$ are even, or if $2m-2\mid n$ and $m$ is not of the form $2^k+1$ for $k\ge0$.
 
-Since 19 is odd and 36 does not divide 444, the formula takes the smaller of
-35 and the minimum size of an ordinary double sumset of 19 residues. The
-following argument bounds every such ordinary sumset from below by 35.
+**Theorem.** We have $\rho^\wedge(444,19)\le34$ and $\rho(444,19)\ge35$. Since 19 is odd and $36\nmid444$, this contradicts the predicted minimum.
 
-Use the Chinese remainder theorem to write the group as ℤ/12ℤ × ℤ/37ℤ.
-Project a 19-element set onto the first coordinate. Let `S` be its support,
-`r = |S|`, and `M` its largest fibre size. Fix an index `x` with a fibre
-of size `M`. For each occupied index `y`, Cauchy–Davenport gives at least
-`M + |Aᵧ| − 1` sums in the fibre at `x + y`. This number is at most 37.
-Summing over the distinct indices and adding one for each remaining index
-of `S + S` gives the lower bound
+## A full coset and a partial coset
 
-```text
-19 + r(M − 1) + |S + S| − r.
-```
+Let $H$ be the subgroup of multiples of 37 modulo 444. Take Bajnok's set $C_1$ modulo 12 and form
 
-If `r(M − 1) < 16`, the inequalities `r ≤ 12` and `rM ≥ 19` leave three cases.
+$$
+C=\lbrace0,1,4,5,6,9,10\rbrace,\qquad A=H\cup(1+37C).
+$$
 
-- If `M = 2`, at least seven fibres have two elements. Their indices sum to
-  all of ℤ/12ℤ, since two sets of size seven in this group intersect. Each
-  sum fibre has at least three elements, giving at least 36 sums.
-- If `r = 7` and `M = 3`, then `S + S` is all of ℤ/12ℤ. The bound is 38.
-- If `r = 5` and `M = 4`, then `|S + S| ≥ 6`. Otherwise every translate
-  `x + S` for `x ∈ S` would equal `S + S`. The sum of its elements is
-  `5x + ∑ S`, which differs for different `x` because 5 is a unit modulo
-  12. The bound is at least 35.
+These two parts have sizes 12 and 7. Distinct pairs of elements of $H$ give all of $H$, using $0+h$ for $h\ne0$ and $37+407$ for zero. Mixed pairs give $1+H$. Finally, the distinct pairs of elements of $C$ give precisely $1,2,3,4,5,6,7,9,10,11$ modulo 12. Their images in the last sum coset $2+H$ thus contribute ten points. The three cosets are disjoint, giving $12+12+10=34$ sums.
 
-## Sources and verification
+## The ordinary minimum cannot explain the example
 
-Bajnok restated the same twofold formula after Conjecture 5 in his 2017
-survey and as Problem 9 in his 2024 chapter. A search of later papers citing
-these sources found no earlier refutation. The new construction uses
-Bajnok’s set as the partly filled coset in a larger cyclic group.
-[2017 survey, pp. 5–6](https://arxiv.org/pdf/1512.03038v2#page=5) · [2024 chapter](https://doi.org/10.1007/978-3-031-62166-6_2)
+Write the group as $\mathbb Z/12\mathbb Z\times\mathbb Z/37\mathbb Z$ by the Chinese remainder theorem. For an arbitrary 19-element set $B$, let $B_y$ denote its fibre over $y$, let $S$ be the set of occupied indices and put $r=|S|$. Fix $x$ with $|B_x|=M$ maximal.
 
-OpenAI Codex assisted with the construction, mathematical review, and Lean
-formalization. The Lean statement takes both minima over actual finite sets.
-The proof checks the witness and the ordinary lower bound. To build and
-replay the proofs from a clean checkout, run `python3 scripts/verify.py --fetch-cache`
-from the repository root. [Verification instructions](../../README.md#verification)
+Cauchy–Davenport gives at least $M+|B_y|-1$ sums at index $x+y$ for every $y\in S$, since $2M-1\le37$. These indices are distinct. Each remaining index in $S+S$ supplies at least one more sum. Hence
+
+$$
+|B+B|\ge19+r(M-1)+|S+S|-r.
+$$
+
+As $|S+S|\ge r$, it suffices to treat $r(M-1)<16$. Together with $rM\ge19$ this forces $r\ge4$. For $4\le r\le12$, the bounds $\lceil19/r\rceil\le M\le1+\lfloor15/r\rfloor$ leave three possibilities.
+
+* **$M=2$.** At least $19-r\ge7$ fibres have size two. Their indices form a set $T$ meeting $u-T$ for every $u$ modulo 12. Thus every sum fibre has at least three elements by Cauchy–Davenport, giving at least 36 sums.
+* **$r=7$, $M=3$.** The same intersection argument gives $|S+S|=12$. The bound becomes $19+14+5=38$.
+* **$r=5$, $M=4$.** If $|S+S|=5$, every $x+S$ with $x\in S$ equals $S+S$. But its elements sum to $5x+\sum_{y\in S}y$, which determines $x$ since 5 is a unit modulo 12. Thus $|S+S|\ge6$ and the bound is at least $19+15+1=35$.
+
+This proves the ordinary lower bound and completes the disproof. The exact restricted minimum is left undetermined.
+
+**Formal verification.** Lean takes both minima over actual subsets and verifies the construction, the ordinary lower bound and the failure of the formula. OpenAI Codex assisted with the construction, review and formalization.
+
+## References
+
+1. B. Bajnok, [On the minimum size of restricted sumsets in cyclic groups](https://doi.org/10.1007/s10474-015-0546-1), *Acta Mathematica Hungarica* (2015), Conjecture 9 and [the construction of $C_1$](https://arxiv.org/pdf/1305.2141#page=4).
+2. B. Bajnok, [Open Problems About Sumsets in Finite Abelian Groups: Minimum Sizes and Critical Numbers](https://doi.org/10.1007/978-3-319-68032-3_2), *Combinatorial and Additive Number Theory II* (2017), 9–23, discussion after Conjecture 5.
+3. B. Bajnok, [A Walk Through Some Newer Parts of Additive Combinatorics](https://doi.org/10.1007/978-3-031-62166-6_2), *Springer Proceedings in Mathematics & Statistics* **462** (2024), 17–33, Problem 9.
