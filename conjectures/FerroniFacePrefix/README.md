@@ -1,49 +1,38 @@
 # Solution to Ferroni and Schröter’s Problem 3.5 on the initial entries of matroid base polytope f-vectors
 
-For every $c$, two connected rank-two matroid base polytopes can have the same number of elements and the same first $c$ face counts, while their numbers of facets differ by one.
+**Abstract.** For every nonnegative integer $c$ there are two connected rank-two matroids on equally many elements whose base polytopes agree in the first $c$ face counts and differ by one facet. The construction hides a parity distinction from all faces with small support.
 
-Luis Ferroni and Benjamin Schröter asked whether a universal number of initial entries determines the full $f$-vector of a matroid base polytope. Here $f_k$ counts the $k$-dimensional faces. Their experiments found that five entries suffice for connected matroids on at most nine elements. Our construction gives a negative answer for matroids of unbounded size, even when rank, ground-set size and connectedness are given. [Problem 3.5 in the journal article](https://doi.org/10.1017/S0963548325000021)
+Ferroni and Schröter [1, Problem 3.5] asked whether a universal number of initial entries determines the entire face vector. Write $f_k$ for the number of $k$-dimensional faces, starting with the vertices at $k=0$.
 
-## A pair built from subsets
+## Two parity classes
 
-Choose $m\ge4$ with $m>c+1$. For each nonempty subset $S$ of $[m]$, make one class containing the $2|S|$ elements
+Fix $m\ge4$ with $m>c+1$. For each nonempty subset $S$ of $[m]$ make a class of $2|S|$ elements
 
-```math
-(S,j,b),\qquad j\in S,\quad b\in\{0,1\}.
-```
+$$
+(S,j,b),\qquad j\in S,\qquad b\in\lbrace0,1\rbrace.
+$$
 
-Use the even-sized subsets for one matroid and the odd-sized subsets for the other. In both, a basis is any pair of elements from different classes. There are at least three classes, so both matroids are connected. The two ground sets have equal size. For a fixed $j$, toggling any other label in $S$ pairs the even and odd possibilities.
+One matroid uses the classes with $|S|$ even, the other those with $|S|$ odd. A basis is any pair from distinct classes. For basis exchange, remove an element of one basis absent from a second. At least one element of the second lies outside the class of the remaining element, so it supplies a valid replacement. There are at least three classes of each parity. Any two elements therefore have a common partner forming a basis with either. Equivalently, each pair belongs to a circuit, either the pair itself in one class or a triple from three different classes. Thus the matroids are connected. For each fixed $j$, toggling any other label pairs up the two parities. The ground sets therefore have the same size $n$.
 
-For $m=4$, the even matroid has six classes of size four and one of size eight. The odd matroid has four classes of size two and four of size six. Both have 32 elements and 432 vertices. Their numbers of facets are 39 and 40.
+## The support of a face
 
-## Why the small faces agree
+The base polytope is the convex hull of the basis indicators. A nonempty face is determined by the maximizing bases for some real element weights, with each basis weighted by the sum of its two entries. Call the union of those bases its support. On a support of size $s$ there are just two possibilities.
 
-The support of a face consists of the elements used by at least one of its vertices. Its vertices are the bases that maximize the sum of two element weights. There are two possible shapes.
+* If the largest weight occurs in at least three classes, the maximizing bases are all pairs on the support from distinct classes. The dimension is $s-1$. Indeed any two elements have a common partner in a third class, so the differences of basis indicators span the entire coordinate-sum-zero space on the support.
+* Otherwise the maximizing pairs form a complete bipartite graph. With two highest classes take the top elements of each. With a single highest class take its top elements against all highest elements outside it. The dimension is $s-2$. The coordinate sums on the two sides are separately fixed, and differences within each side are realized using a common partner.
 
-- If the highest weight occurs in at least three classes, take all pairs of highest-weight elements from different classes. On a support of size $s$, the face has dimension $s-1$.
-- Otherwise, the maximizing pairs form a complete bipartite graph. One side lies in one class, and the other lies outside it. On a support of size $s$, the face has dimension $s-2$.
+Conversely the first shape is exposed by weight one on the support and zero elsewhere. For the second, give weight two to the side in one class, one to the opposite side outside that class and zero elsewhere.
 
-These descriptions also run in reverse. To expose the first shape, give its support weight one and the other elements weight zero. For the second shape, give its two sides weights two and one, and the other elements weight zero. The dimension counts follow by taking differences of indicator vectors. In the first shape, fix one element as an anchor. Given any two support elements, a third class supplies a common partner, so their coordinate difference is an edge direction. In the second shape, fix one anchor on each side. The differences from the other elements to their own anchors form a basis for the directions of the face.
+## A bijection and its limit
 
-A $k$-face therefore uses at most $k+2$ elements. If $k<c$, there is a label $r$ absent from every marked position $j$ on its support. Choose the least such label and change each class $S$ to $`S\mathbin{\triangle}\{r\}`$. This keeps $j$ in its class, reverses parity and preserves all equalities and inequalities between class labels. The image has the same shape and dimension. Its marked positions stay the same, so toggling again gives the original face. Thus the two polytopes have equal $f_k$.
+A $k$-face with $k<c$ uses at most $k+2\le c+1<m$ elements. Choose the least label $r$ absent from the marked positions $j$ of its support. In each element toggle membership of $r$ in $S$. This preserves the mark, reverses the parity and preserves exactly which elements share a class. Hence the new family has the same shape and dimension. The missing marks have not changed, so the rule is its own inverse. This proves equality of $f_k$ for every $k<c$.
 
-## Where the counts separate
+The full polytope has dimension $n-1$. A facet of the first shape omits exactly one element. All classes have at least two elements, so all $n$ omissions work. A facet of the second shape uses the whole ground set and separates one entire class from its complement. Different classes give distinct facets since there are at least three classes. Thus $f_{n-2}$ equals $n$ plus the number of classes. Exactly one even subset, the empty set, was omitted. The odd matroid therefore has one more facet.
 
-Write $n$ for the common ground-set size. Each polytope has dimension $n-1$. A facet of the first shape omits one element. All classes have at least two elements, so each of the $n$ choices gives a facet. A facet of the second shape uses all elements and separates one whole class from the rest. Since there are at least three classes, each choice of a class gives a distinct facet. Consequently
+For $m=4$ the even class sizes are six fours and one eight, and the odd sizes are four twos and four sixes. Both matroids have 32 elements and 432 bases, but the facet counts are 39 and 40.
 
-```math
-f_{n-2}=n+\#\{\text{classes}\}.
-```
+**Formal verification.** Lean proves basis exchange, the common-partner property, the face descriptions and their real affine dimensions. It verifies the parity bijection and the exact facet difference. Discovered using GPT-6.2 Astra.
 
-Toggling a fixed label pairs all even and odd subsets. The empty subset supplies no elements, so the even matroid has exactly one fewer class and one fewer facet.
+## Reference
 
-## Source and verification
-
-Ferroni and Schröter give a general rank-two face formula in Corollary 2.12. Their Problem 3.5 asks how much of the resulting sequence determines the rest. Searches of the paper's citations and subsequent work on face and flag counts found no earlier answer to this question. OpenAI Codex derived the parity construction and formalized the proof. [Original paper](https://arxiv.org/abs/2310.05487) · [Subsequent work on flag counts](https://arxiv.org/abs/2512.05250)
-
-The Lean statement uses the basis-exchange axiom. It defines faces by maximizing real linear functionals and measures their affine dimension in the real coordinate space of the indicator vectors. From the repository root, run
-
-```sh
-# Run at the merge commit for PR #30.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+1. L. Ferroni and B. Schröter. [Face enumeration for split matroid polytopes](https://doi.org/10.1017/S0963548325000021). *Combinatorics, Probability and Computing* **34** (2025), 528–544, Corollary 2.12 and Problem 3.5. [Preprint](https://arxiv.org/abs/2310.05487).

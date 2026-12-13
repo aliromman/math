@@ -1,61 +1,29 @@
 # Disproof of Olarte, Santos, Spreer and Stump’s Conjecture 3.5 on dual pairs in flag complexes
 
-A flag triangulation on 12 vertices has two families of faces that are each
-other’s intersecting dual. The pair has nine essential vertices. The boundary
-of the three-dimensional cross-polytope has six vertices. Thus the two
-complexes cannot have isomorphic dual pairs of this type.
+**Abstract.** In a two-dimensional flag complex without boundary, three rows and three columns of a grid form a dual pair with nine essential vertices. The boundary of the octahedron has only six vertices. This disproves Conjecture 3.5 of Olarte, Santos, Spreer and Stump [1].
 
-## Statement
+## The obstruction
 
-The intersecting dual of a family consists of all faces that meet every
-member. A vertex is essential if it belongs to a minimal member. An
-isomorphism of dual pairs is a bijection of the essential vertices that
-carries the minimal members on both sides to those on the other pair.
-It can interchange the two sides.
+The intersecting dual of a family of faces consists of the faces meeting every member. Two families form a dual pair if each is the dual of the other. The essential vertices are those in inclusion-minimal members. They are the same on either side [1, Proposition 2.2]. An isomorphism identifies these vertices by a bijection carrying the two families of minimal members to their counterparts, possibly exchanging sides.
 
-Olarte, Santos, Spreer and Stump conjectured that every dual pair in a
-`d`-dimensional flag complex without boundary occurs up to isomorphism on the
-boundary of the `(d + 1)`-dimensional cross-polytope. The journal numbers
-this conjecture 3.5. It is Conjecture 3.8 in the preprint. The authors’
-broader conjecture concerns the size of intersecting families of facets.
-That question remains open. [Journal article](https://doi.org/10.1016/j.jcta.2019.105205) ·
-[Preprint, definitions and conjecture](https://arxiv.org/pdf/1710.02518#page=14)
+A complex is pure of dimension $d$ if every maximal face has $d+1$ vertices. It has no boundary in the sense of [1] if every $d$-element face belongs to at least two maximal faces. It is flag if every clique in its edge graph is a face.
 
-## Counterexample
+The conjecture asks whether every dual pair in a pure $d$-dimensional flag complex without boundary occurs up to isomorphism on the boundary of the $(d+1)$-dimensional cross-polytope. This would give at most $2(d+1)$ essential vertices. To violate this bound in dimension two, it suffices to complete a three-by-three grid to a complex without boundary while preserving row-column duality.
 
-Take the nine cells `(i,j)` of a three-by-three grid, with indices modulo
-three. Join distinct cells when they share a row or a column. Add three
-vertices `h₀, h₁, h₂`. Join `hₖ` to the six cells for which `j − i ≠ k`.
-Take all cliques of this graph as faces.
+## Completing the grid
 
-Every clique of grid cells lies in a row or column. The neighbors of each
-`hₖ` form a six-cycle. Its vertices are the edges of the bipartite graph
-`K₃,₃` after one perfect matching is removed, with consecutive edges adjacent.
-The facets are the six grid lines and the eighteen triangles obtained by
-joining a center to an edge of its six-cycle. Each grid edge lies in its
-grid line and one center triangle. Each edge at a center lies in two
-triangles of that center. The complex is pure of dimension two and has
-no boundary.
+Take nine vertices $(i,j)$ with indices modulo three. Join distinct cells in a common row or column. Add three pairwise nonadjacent vertices $h_0,h_1,h_2$, joining $h_k$ to exactly those cells with $j-i\ne k$. Take all cliques as faces, so the complex is flag.
 
-Any face meeting all three rows must contain a cell from each row. Those
-three cells are pairwise adjacent, so they form one column. Conversely,
-every column meets all three rows. Interchanging rows and columns proves
-the reverse duality. All nine cells occur in the three minimal rows.
+Every clique of cells lies in one row or column. The six neighbors of $h_k$ form a cycle. Indeed, regard a cell as an edge between a row and a column in $K_{3,3}$. Removing the three cells with $j-i=k$ deletes a perfect matching, leaving a six-cycle. Two remaining cells are adjacent precisely when their edges are consecutive on this cycle.
 
-## Verification and provenance
+Consequently the facets are the six grid lines and the eighteen triangles obtained by adjoining a center to an edge of its cycle. Each grid edge lies in its line and in exactly one such triangle, since its two endpoints have different differences $j-i$. Each edge at a center lies in the two triangles from consecutive cycle edges at its other endpoint. Thus the complex is pure of dimension two and every edge lies in two facets.
 
-[Statement.lean](Statement.lean) defines the published conjecture.
-[Solution.lean](Solution.lean) checks the finite complex and both duals,
-then rules out an injection of the nine essential vertices into the six
-vertices of the octahedron. Run these commands from the repository root.
+## Duality
 
-```sh
-lake build conjectures.OlarteSantosSpreerStump.Solution
-python3 scripts/verify.py
-```
+A face meeting the three rows must contain one cell from each. Pairwise adjacency forces all three into one column. No larger face exists, and every column meets all rows. The converse follows by interchanging rows and columns. All nine cells are essential since the rows are minimal members. A bijection to essential vertices among the six vertices of the octahedron is impossible. This argument concerns dual pairs only and leaves the broader question on intersecting families of facets separate.
 
-OpenAI Codex assisted with the construction and Lean proof. An independent
-enumeration of all 4,096 vertex subsets found 73 faces, including the empty
-face, and 24 triangular facets. A search of the papers citing the journal
-article and of publications on its dual-pair conjecture found no earlier
-counterexample.
+**Formal verification.** Lean checks purity, the existence of two distinct facets through each ridge, both dual equalities and the nine essential vertices. It rules out the required bijection even with an interchange of sides. Discovered using GPT-6.2 Astra.
+
+## Reference
+
+1. J. Olarte, F. Santos, J. Spreer and C. Stump. [The EKR property for flag pure simplicial complexes without boundary](https://doi.org/10.1016/j.jcta.2019.105205). *Journal of Combinatorial Theory, Series A* **172** (2020), article 105205, Conjecture 3.5. The [preprint](https://arxiv.org/abs/1710.02518) numbers it 3.8.
