@@ -39,7 +39,7 @@ $$
 
 The mean is the derivative at one divided by the value at one. It is $259/43=6+1/43$ for $T_3$ and $216/36=6$ for $T_9$, proving the strict improvement.
 
-Lean verifies the competing tree’s diameter and computes both rational averages independently by enumerating edge subsets. OpenAI Codex assisted with the example, recurrence and formalization.
+Lean verifies the competing tree’s diameter and computes both rational averages independently by enumerating edge subsets. Discovered using GPT-6.2 Astra.
 
 ## References
 

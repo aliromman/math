@@ -91,7 +91,7 @@ Take $k=\lfloor\log_2(m+1)\rfloor$ for $m\ge1$. Then $k\ge1$ and $2^k\le m+1<2^{
 
 For $10\le m\le13$ the third iterate already suffices, with order 171 and agreement through 14 cuts. For $m=14,15$ the quadratic bound is strictly below the prediction by substitution. The inequality persists in steps of two, since the prediction more than doubles while $(m+3)^2<2(m+1)^2$.
 
-Lean verifies the polynomial expansion over graph edge subsets, nonisomorphism as unrooted graphs, the quadratic bound and the pointwise counterexamples. The bounds leave the exact value at five cuts undetermined and give no pair agreeing at every cut depth. OpenAI Codex assisted with the constructions and proofs.
+Lean verifies the polynomial expansion over graph edge subsets, nonisomorphism as unrooted graphs, the quadratic bound and the pointwise counterexamples. The bounds leave the exact value at five cuts undetermined and give no pair agreeing at every cut depth. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

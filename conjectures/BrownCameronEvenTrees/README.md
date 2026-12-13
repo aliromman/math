@@ -38,7 +38,7 @@ Pair each subset of $O$ with its complement in $O$. If both arise from maximal i
 
 We have $a_j\le Ra_{j+1}$ throughout. The coefficients $b_j=a_jR^j$ of $I_T(Rx)$ are nondecreasing. In $(1-x)I_T(Rx)$ the terms below degree $\alpha+1$ have nonnegative coefficients summing to $b_\alpha$. For $|x|>1$ the leading term $-b_\alpha x^{\alpha+1}$ dominates their combined contribution in modulus. This proves the bound.
 
-Lean checks the bipartition and counting arguments and the polynomial estimate. OpenAI Codex assisted with the proof and formalization.
+Lean checks the bipartition and counting arguments and the polynomial estimate. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

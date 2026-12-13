@@ -51,7 +51,7 @@ $$
 
 Continuity gives $p\in[q,t]$ with $g_k(p)=X_k$. Since $t<1/2$, we have $h(p)\le h(t)<Y$.
 
-Both sequences have $200n+3$ leaves. Lean verifies the profile limits, the seven rational comparisons and the uniform argument for $k\ge14$. The proof leaves $k=4,5,6$ untouched. AI assistance contributed to the construction and proofs.
+Both sequences have $200n+3$ leaves. Lean verifies the profile limits, the seven rational comparisons and the uniform argument for $k\ge14$. The proof leaves $k=4,5,6$ untouched. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

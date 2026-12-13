@@ -31,7 +31,7 @@ In a proposed sequence choose the root branch with smaller limiting share, break
 
 The rotation preserves the actual number of leaves, which tends to infinity even with the floors. If the original densities tended to the inducibility, the rotated densities would tend to a strictly larger number than the limit of the maxima at those same sizes. This contradiction excludes every proposed choice of proportions.
 
-Lean verifies the finite rotation identity and the contradiction for all four positive proportions. The argument does not determine $I_2(A_5)$. OpenAI Codex assisted with the proof and formalization.
+Lean verifies the finite rotation identity and the contradiction for all four positive proportions. The argument does not determine $I_2(A_5)$. Discovered using GPT-6.2 Astra.
 
 ## References
 

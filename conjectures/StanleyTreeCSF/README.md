@@ -63,7 +63,7 @@ The first evaluation uses the rooted products above at $z=3,a=2$. For the second
 
 For a close pair, take the four-vertex star rooted at its center, the four-vertex path rooted at an inner vertex, and the star rooted at a leaf, in that order. The permutations $(123)$ and $(132)$ give equal partition counts for zero through three deleted edges. Enumerating four deleted edges gives 208 and 207 occurrences, respectively, of $(33,11,3,1,1)$.
 
-The finite checks use exact integer arithmetic. Neither the argument nor the computation is formalized in Lean. OpenAI Codex assisted with the argument and search.
+The finite checks use exact integer arithmetic. Neither the argument nor the computation is formalized in Lean. Discovered using GPT-6.2 Astra.
 
 ## References
 

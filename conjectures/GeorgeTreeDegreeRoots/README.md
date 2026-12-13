@@ -34,7 +34,7 @@ The leaf term is too large unless $\operatorname{Im}z=0$. This also holds at $z=
 
 Consequently the degree roots of all finite trees together miss the nonempty open set $\lbrace z: |z|<1,\ \operatorname{Im}z>0\rbrace$. They are not dense in the complex plane. This contrasts with the density result for unrestricted finite simple graphs discussed in [2].
 
-Lean verifies the closed-disk conclusion using the tree edge count and degree sum, and derives both assertions of George’s conjecture. OpenAI Codex assisted with the argument and formal proof.
+Lean verifies the closed-disk conclusion using the tree edge count and degree sum, and derives both assertions of George’s conjecture. Discovered using GPT-6.2 Astra.
 
 ## References
 

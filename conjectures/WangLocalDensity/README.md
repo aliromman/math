@@ -35,7 +35,7 @@ For integral $h$ the difference is nonnegative, with equality only at four.
 
 An edge to a leaf gives score $1/2$ toward the leaf. In the other direction the 16-vertex branch permits the empty choice or the adjacent center with any subset of its two remaining leaves and a choice on the opposite stem with $h=9$. There are $1+4\cdot18=73$ choices. The nonempty choices contribute $72\cdot2+4(45+80+12)=692$ vertices in total. The score is $692/(73\cdot16)=173/292<31/52$. Only the two branches extending outward from vertex 5 have maximum score. Omitting either or both gives the three claimed maximizers.
 
-Lean checks the general averaging and extension theorems and independently classifies the maximizers by enumerating connected sets. OpenAI Codex assisted with the argument and formal proof.
+Lean checks the general averaging and extension theorems and independently classifies the maximizers by enumerating connected sets. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

@@ -89,7 +89,7 @@ Write $b_k$ for balanced growth. Grafting a balanced tree of $m$ leaves beneath 
 
 Finally $b_k$ is nondecreasing by the coefficient comparison. Fix $M\ge1$ and choose $h$ so $M2^h\le k<2M2^h$. Bracket $k$ by $m2^h,(m+1)2^h$ with $M\le m<2M$. Only finitely many such $m$ occur, and the ratio of the endpoints is at most $1+1/M$. Taking $k\to\infty$ and then $M\to\infty$ gives $b_k/k\to c$.
 
-Lean counts the alternatives as finite disjoint unions and proves the extremal characterizations, the root limits and both growth assertions. OpenAI Codex assisted with the argument and formalization.
+Lean counts the alternatives as finite disjoint unions and proves the extremal characterizations, the root limits and both growth assertions. Discovered using GPT-6.2 Astra.
 
 ## Reference
 

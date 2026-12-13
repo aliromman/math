@@ -34,7 +34,7 @@ Each block has diameter three. Station one guard in each block. On an attack, mo
 
 At range one the closed neighborhoods of $B$ and $C$ are $\lbrace B,U\rbrace$ and $\lbrace C,V\rbrace$. All $2t$ such pairs are disjoint. Thus at least $2t$ guards are necessary. Placing them at all the vertices $U$ and $V$ also covers each $A$, proving sufficiency.
 
-Lean checks both online strategies, their implication for finite attack lists, the path values and the exact counts for the block construction. The unbounded-gap theorem uses a path as its starting tree. OpenAI Codex assisted with the obstruction, construction and formal proof.
+Lean checks both online strategies, their implication for finite attack lists, the path values and the exact counts for the block construction. The unbounded-gap theorem uses a path as its starting tree. Discovered using GPT-6.2 Astra.
 
 ## References
 
