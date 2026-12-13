@@ -6,13 +6,15 @@
 
 Among $n$ Bernoulli variables of common mean $p$, independent in every group of $k$, maximize the probability that all are one. Symmetrizing preserves that probability. The count $X$ of ones has the same factorial moments through order $k$ as $Y\sim\operatorname{Bin}(n,p)$. Conversely, given such a count, choose a uniform word of weight $X$. The factorial moments give the required probabilities of simultaneous ones, and inclusion–exclusion gives independence.
 
-Write $k=2m$. The bases of [1, §5] consist of $n$ and $m$ disjoint adjacent pairs $a_i,a_i+1$ in increasing order below $n$. For a basis $A$ the weights $w_u$ are determined by
+Write $k=2m$. The dual-feasible bases of [1, §5] consist of $n$ and $m$ disjoint adjacent pairs $a_i,a_i+1$ in increasing order below $n$. For a basis $A$ the weights $w_u$ are determined by
 
 $$
 \sum_{u\in A}w_u f(u)=\mathbb E_p f(Y)\qquad(\deg f\le k).
 $$
 
 In fact $w_u$ is the expectation of the cardinal interpolation polynomial at $u$. Feasibility means all weights are nonnegative. The cardinal polynomial $Q_A$ at $n$ is a product of the paired linear factors normalized at $n$. Thus it majorizes the indicator of $n$ on the integer grid. A feasible basis attains the resulting upper bound $\mathbb E_p Q_A(Y)$.
+
+Write $L(A)$ for the biases $p\in[0,1]$ at which $A$ is feasible. The conjecture treats every $L(A)$ of positive length as a closed interval and asserts that the map to those intervals preserves lexicographic order. Its first requirement already fails.
 
 For $n=3$, $k=2$ the basis $\lbrace0,1,3\rbrace$ has weights $(1-p)(1-2p),3p(1-p),p^2$. Its feasibility set is $[0,1/2]\cup\lbrace1\rbrace$, disproving the proposed closed-interval property.
 
@@ -44,10 +46,11 @@ At an interior bias choose $A$ minimizing $\mathbb E_p Q_A(Y)$ over the finitely
 
 This polynomial has degree at most $k$ and now has $k$ distinct grid zeros. Its roots are simple. Starting at the right, every other gap between successive roots has negative sign, so each such gap contains no grid point. The roots therefore occur in adjacent pairs. We have another basis polynomial with strictly smaller expectation, a contradiction.
 
-Thus every interior bias is covered. Bases without an interval of positive length contribute at most finitely many interior points in total. The remaining finite union of closed intervals contains a dense subset of $[0,1]$, hence the whole interval. Consecutive intervals meet at a single point.
+Thus every interior bias is covered. Bases without an interval of positive length contribute at most finitely many interior points in total. The remaining finite union of closed intervals contains a dense subset of $[0,1]$, hence the whole interval. Consecutive intervals meet at a single point. Hermann [2] proved a complementary reflection law for the interior supports and exceptional biases.
 
 **Formal verification.** Lean works with the count moments and proves the endpoint counterexample, the interval order and coverage. The interpretation as an optimization problem uses the symmetrization and polynomial majorant above. Discovered using GPT-6.2 Astra.
 
-## Reference
+## References
 
-1. D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar. [Exact expressions for the maximal probability that all k-wise independent bits are 1](https://doi.org/10.1007/s10959-026-01487-4). *Journal of Theoretical Probability* **39** (2026), §5, Conjecture 5.2.
+1. D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar. [Exact expressions for the maximal probability that all k-wise independent bits are 1](https://doi.org/10.1007/s10959-026-01487-4). *Journal of Theoretical Probability* **39** (2026), article 58, §5, Conjecture 5.2.
+2. R. Hermann. [Reflection of optimal supports for k-wise independent bits](https://arxiv.org/abs/2609.25595v1). arXiv:2609.25595v1 (2026).

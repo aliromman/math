@@ -1,4 +1,4 @@
-# Disproof of Weinberger and Shayevitz’s greedy dictatorship conjecture for the binary erasure channel
+# Disproof of Weinberger and Shayevitz’s Conjecture 1 on greedy dictatorship for the binary erasure channel
 
 **Abstract.** At erasure probability $3/4$, a one-bit majority rule on twelve positions beats the first surviving bit for every message length $n\ge12$. The normalized mean guessing ranks are at most $0.7816$ for majority and at least $0.7817$ for the greedy rule. This uniform gap disproves Conjecture 1 of Weinberger and Shayevitz [1].
 

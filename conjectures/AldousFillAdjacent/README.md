@@ -1,6 +1,6 @@
 # Proof of a corrected form of Aldous and Fill’s Example 7.22 on cyclic adjacent transpositions
 
-**Abstract.** Place $m$ cards on a circle. At each step choose uniformly among a hold and the $m$ neighboring swaps. For independent uniform starting and target decks, the mean first hitting time $\tau_m$ satisfies
+**Abstract.** Place $m$ cards on a circle. At each step choose uniformly among a hold and the $m$ neighboring swaps. Starting from a uniform deck, count the steps until the first visit to an independent uniform target, counting zero if they agree initially. The mean hitting time $\tau_m$ satisfies
 
 $$
 \frac{\tau_m}{m!}=1+\frac2m+O(m^{-2}).
@@ -10,7 +10,9 @@ Aldous and Fill [1, Example 7.22] predicted a coefficient of one. Two events con
 
 ## A finite return expansion
 
-Fix the identity as target by symmetry. Let $N=m!$, let $\delta$ indicate the identity, and put $p_j=(P^j\delta)(1)$ for the transition operator $P$. For $m\ge3$ the moves are distinct involutions. Thus $P$ is symmetric and $p_1=p_2=1/(m+1)$.
+Fix the identity as target by symmetry. Let $N=m!$, let $\delta$ indicate the identity, and put $p_j=(P^j\delta)(1)$ for the transition operator $P$. For $m\ge3$ the moves are distinct and each is its own inverse. Thus $P$ is symmetric and $p_1=p_2=1/(m+1)$.
+
+Aldous [2] obtained the leading asymptotic for adjacent swaps on a line. Here the cyclic shuffle admits a finite expansion in the return probabilities.
 
 The hitting time has finite mean. Every permutation is a product of at most $m$ transpositions, each implementable by at most $2m$ adjacent swaps. Padding by holds gives a uniformly positive chance of hitting within each block of $2m^2$ steps for fixed $m$. Hence the means stopped at time $t$ tend to the full mean.
 
@@ -45,6 +47,7 @@ Choose $r=7$. Returns at steps $3$ through $13$ contribute $O(m^{-2})$, and $B p
 
 **Formal verification.** Lean proves convergence of the stopped means, the finite return estimate, the explicit gap for $m\ge5$ and the corrected asymptotic, and refutes the predicted error of order $m^{-2}$ about $1+1/m$. Discovered using GPT-6.2 Astra.
 
-## Reference
+## References
 
 1. D. Aldous and J. A. Fill. [Reversible Markov Chains and Random Walks on Graphs](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch7.S2.html). Monograph, Chapter 7, Example 7.22, pp. 255–256.
+2. D. J. Aldous. [Random walks on finite groups and rapidly mixing Markov chains](https://www.numdam.org/item/SPS_1983__17__243_0/). *Séminaire de probabilités* **17** (1983), 243–297, §§4.10 and 8.

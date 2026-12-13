@@ -4,7 +4,7 @@
 
 ## The model
 
-At width $u$ each participant independently selects a uniform subset of $d$ distinct tips. The selected tips cease to be tips and $k$ new vertices become tips. If the union of the selections has size $r$, the width changes by $j=k-r$. Jacob and coauthors [1, §VIII.C] asked about recurrence and stationarity. Their mean drift already gives a recurrence criterion. We use a stronger estimate to control the tail.
+At width $u$ each participant independently selects a uniform subset of $d$ distinct tips. The selected tips cease to be tips and $k$ new vertices become tips. If the union of the selections has size $r$, the width changes by $j=k-r$. Jacob and coauthors [1, §VIII.C] asked about recurrence and stationarity. Their Theorem 4(a) already gives the drift needed for Foster’s recurrence criterion. A particular tip survives with probability $(1-d/u)^k$, so the mean increment $k-u(1-(1-d/u)^k)$ tends to $k(1-d)<0$. Bramas [2] treated a related model with Poisson arrivals. We use a stronger drift estimate to determine the tail for a fixed batch.
 
 **Theorem.** For integers $2\le d<k$, the chain on $k,k+1,\ldots$ is positive recurrent and has a stationary distribution. Under every stationary distribution the width $U$ satisfies
 
@@ -26,7 +26,7 @@ For $0\le j\le h$, the contribution of that jump to the expected ratio $V(x+j)/V
 
 From $x=0$ this bounds the expected value of $V$ uniformly in time. The averages of the first $n$ laws are tight since $V$ tends to infinity. A diagonal subsequence converges pointwise to a probability law. Applying $P$ changes each average by the difference of two laws divided by $n$. Each state has finitely many predecessors, so the limit is stationary.
 
-Every union size between $d$ and $\min(u,kd)$ is attainable. Start with $d$ tips and add up to $d$ new ones per participant, filling from existing tips. In particular both unit jumps are possible wherever their endpoints exist. Hence any stationary law $\pi$ assigns positive mass to every state. In a stationary path through time $n$, the events that the last visit to $a$ occurred $t$ steps ago are disjoint for $0\le t\le n$. Their probabilities sum to $\pi(a)\sum_{t=0}^n\Pr_a(T_a^+>t)\le1$, where $T_a^+$ is the first positive return time. This proves positive recurrence.
+Every union size between $d$ and $\min(u,kd)$ is attainable. Start with $d$ tips and add up to $d$ new ones per participant, filling from existing tips. In particular both unit jumps are possible wherever their endpoints exist. Write $\pi$ for any stationary law in the coordinate $x=u-k$. The unit jumps propagate positive mass from any one state to all others. In a stationary path through time $n$, the events that the last visit to $a$ occurred $t$ steps ago are disjoint for $0\le t\le n$. Their probabilities sum to $\pi(a)\sum_{t=0}^n\Pr_a(T_a^+>t)\le1$, where $T_a^+$ is the first positive return time. This proves positive recurrence.
 
 ## Matching the two tail bounds
 
@@ -42,6 +42,7 @@ Conversely the largest jump $h$ occurs exactly when all selections coincide. Its
 
 **Formal verification.** Lean counts outcomes in the uniform subset model, proves finite mean return at every state and existence of a stationary law, and proves the tail limit in physical width for every such law. Discovered using GPT-6.2 Astra.
 
-## Reference
+## References
 
 1. F. Jacob, C. Beer, N. Henze and H. Hartenstein. [Analysis of the Matrix Event Graph replicated data type](https://doi.org/10.1109/ACCESS.2021.3058576). *IEEE Access* **9** (2021), §§VIII.A–C, Theorem 4(a).
+2. Q. Bramas. [The stability and the security of the Tangle](https://doi.org/10.4230/OASIcs.Tokenomics.2019.8). *Tokenomics 2019*, OASIcs **71**, article 8, §3.

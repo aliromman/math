@@ -1,4 +1,4 @@
-# Proof of Khovanova and Wang’s uniform final shadow conjecture for two-sided chip dispersion
+# Proof of Khovanova and Wang’s Conjecture 7.1 on uniform final shadows in two-sided chip dispersion
 
 **Abstract.** Start with $N\ge2$ chips in consecutive rooms of the integer line. In the final configuration one gap contains two empty rooms and all other gaps contain one. We prove Khovanova and Wang’s Conjecture 7.1 [1] that the exceptional gap is uniform among its $N-1$ possible positions. The proof uses a rational function whose conditional mean is unchanged by every move.
 
@@ -42,8 +42,8 @@ $$
 
 All vectors in the sum have pole order at most $N-2$, so $p_1=p_{N-1}$. By induction from the single coefficient at $N=2$, the successive differences are constant. They sum to zero, hence vanish. Taking the $p_r$ to be the terminal probabilities yields $p_r=1/(N-1)$.
 
-**Formal verification.** Lean identifies cuts with adjacent occupied pairs and proves termination and the Laurent coefficient identities. With $n=N-1$ it verifies that every shadow indicator has expectation $1/n$ at all sufficiently late times. Discovered using GPT-6.2 Astra.
+**Formal verification.** Lean identifies cuts with adjacent occupied pairs and proves termination and the Laurent coefficient identities. With $n=N-1$ it verifies that the indicator of each of the $n$ possible final shadows has expectation $1/n$ at all sufficiently late times. Discovered using GPT-6.2 Astra.
 
 ## Reference
 
-1. T. Khovanova and R. Wang. [Ending states of a special variant of the chip-firing algorithm](https://ecajournal.kms-ks.org/Volume2024/ECA2024_S2A20.pdf). *Enumerative Combinatorics and Applications* **4** (2024), S2A20, §7.1, Conjecture 7.1.
+1. T. Khovanova and R. Wang. [Ending states of a special variant of the chip-firing algorithm](https://ecajournal.kms-ks.org/Volume2024/ECA2024_S2A20.pdf). *Enumerative Combinatorics and Applications* **4** (2024), no. 3, S2R20, §7.1, Conjecture 7.1.

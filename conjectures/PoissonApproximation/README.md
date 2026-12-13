@@ -2,7 +2,7 @@
 
 **Abstract.** For every positive integer $n$ and every common mean $0\le r\le1$, the Kolmogorov distance between the binomial and Poisson laws is attained at zero. This proves equation (84) of Nagaev and Chebotarev [1] at mean one and extends the exact range $r\le2-\sqrt2$ of Adell, Anoz and Lekuona [2].
 
-**Theorem.** With $d_K$ the supremum of the absolute difference of the distribution functions over real thresholds,
+**Theorem.** Let $d_K$ denote the supremum of the absolute difference of the distribution functions over real thresholds. For any integer $n\ge1$ and $0\le r\le1$,
 
 $$
 d_K\bigl(\operatorname{Bin}(n,r/n),\operatorname{Pois}(r)\bigr)
@@ -19,7 +19,7 @@ $$
 (n-1)\log(1/q)\le(n-1)r/(n-r)\le r.
 $$
 
-For $3\le j\le n$ the arithmetic mean of $n,n-1,\ldots,n-j+1$ is at most $n-1\le nq$. Consequently
+For $3\le j\le n$ the arithmetic mean of $n,n-1,\ldots,n-j+1$ is at most $n-1\le nq$. By the arithmetic–geometric mean inequality,
 
 $$
 \frac{B_j}{P_j}=e^r q^n\frac{n(n-1)\cdots(n-j+1)}{(nq)^j}\le1.
