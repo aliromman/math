@@ -41,5 +41,5 @@ The deficit also has a local interpretation. Counting shared vertices among the 
 
 ## References
 
-1. S. Elizalde, M. Plante, T. Roby and B. E. Sagan. [Rowmotion on fences](https://doi.org/10.5802/alco.256). *Algebraic Combinatorics* **6** (2023), Conjecture 5.4(b), p. 35.
-2. Mertin and Poznanović. [Toggleability spaces of fences](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p46/pdf/). *Electronic Journal of Combinatorics* **31** (2024), P4.46, §5.
+1. S. Elizalde, M. Plante, T. Roby and B. E. Sagan. [Rowmotion on fences](https://doi.org/10.5802/alco.256). *Algebraic Combinatorics* **6** (2023), 17–36, Conjecture 5.4(b), p. 35.
+2. A. Mertin and S. Poznanović. [Toggleability spaces of fences](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p46/pdf/). *Electronic Journal of Combinatorics* **31** (2024), P4.46, §5.

@@ -1,4 +1,4 @@
-# Solution to Ferroni and Schröter’s Problem 3.5 on prefixes of matroid face vectors
+# Solution to Ferroni and Schröter’s Problem 3.5 on the initial entries of matroid base polytope f-vectors
 
 **Abstract.** For every nonnegative integer $c$ there are two connected rank-two matroids on equally many elements whose base polytopes agree in the first $c$ face counts and differ by one facet. The construction hides a parity distinction from all faces with small support.
 
@@ -12,11 +12,11 @@ $$
 (S,j,b),\qquad j\in S,\qquad b\in\lbrace0,1\rbrace.
 $$
 
-One matroid uses the classes with $|S|$ even, the other those with $|S|$ odd. A basis is any pair from distinct classes. This satisfies basis exchange, since after one element is removed at least one member of any other basis lies outside the remaining class. There are at least three classes of each parity. Thus any two elements have a common partner forming a basis with either, which gives connectedness. For each fixed $j$, toggling any other label pairs up the two parities. The ground sets therefore have the same size $n$.
+One matroid uses the classes with $|S|$ even, the other those with $|S|$ odd. A basis is any pair from distinct classes. For basis exchange, remove an element of one basis absent from a second. At least one element of the second lies outside the class of the remaining element, so it supplies a valid replacement. There are at least three classes of each parity. Any two elements therefore have a common partner forming a basis with either. Equivalently, each pair belongs to a circuit, either the pair itself in one class or a triple from three different classes. Thus the matroids are connected. For each fixed $j$, toggling any other label pairs up the two parities. The ground sets therefore have the same size $n$.
 
 ## The support of a face
 
-The base polytope is the convex hull of the basis indicators. A nonempty face consists of the maximizing bases for some real element weights, with each basis weighted by the sum of its two entries. Call the union of those bases its support. On a support of size $s$ there are just two possibilities.
+The base polytope is the convex hull of the basis indicators. A nonempty face is determined by the maximizing bases for some real element weights, with each basis weighted by the sum of its two entries. Call the union of those bases its support. On a support of size $s$ there are just two possibilities.
 
 * If the largest weight occurs in at least three classes, the maximizing bases are all pairs on the support from distinct classes. The dimension is $s-1$. Indeed any two elements have a common partner in a third class, so the differences of basis indicators span the entire coordinate-sum-zero space on the support.
 * Otherwise the maximizing pairs form a complete bipartite graph. With two highest classes take the top elements of each. With a single highest class take its top elements against all highest elements outside it. The dimension is $s-2$. The coordinate sums on the two sides are separately fixed, and differences within each side are realized using a common partner.

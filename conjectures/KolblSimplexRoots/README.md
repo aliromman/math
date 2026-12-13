@@ -1,4 +1,4 @@
-# Proof of Kölbl’s Conjecture 3 on canonical-line roots of Ehrhart polynomials
+# Proof of Kölbl’s Conjecture 3 on canonical-line Ehrhart roots of reflexive polytopes with unimodal numerators
 
 **Abstract.** Among reflexive polytopes with unimodal Ehrhart numerator, the standard reflexive simplex maximizes the span of the roots on $\operatorname{Re}z=-1/2$. A summation by parts proves the comparison in every dimension. It requires only a prescribed position of the peak, even for nonsymmetric numerators.
 
@@ -10,7 +10,13 @@ $$
 E_h(z)=\sum_{j=0}^d h_j\binom{z+d-j}{d}.
 $$
 
-The numerator coefficients are nonnegative integers with $h_0=1$. A reflexive polytope contains the origin in its interior and has a lattice polar. Its numerator is symmetric. The standard reflexive simplex with vertices $e_1,\ldots,e_d,-\sum_i e_i$ has all coefficients one [1].
+Here the $h_j$ are the coefficients of the Ehrhart numerator, defined by
+
+$$
+\sum_{n\ge0} E_h(n)t^n=\frac{\sum_{j=0}^d h_j t^j}{(1-t)^{d+1}}.
+$$
+
+Expanding the denominator gives the binomial formula above. The numerator coefficients are nonnegative integers with $h_0=1$. A reflexive polytope contains the origin in its interior and has a lattice polar. Its numerator is symmetric. The standard reflexive simplex with vertices $e_1,\ldots,e_d,-\sum_i e_i$ has all numerator coefficients one [1]. Bey, Henk and Wills [2] studied its roots. Braun and Develin [3, Theorem 2.2] give the canonical-line property and the asymptotic height of the outermost roots.
 
 Let $I(h)$ denote the real convex hull in $\mathbb C$ of those zeros of $E_h$ on the canonical line $\operatorname{Re}z=-1/2$. Kölbl [1, Conjecture 3] asked for the following inclusion in the reflexive unimodal case, having verified the comparison through dimension nine.
 

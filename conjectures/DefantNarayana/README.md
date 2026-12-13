@@ -1,6 +1,6 @@
 # Disproof of real-rootedness for Narayana sums of generalized permutohedra in Defant’s Question 6.1
 
-**Abstract.** A translate of the Fano matroid base polytope has 28 lattice points and a Narayana sum with four nonreal roots. This answers the generalized-permutohedron part of Defant’s Question 6.1 [1]. The separate question about nestohedra is unaffected.
+**Abstract.** A translate of the Fano matroid base polytope has 28 lattice points and a Narayana sum with a nonreal zero. This answers the generalized-permutohedron part of Defant’s Question 6.1 [1]. The construction uses only seven coordinates.
 
 ## Translating the Fano configuration
 
@@ -19,7 +19,9 @@ $$
 q_B=\mathbf1+\mathbf1_A+\mathbf1_B,\qquad P=\operatorname{conv}\lbrace q_B\rbrace_B.
 $$
 
-Here $\mathbf1_S$ denotes an indicator vector. This translate of a matroid base polytope is an integral generalized permutohedron. Indeed, the symmetric basis exchange property gives exactly the simultaneous unit transfers between lattice points in the characterization of [1]. Each coordinate lies between consecutive integers, so a convex combination giving an integer vector must use points identical in every coordinate. Thus there are no further lattice points.
+Here $\mathbf1_S$ denotes an indicator vector. Each coordinate ranges between two consecutive integers. A convex combination giving an integer vector must therefore use points identical in every coordinate. The displayed points are all the lattice points of $P$. They have positive coordinates with sum 13.
+
+To check the exchange characterization of an integral generalized permutohedron [1], take bases $B,C$ and $i\in B\setminus C$. Expand $i$ in the basis $C$. Some vector $j$ with nonzero coefficient lies outside the span of $B\setminus\lbrace i\rbrace$, since $i$ itself does. Thus $j\in C\setminus B$. Replacing $i$ by $j$ in $B$ preserves independence, and the nonzero coefficient allows the reverse replacement in $C$. On the two lattice points these exchanges are opposite unit transfers.
 
 ## The obstruction
 
@@ -33,9 +35,12 @@ $$
 
 The identity $28Q(x)=(14x^2+37x+14)^2+3x^2$ makes $Q$ strictly positive on the real line. Hence all four of its roots, counted with multiplicity, are nonreal.
 
+Defant proved log-concavity for Narayana sums of translated matroid base polytopes [3, Proposition 8.1]. This example separates that property from real-rootedness. The Fano construction addresses the generalized-permutohedron question only. Defant’s revised preprint [3, §§9.1 and 9.3] credits Tuong Le, Shouda Wang and Krishna Menon with a different counterexample. Their integral binary nestohedron answers both parts of Question 6.1.
+
 **Formal verification.** Lean checks positivity of coordinates, equal coordinate sums, distinctness and symmetric exchange for the 28 points. It verifies the polynomial identity and proves the existence of a nonreal zero. Discovered using GPT-6.2 Astra.
 
 ## References
 
 1. C. Defant. [Fertilitopes](https://doi.org/10.1007/s00454-023-00488-y). *Discrete & Computational Geometry* **70** (2023), 713–752, Question 6.1.
 2. Y.-B. Choe, J. G. Oxley, A. D. Sokal and D. G. Wagner. [Homogeneous multivariate polynomials with the half-plane property](https://arxiv.org/abs/math/0202034). *Advances in Applied Mathematics* **32** (2004), 88–187, Example 11.1.
+3. C. Defant. [Log-concavity in Narayana transforms and stack-sorting fibers](https://arxiv.org/abs/2611.13479v2). arXiv:2611.13479v2 (2026).
