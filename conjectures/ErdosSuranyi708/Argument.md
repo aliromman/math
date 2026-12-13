@@ -137,7 +137,7 @@ $$
 
 Here and below $p$ in a sum runs over primes. For $k=2$ the left side decreases whenever the cutoff passes an odd prime $p>L/3$. The two higher levels cost $48$ together. The first costs at most $60$ if $p\le L/2$ and $36$ otherwise, whereas the first term drops by $144$ or $96$, respectively.
 
-The finite check is now one inequality per length, with one exception. Sieve the primes through $9215$. For each $L=2,\ldots,9215$ except $7$, take $k=2$ and $y=\max(2,\lfloor L/3\rfloor)$. Sum the three terms for each odd prime up to $y$, using $\lceil L/d\rceil=1+\lfloor(L-1)/d\rfloor$. All inequalities hold. For $L=7$ use $k=1$ at each actual cutoff $y=3,5,7$.
+The finite check is now one inequality per length, with one exception. Sieve the primes through $9215$. For each $L=2,\ldots,9215$ except $7$, take $k=2$ and $y=\max(2,\lfloor L/3\rfloor)$. Sum the three terms for each odd prime up to $y$, using $\lceil L/d\rceil=1+\lfloor(L-1)/d\rfloor$. The minimum of the right side of (F) minus the left side is zero. For $L=7$ use $k=1$ at each actual cutoff $y=3,5,7$, giving differences $24,12,12$ respectively.
 
 ## 3. Two estimates from factorials
 
@@ -254,7 +254,7 @@ $$
 \right\rfloor
 $$
 
-over primes $p\le b$ and compares the total with $250600000$. Each summand bounds the corresponding term scaled by $10^8$ from above. As $\log b\ge11$ and $\log\log b\ge2.402$, we get
+over primes $p\le b$. The total is $249400505<250600000$. Each summand bounds the corresponding term scaled by $10^8$ from above. As $\log b\ge11$ and $\log\log b\ge2.402$, we get
 
 $$
 H(n)\le\log\log n+\frac{T(n)-1/2}{\log n}+0.15

@@ -181,7 +181,14 @@ $$
 
 The restriction on the left is crucial. We show that losing the terms it excludes costs at most the difference between thresholds one and two.
 
-Order the levels by prime, then by exponent. Write $\Delta_a f(u)=f(u+a)-f(u)$. The averaging operator for a level of value $a$ is $1+\Delta_a/2$. In the product of these operators, telescope first over the levels $(p,i)$. In each increment telescope again over the preceding levels with prime $q<p$, keeping the earlier levels at $p$ fixed. The term with only prime $p$ vanishes because its total value is at most one. Thus $F(t)$ is a sum over pairs $(p,i),(q,j)$ with $q<p$ of nonnegative terms
+Order the levels by prime, then by exponent. Write $\Delta_a f(u)=f(u+a)-f(u)$. The averaging operator for a level of value $a$ is $T_a=1+\Delta_a/2$. For a list of values $a_1,\ldots,a_m$, successive partial products give
+
+$$
+\prod_{\ell=1}^m T_{a_\ell}
+=1+\tfrac12\sum_{\ell=1}^m\Delta_{a_\ell}\prod_{s<\ell}T_{a_s}.
+$$
+
+Apply this identity to $h$ at zero and multiply by two. The constant term vanishes. For each increment at $(p,i)$ apply the identity again to the product over primes below $p$, leaving the earlier levels at $p$ fixed. The term involving only $p$ vanishes because its total value is at most one. Thus $F(t)$ is a sum over pairs $(p,i),(q,j)$ with $q<p$ of nonnegative terms
 
 $$
 \tfrac12\mathbb E\thinspace \Delta_{c_{pi}}\Delta_{c_{qj}}h(X).
