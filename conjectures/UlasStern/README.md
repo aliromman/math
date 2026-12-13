@@ -16,7 +16,7 @@ $$
 h_n=\frac23(2^{2n}-1)(2^{2n+1}+1)+1,\qquad n\ge0.
 $$
 
-The first quadratic identity in the proof of [1, Theorem 3.1] already suggests positivity. For the consecutive Stern values $X,Y$ used there, completing the square gives $4B_{h_n}=(2Y+(t+2)X)^2+3t^2X^2$. If $t\ne0$, the binary steps on consecutive values are invertible, so $X,Y$ cannot vanish together. At $t=0$ all odd indices give one.
+The first quadratic identity in the proof of [1, Theorem 3.1] already suggests positivity. Set $j=(4^n-1)/3$, $X=B_j(t)$ and $Y=B_{j+1}(t)$. Completing the square in that identity gives $4B_{h_n}=(2Y+(t+2)X)^2+3t^2X^2$. If $t\ne0$, the binary steps on consecutive values are invertible, so $X,Y$ cannot vanish together. At $t=0$ all odd indices give one.
 
 We derive a second form that works over any commutative ring and also accounts for the prime divisors.
 
@@ -60,4 +60,4 @@ Lean verifies the norm over commutative rings, positivity over $\mathbb R$ and b
 
 ## Reference
 
-1. M. Ulas. [Strong arithmetic property of certain Stern polynomials](https://arxiv.org/abs/1909.10844). arXiv:1909.10844 (2019), Theorem 3.1 and Conjecture 4.4.
+1. M. Ulas. [Strong arithmetic property of certain Stern polynomials](https://arxiv.org/abs/1909.10844). arXiv:1909.10844 (2019), Theorem 3.1 and Conjecture 4.4. [Published version](https://publi.math.unideb.hu/paper/2376), *Publicationes Mathematicae Debrecen* **96** (2020), 401–422.

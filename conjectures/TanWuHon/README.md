@@ -1,10 +1,10 @@
 # Solution to Tan, Wu and Hon’s Problem 1 on the periodicity threshold for partitions avoiding a prescribed sum
 
-**Abstract.** A partition avoids $f$ if no submultiset of its parts has sum $f$. Write $\rho(f,n)$ for the largest number of parts in such a partition of $n$. If $L$ is the least positive integer not dividing $f$, then increasing the total $f+r$ by $L$ increases the optimum by one whenever $r\ge f$ and $r>2(f-1)L$. We prove that this threshold has the right order and determine the last failure exactly for odd $f\ge3$.
+**Abstract.** A partition of a positive integer into positive parts avoids $f$ if no submultiset of its parts has sum $f$. Write $\rho(f,n)$ for the largest number of parts in such a partition of $n$. If $L$ is the least positive integer not dividing $f$, then increasing the total $f+r$ by $L$ increases the optimum by one whenever $r\ge f$ and $r>2(f-1)L$. We prove that this threshold has the right order and determine the last failure exactly for odd $f\ge3$.
 
 ## The periodicity problem
 
-Tan, Wu and Hon [1, Corollary 3.1] express the minimum number of comparisons in their tiny-pan coin-weighing problem as $f+r-\rho(f,f+r)$. They proved eventual periodicity of the increment beyond $L((L+1)(f-1)+\lceil f/L\rceil)$ and asked for a smaller threshold.
+Tan, Wu and Hon [1, Corollary 3.1] express the minimum number of comparisons in their tiny-pan coin-weighing problem as $f+r-\rho(f,f+r)$. They proved eventual periodicity of the increment beyond $L((L+1)(f-1)+\lceil f/L\rceil)$ and proposed the smaller threshold below in [1, §5, Problem 1].
 
 **Theorem.** Let $1\le f\le r$ be integers and let $L$ be as above. Then
 
@@ -66,7 +66,7 @@ Only the following short ranges $r\le L(h-1)$ remain above the threshold. The fi
 | 4 | 3 | 19–24 | 8, 8, 8 |
 | 6 | 4 | 41–56 | 12, 13, 13, 12 |
 
-To compute the table, start at total zero with attainable set $\lbrace0\rbrace$ and length zero. Append each possible positive part $j$ within the target total, replace $A$ by $A\cup(A+j)$, and discard states containing $f$. Retain the greatest length at each total and attainable set. Future extensions depend only on this pair. This completes the upper threshold proof.
+To compute the table, start at total zero with attainable set $\lbrace0\rbrace$ and length zero. Append each possible positive part $j$ within the target total, replace $A$ by $A\cup(A+j)$, and discard states containing $f$. Sums above $f$ may be dropped because all parts are positive. Retain the greatest length at each total and attainable set. Future extensions depend only on this pair. This completes the upper threshold proof.
 
 ## A failure on the same scale
 

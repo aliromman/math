@@ -68,4 +68,4 @@ Lean verifies edge connectivity, the exhaustive exclusion of walks, the zero div
 ## References
 
 1. C. Mascia, G. Rinaldo and F. Romeo. [Primality of multiply connected polyominoes](https://doi.org/10.1215/00192082-8591560). *Illinois Journal of Mathematics* **64** (2020), 291–304.
-2. F. Navarra and A. A. Qureshi. [Recent advances in the theory of polyomino ideals](https://arxiv.org/abs/2511.22778). arXiv:2511.22778 (2025), §3.
+2. F. Navarra and A. A. Qureshi. [Recent advances in the theory of polyomino ideals](https://arxiv.org/abs/2511.22778). *Galois Journal of Algebra* **1** (2025), 51–87, §3.

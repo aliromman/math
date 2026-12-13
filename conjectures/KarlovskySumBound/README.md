@@ -56,6 +56,6 @@ Lean verifies the bound and the necessary equalities. The converse construction 
 
 ## References
 
-1. P. Karlovsky. [Diophantine equations relating sums and products of positive integers](https://doi.org/10.3390/math9212779). *Mathematics* **9** (2021), article 2779, §9.
-2. J. Bukor, P. Filakovszky and J. T. Tóth. [On the Diophantine equation](https://journals.us.edu.pl/index.php/AMSIL/article/view/14169) $x_1x_2\cdots x_n=h(n)(x_1+\cdots+x_n)$. *Annales Mathematicae Silesianae* **12** (1998).
-3. C. Sándor and M. Zakarczemny. [Some notes on Erdős' last equation](https://arxiv.org/abs/2611.20799). arXiv:2611.20799 (2026).
+1. P. Karlovsky. [Diophantine equations relating sums and products of positive integers: computation-aided study of parametric solutions, bounds, and distinct-term solutions](https://doi.org/10.3390/math9212779). *Mathematics* **9** (2021), article 2779, §9.
+2. J. Bukor, P. Filakovszky and J. T. Tóth. [On the Diophantine equation](https://journals.us.edu.pl/index.php/AMSIL/article/view/14169) $x_1x_2\cdots x_n=h(n)(x_1+\cdots+x_n)$. *Annales Mathematicae Silesianae* **12** (1998), 123–130.
+3. C. Sándor and M. Zakarczemny. [Some notes on Erdős' last equation](https://doi.org/10.1007/s40993-025-00675-1). *Research in Number Theory* **11** (2025), article 94.
