@@ -1,35 +1,40 @@
-# Disproof of Defant and Lin’s Conjecture 10.2 on down-degree homometry in ν-Tamari lattices
+# Down-degree homometry fails for rowmotion on a ν-Tamari lattice
 
-For the path $\nu=EENENENNEEEEEN$, two orbits of rowmotion in the same $\nu$-Tamari lattice have length six. Their total down-degrees are
+**Abstract.** For $\nu=EENENENNEEEEEN$, two rowmotion orbits have length six but total down-degrees 18 and 17. This disproves Defant and Lin’s Conjecture 10.2 [1]. We give both cycles and a direct check using only the order on bracket vectors.
 
-$$3+3+4+3+2+3=18,\qquad 3+2+4+2+4+2=17.$$
+## Computing rowmotion from the order
 
-The down-degree counts how many elements lie immediately below a lattice element. Defant and Lin conjectured that two rowmotion orbits of the same length always have the same total down-degree. The six steps give orbit averages $3$ and $17/6$. [Defant and Lin, *Rowmotion on $`m`$-Tamari and biCambrian lattices*, Conjecture 10.2](https://doi.org/10.5070/C64163852)
+The down-degree of a lattice element is its number of lower covers. The conjecture says that in a fixed $\nu$-Tamari lattice the length of a rowmotion orbit determines the sum of its down-degrees.
 
-## The two cycles
+Let $h_i$ be the height after $i$ steps of the path, starting at $h_0=0$. Write $f_k$ for the last index at height $k$. In the bracket model [1, Definition 3.2], a vector $b$ satisfies
 
-Use the authors’ bracket vectors. The path has five north steps and nine east steps. Each vector has 15 entries, indexed from 0. Positions $2,4,6,7,13,14$ are fixed at $0,1,2,3,4,5$, respectively. Each string in the table gives the nine remaining entries in order. Rowmotion moves down each column and then returns to the first row.
+$$
+h_i\le b_i\le5,\qquad b_{f_k}=k,\qquad b_j\le b_i\quad(i<j\le f_{b_i}).
+$$
 
-| First vector | Down-degree | Second vector | Down-degree |
-| --- | ---: | --- | ---: |
-| `005355554` | 3 | `333344444` | 3 |
-| `553255544` | 3 | `501255555` | 2 |
-| `532255444` | 4 | `333355554` | 4 |
-| `321254444` | 3 | `501255544` | 2 |
-| `211244444` | 2 | `333355444` | 4 |
-| `101555555` | 3 | `501254444` | 2 |
+The order is componentwise and the meet is componentwise minimum. For a vector $x$, let $C(x)$ be the maximal vectors strictly below $x$. Put $p(x)$ equal to the meet of $x$ and all members of $C(x)$. By [1, Proposition 2.2], rowmotion sends $x$ to the greatest $y$ with $x\wedge y=p(x)$.
 
-The verification uses the componentwise order on all 427 valid bracket vectors. For a vector $x$, let $p$ be the componentwise minimum of $x$ and its lower covers. By Proposition 2.2 of Defant and Lin, the next vector is the greatest $y$ for which $x\wedge y=p$. For each table entry the proof checks the full set of lower covers and verifies this greatest-element condition against every vector. Thus the degree counts and the cyclic transitions both follow from the lattice order. [Defant and Lin, §§2.3 and 3.2](https://escholarship.org/uc/item/5x945586)
+## Two orbits
 
-A second search used the Young diagram $(9,4,4,3,2)$. Theorem 1.1 of Adenbaum, Barnard, Ceballos, Chenevière, Defant, Hopkins, Müller, Rubey and Striker identifies the orbit lengths and down-degree sums for the distributive and ordinary lattices of the same path. Eu, Hioe and Lee record the original conjecture as Conjecture 2.5 and extend it to alternate Tamari lattices in Conjecture 5.1. A search for prior counterexamples found none. [Adenbaum et al., Theorem 1.1](https://arxiv.org/abs/2609.12983) · [Eu, Hioe and Lee, Conjectures 2.5 and 5.1](https://arxiv.org/abs/2605.29431)
+Here $(f_0,\ldots,f_5)=(2,4,6,7,13,14)$. Omit these fixed positions and write the remaining nine entries in order. Each half of the table gives the vector, its meet with its lower covers and its down-degree. Read downward and wrap the last row back to the first.
 
-## Verification
+| First orbit | Meet | Degree | Second orbit | Meet | Degree |
+|---|---|---:|---|---|---:|
+| 005355554 | 003255544 | 3 | 333344444 | 301244444 | 3 |
+| 553255544 | 532255444 | 3 | 501255555 | 301255554 | 2 |
+| 532255444 | 321254444 | 4 | 333355554 | 301255544 | 4 |
+| 321254444 | 211244444 | 3 | 501255544 | 301255444 | 2 |
+| 211244444 | 101244444 | 2 | 333355444 | 301254444 | 4 |
+| 101555555 | 001355554 | 3 | 501254444 | 301244444 | 2 |
 
-```sh
-# Run at the merge commit for PR #54.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+The following finite calculation verifies the table. Start with the empty suffix and insert entries from right to left. At a free position try each integer $k$ from $h_i$ to 5. Keep it exactly when all entries already placed through position $f_k$ are at most $k$. At a fixed position insert only its prescribed height. This gives 427 vectors, since each bracket condition is tested as soon as its left endpoint is inserted.
 
-OpenAI Codex found the two orbits, checked them against the bracket-vector rowmotion algorithm and the lower-cover order, and wrote the Lean proof.
+For each row vector $x$, list its strict predecessors and discard any lying below another strict predecessor. Counting and taking minima gives the degree and meet shown. Finally retain all vectors $z$ with $\min(x,z)=p(x)$ coordinatewise. Their componentwise maximum is the next listed vector, itself in the retained set. This checks the greatest-element condition even at the wraparound.
 
-Colin Defant and James Lin, Rowmotion on m-Tamari and biCambrian lattices, Conjecture 10.2. [Publication](https://escholarship.org/content/qt5x945586/qt5x945586.pdf)
+The six entries in each orbit are distinct. Their degree sums are $3+3+4+3+2+3=18$ and $3+2+4+2+4+2=17$, as required.
+
+**Formal verification.** Lean generates the bracket lattice, checks the lower covers and greatest-element tests, and proves the two cycles have equal lengths and unequal sums.
+
+## Reference
+
+1. C. Defant and J. Lin. [Rowmotion on m-Tamari and biCambrian lattices](https://doi.org/10.5070/C64163852). *Combinatorial Theory* **4** (2024), no. 1, §§2.3 and 3.2, Conjecture 10.2.

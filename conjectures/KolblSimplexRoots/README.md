@@ -1,40 +1,58 @@
-# Proof of Kölbl’s Conjecture 3 on canonical-line Ehrhart roots of reflexive polytopes with unimodal numerators
+# Kölbl’s conjecture on canonical-line roots of Ehrhart polynomials
 
-Among reflexive lattice polytopes with unimodal Ehrhart numerator, the standard reflexive simplex attains the greatest height of a root on the line $\mathop{\mathrm{Re}}z=-1/2$, in every positive dimension. Max Kölbl proved the bound through dimension nine and asked whether unimodality suffices in higher dimensions. [Kölbl, *Properties of Ehrhart Polynomials Whose Roots Lie on the Canonical Line*, Proposition 4 and Conjecture 3 (2025)](https://math.colgate.edu/~integers/z68/z68.pdf#page=12)
+**Abstract.** Among reflexive polytopes with unimodal Ehrhart numerator, the standard reflexive simplex maximizes the span of the roots on $\operatorname{Re}z=-1/2$. A summation by parts proves the comparison in every dimension. It requires only a prescribed position of the peak, even for nonsymmetric numerators.
 
-A lattice polytope $P$ has vertices with integer coordinates. Its Ehrhart polynomial $E_P(n)$ counts the lattice points in the dilation $nP$. In dimension $d$, write its polynomial in the binomial basis as
+## The comparison
 
-$$E_P(z)=\sum_{j=0}^d h_j\binom{z+d-j}{d}.$$
+For a lattice polytope $P$ of dimension $d$, the Ehrhart polynomial counts the lattice points of $nP$ at nonnegative integers $n$. Write
 
-The coefficients $h_j$ are nonnegative integers and $h_0=1$. Reflexivity makes them symmetric. The conjecture assumes that they increase weakly to the middle and then decrease weakly. For the standard simplex with vertices $e_1,\ldots,e_d,-\sum e_i$, every $h_j=1$. The formal result also covers asymmetric coefficient sequences with a middle peak.
+$$
+E_h(z)=\sum_{j=0}^d h_j\binom{z+d-j}{d}.
+$$
 
-## Proof
+The numerator coefficients are nonnegative integers with $h_0=1$. A reflexive polytope contains the origin in its interior and has a lattice polar. Its numerator is symmetric. The standard reflexive simplex with vertices $e_1,\ldots,e_d,-\sum_i e_i$ has all coefficients one [1].
 
-Write $z=-1/2+iy$ with $y>0$ and put $D=d+1$. For $d\ge2$, let $T$ be the unique positive solution of
+Let $I(h)$ denote the real convex hull in $\mathbb C$ of those zeros of $E_h$ on the canonical line $\operatorname{Re}z=-1/2$. Kölbl [1, Conjecture 3] asked for the following inclusion in the reflexive unimodal case, having verified the comparison through dimension nine.
 
-$$\sum_{r=0}^{d}\arctan\frac{r+1/2}{T}=\pi.$$
+**Theorem.** Suppose $h_0,\ldots,h_d$ are nonnegative integers, $h_0>0$, and the sequence increases weakly up to index $\lfloor d/2\rfloor$ and decreases weakly thereafter. Then $I(h)\subseteq I(\mathbf1)$.
 
-To see why this height controls the roots, set $C_j=\prod_{r=0}^{D-1}(z+r+1-j)$. Taking a difference of consecutive products gives $D!\binom{z+d-j}{d}=C_j-C_{j+1}$. After division by $i^d$, the real part of $C_j$ has the sign of $\sin\phi_j$, where
+## The phase of a product
 
-$$\phi_j=\sum_{r=0}^{D-1}\arctan\frac{r+1/2-j}{y}.$$
+For $d\ge2$ put $D=d+1$. Let $T>0$ solve
 
-The angles decrease with $j$, and reversing the factors gives $\phi_{D-j}=-\phi_j$. At $y>T$ they all lie between $-\pi$ and $\pi$. Thus $\mathop{\mathrm{Re}}(C_j/i^d)$ is nonnegative in the first half and nonpositive in the second. Its first value is strictly positive.
+$$
+\sum_{r=0}^{d}\arctan\frac{r+1/2}{T}=\pi.
+$$
 
-Summation by parts gives
+The sum decreases continuously from $D\pi/2$ to zero. For $z=-1/2+iy$ with $y>0$, set
 
-$$D! E_P(z)= h_0C_0+\sum_{j=1}^d(h_j-h_{j-1})C_j-h_d C_D.$$
+$$
+C_j=\prod_{r=0}^{D-1}(z+r+1-j),\qquad
+\phi_j=\sum_{r=0}^{D-1}\arctan\frac{r+1/2-j}{y}.
+$$
 
-After division by $i^d$, every term has nonnegative real part. The first term has positive real part. Hence $E_P(z)\ne0$. At $y=T$, the endpoint products have equal modulus and their arguments differ by $2\pi$, so $C_0=C_D$. For the standard simplex the sum telescopes to $C_0-C_D$, proving equality. Complex conjugation gives the lower endpoint. Dimension one follows from a linear polynomial, and dimension zero has no roots.
+Each factor has argument $\pi/2$ minus the corresponding arctangent. Thus $C_j/i^d$ has argument $\pi/2-\phi_j$ modulo $2\pi$, and real part $|C_j|\sin\phi_j$.
 
-## Sources and verification
+The angles decrease with $j$. Reversing the factors gives $\phi_{D-j}=-\phi_j$. When $y>T$, all lie strictly between $-\pi$ and $\pi$. Consequently the real part just computed is nonnegative for $j\le D/2$ and nonpositive for $j\ge D/2$. At $j=0$ it is strictly positive.
 
-Kölbl gives the canonical-line formulation, the binomial expansion for the standard simplex, and computations in low dimension. Earlier work identified the extreme root of this simplex and its asymptotic growth. Searches by conjecture, simplex, and extremal root found no earlier proof of Kölbl's comparison for unimodal numerators in every dimension. [Bey, Henk and Wills, *Notes on the Roots of Ehrhart Polynomials*](https://doi.org/10.1007/s00454-007-1330-y) · [Braun and Develin, Theorem 2.2](https://arxiv.org/pdf/math/0610399#page=2)
+## Matching the signs
 
-From the repository root, run
+Consecutive products share $d$ factors, so $C_j-C_{j+1}=D!\binom{z+d-j}{d}$. Summation by parts gives
 
-```sh
-# Run at the merge commit for PR #21.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+$$
+D!E_h(z)=h_0 C_0+\sum_{j=1}^d(h_j-h_{j-1})C_j-h_d C_D.
+$$
 
-The statement defines reflexivity by the polar lattice polytope, the Ehrhart numerator by the lattice counts of all dilations, and the canonical span by the real convex hull of the roots on the indicated line. The comparison simplex uses its explicit polynomial from the source. OpenAI Codex derived the summation-by-parts proof and wrote the Lean formalization.
+After division by $i^d$ every term has nonnegative real part by the peak hypothesis. If $d$ is odd, the middle product has real part zero after division. The first term has strictly positive real part, excluding roots above $T$.
+
+At $y=T$ the endpoint products have equal moduli by reversal and their arguments differ by $2\pi$. Hence $C_0=C_D$, so the all-ones polynomial vanishes there by telescoping. Conjugation gives the lower endpoint and excludes roots below it. The segment between these two roots contains $I(h)$.
+
+In dimension one any root is real and the all-ones polynomial vanishes at $-1/2$. In dimension zero both spans are empty.
+
+**Formal verification.** Lean proves the inclusion for coefficient sequences and applies it to the counting identity at all dilations. The dilation at zero supplies $h_0=1$. The simplex is represented by its explicit all-ones formula.
+
+## References
+
+1. M. Kölbl. [Properties of Ehrhart polynomials whose roots lie on the canonical line](https://math.colgate.edu/~integers/z68/z68.pdf). *Integers* **25** (2025), #A68, Proposition 4 and Conjecture 3.
+2. C. Bey, M. Henk and J. M. Wills. [Notes on the roots of Ehrhart polynomials](https://doi.org/10.1007/s00454-007-1330-y). *Discrete & Computational Geometry* **38** (2007), 620–632.
+3. B. Braun and M. Develin. [Ehrhart polynomial roots and Stanley’s non-negativity theorem](https://arxiv.org/abs/math/0610399). arXiv:math/0610399, Theorem 2.2.
