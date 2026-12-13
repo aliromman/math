@@ -8,7 +8,7 @@ Leander and Linusson [1] conjectured positive correlation of the two path **abse
 
 The $\binom63 2^3=160$ outcomes are equiprobable. Of these, $40$ contain $s\to a$. Each of the two possible paths of length two occurs in eight outcomes, including one with the direct arc. They cannot both occur with three edges. Each path of length three accounts for one further outcome, since it uses all three edges. Hence $A$ occurs $40+2(8-1)+2=56$ times, as does $B$.
 
-For the joint event there are eight outcomes with both direct arcs, by choosing and orienting the last edge. If $s\to a$ alone is direct, the other path must go through $s$, through $a$, or through $s,a$ in that order. These give three outcomes, with three more by symmetry. With neither direct arc, both paths need at least two edges. A path of length three would use all edges and leave the other two terminals adjacent along the path, so both paths must have length two. Sharing an arc in the same direction leaves just the chains
+For the joint event there are eight outcomes with both direct arcs, by choosing and orienting the last edge. If $s\to a$ alone is direct, the other path must go through $s$, through $a$, or through $s,a$ in that order. These give three outcomes, with three more by symmetry. With neither direct arc, both paths need at least two edges. A path of length three would use all the edges. Its two internal vertices are the other pair of terminals, so the only possible path between them would be a direct arc. Both paths must therefore have length two. Sharing an arc in the same direction leaves just the chains
 
 $$
 s\to t\to a\to b,\qquad t\to s\to b\to a.

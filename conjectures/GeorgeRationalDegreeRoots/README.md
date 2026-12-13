@@ -8,7 +8,7 @@ $$
 
 George [1, §4.1] asked which negative rational numbers can be roots of $D_G$ at a prescribed order. The sum of the coefficients gives one divisibility condition. The parity of the degree sum supplies the other.
 
-**Theorem.** Let $p,q$ be coprime positive integers. A graph of order $n$ has degree root $-p/q$ if and only if $n=(p+q)k$ for a nonnegative integer $k$ which must be even when $n$ is even.
+**Theorem.** Let $p,q$ be coprime positive integers. For an integer $n\ge0$, there exists a simple graph of order $n$ with degree root $-p/q$ if and only if $n=(p+q)k$ for a nonnegative integer $k$ which must be even when $n$ is even.
 
 Equivalently, $p+q$ must divide $n$ at odd orders, and $2(p+q)$ must divide $n$ at even orders. In particular $-1$ occurs precisely at multiples of four. George’s Table 4.1 already gives the case $n=8$, where two disjoint edges and four isolated vertices have polynomial $4+4x$. Thus the suggested equality $p+q=n/2$ for even orders is too restrictive.
 
