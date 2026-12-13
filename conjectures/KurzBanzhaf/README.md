@@ -1,44 +1,52 @@
 # Proof of Kurz and Napel’s conjecture on a voter with half the Banzhaf power of each other voter
 
-For every committee of $n\geq 6$ voters, there is a voting rule under which each of the first $n-1$ voters can change the outcome exactly twice as often as the last voter. Its normalized Banzhaf power vector is
+For every $n\ge6$ there is a simple voting game with normalized Banzhaf vector
 
 $$
 \frac{(2,\ldots,2,1)}{2n-1}.
 $$
 
-Sascha Kurz and Stefan Napel verified the cases $6\leq n\leq18$ and conjectured the result for every $n\geq19$. Kurz restated the conjecture in *Ready for the design of voting rules?*, *Homo Oeconomicus* 32 (2015), 117–129. A simple game is a yes-or-no rule under which the empty coalition loses, the full coalition wins, and adding voters to a winning coalition preserves the win. The normalized Banzhaf index divides each voter's count of decisive switches from no to yes by the total count for all voters. [Kurz and Napel, Section 5.3, p. 15](https://arxiv.org/pdf/1202.6245#page=15) · [Conjecture 9 in the author's revised text](https://www.researchgate.net/publication/262992098_Ready_for_the_Design_of_Voting_Rules) · [Conjecture 16 in the 2014 preprint](https://arxiv.org/pdf/1405.0823#page=7)
+Kurz and Napel [1] verified the cases $6\le n\le18$ and conjectured existence beyond that range. The construction below adds two ordinary voters at a time. It preserves the desired power ratio provided the number of losing coalitions is six times the last voter’s swing count.
 
-## Proof
+## Adding a pair of voters
 
-Let $L$ be the number of losing coalitions. Let $b_i$ be voter $i$'s number of decisive switches. Add two voters who can pass the proposal together. The enlarged committee passes the proposal if the old committee passes it or both new voters vote yes.
+A simple game declares each coalition winning or losing. The empty coalition loses, the full coalition wins, and every superset of a winner wins. A swing for voter $i$ is a losing coalition that wins upon adding $i$. Let $b_i$ count these swings. The normalized Banzhaf index is $b_i/\sum_j b_j$.
 
-There are three losing vote combinations for the new pair. Each old decisive switch therefore has three extensions. For each new voter, a switch is decisive precisely when the other new voter votes yes and the old committee loses. The new counts are
+Suppose the game has $L$ losing coalitions. Add two voters and declare a coalition winning if its old members win or it includes both new voters. Every old losing coalition has three losing extensions. Every swing of an old voter likewise has three extensions. For a new voter, a swing consists of the other new voter and any old losing coalition. Hence
 
 $$
-L'=3L,\qquad b'_i=3b_i\quad(i\text{ old}),\qquad b'_i=L\quad(i\text{ new}).
+L'=3L,\qquad b_i'=3b_i\ \text{for old voters},\qquad b_i'=L\ \text{for new voters}.
 $$
 
-Thus a rule with ordinary count $2t$, exceptional count $t$, and $L=6t$ gives another such rule with two more voters and parameter $3t$. Two starting rules cover both parities. The first three rows below cover the smaller committees.
+If the old swing counts are $2t$ for ordinary voters and $t$ for the exceptional voter, with $L=6t$, then the new counts are $6t$ and $3t$ respectively, with $L'=6(3t)$. The operation can therefore be repeated indefinitely.
 
-| Voters | Losing coalitions | Decisive switches per ordinary voter | Decisive switches for the last voter |
-|---:|---:|---:|---:|
-| 6 | 14 | 8 | 4 |
-| 7 | 20 | 12 | 6 |
-| 8 | 88 | 32 | 16 |
-| 9 | 204 | 68 | 34 |
-| 10 | 372 | 124 | 62 |
+## Five initial games
 
-Each starting rule specifies maximal losing vote totals for three groups of ordinary voters and the last voter. A coalition loses if its four vote totals are at most the four entries of one listed tuple. For example, with seven voters, divide the ordinary voters into two groups of three. Without the last voter, a coalition loses when it contains at most two voters from one group and none from the other. With the last voter, it loses when it contains at most one ordinary voter. There are $13+7=20$ losing coalitions. Each ordinary voter belongs to four, and the last voter belongs to seven. A voter belonging to $d$ losing coalitions has $L-2d$ decisive switches, since each such coalition pairs with the losing coalition obtained by removing that voter. This gives the counts $12$ and $6$. All five rules and the checks of every entry are in [Seeds.lean](Seeds.lean).
+Partition the ordinary voters into three groups of the indicated sizes. For each coalition record the three group counts followed by a digit indicating whether the exceptional voter is present. In the table, each four-digit string represents a tuple. A coalition loses if its tuple is coordinatewise at most one of the listed tuples. These rules are downward closed, include the empty coalition among the losers and exclude the full coalition.
 
-## Prior work and verification
+| $n$ | Group sizes | Maximal losing tuples |
+|---:|---|---|
+| 6 | $(1,2,2)$ | 0020, 1100, 0011, 0101 |
+| 7 | $(3,3,0)$ | 0200, 2000, 0101, 1001 |
+| 8 | $(2,2,3)$ | 0130, 2010, 1111 |
+| 9 | $(1,3,4)$ | 0040, 0130, 1210, 1300, 0121, 0211, 1021, 1111 |
+| 10 | $(2,3,4)$ | 1030, 1120, 2020, 2110, 0041, 0221, 1021, 1111, 2011, 2301 |
 
-The construction above extends the finite computations to every $n\geq6$. A search for the conjecture, its target vector, and later work on the inverse Banzhaf problem found the published finite computations and no earlier general proof. [Kurz and Napel](https://arxiv.org/pdf/1202.6245#page=15)
+If voter $i$ belongs to $d_i$ losing coalitions, pairing each with its deletion of $i$ gives $b_i=L-2d_i$. For a direct count let the four group sizes be $s_1,s_2,s_3,1$. A losing tuple $u$ contributes $\prod_{j=1}^4\binom{s_j}{u_j}$ to $L$, with $s_4=1$. Its contribution to $d_i$ for a voter in group $j$ is that product times $u_j/s_j$. Summing once per distinct losing tuple gives
 
-From the repository root, run
+| $n$ | $L$ | Ordinary $d_i$ | Exceptional $d_i$ | Ordinary $b_i$ | Exceptional $b_i$ |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 14 | 3 | 5 | 8 | 4 |
+| 7 | 20 | 4 | 7 | 12 | 6 |
+| 8 | 88 | 28 | 36 | 32 | 16 |
+| 9 | 204 | 68 | 85 | 68 | 34 |
+| 10 | 372 | 124 | 155 | 124 | 62 |
 
-```sh
-# Run at the merge commit for PR #55.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+The last two rows satisfy $L=6t$ and cover the two parities by repeated extension. Relabel the exceptional voter last. The total swing count is $(2n-1)t$, giving the claimed vector.
 
-The project pins Lean 4.36.0 and Mathlib. [Statement.lean](Statement.lean) defines the exact power-vector claim. [Solution.lean](Solution.lean) proves it and checks its axioms. OpenAI Codex developed the construction, found the finite rules, and wrote the Lean proof.
+Lean checks all five finite games, the extension and normalization. The construction is for simple games without a weightedness requirement. OpenAI Codex assisted with the initial rules, construction and formal proof.
+
+## References
+
+1. S. Kurz and S. Napel. [Heuristic and exact solutions to the inverse power index problem for small voting bodies](https://doi.org/10.1007/s10479-012-1293-0). *Annals of Operations Research* **215** (2014), 137–163, [preprint, §5.3](https://arxiv.org/pdf/1202.6245#page=15).
+2. S. Kurz. [Ready for the design of voting rules?](https://eref.uni-bayreuth.de/id/eprint/10040/). *Homo Oeconomicus* **32** (2015), 117–129, Conjecture 9. See also [preprint, Conjecture 16](https://arxiv.org/pdf/1405.0823#page=7).

@@ -1,56 +1,68 @@
 # Proof of Janson and Linusson’s conjecture on the probability of the Alabama paradox under Hamilton’s method
 
-When Hamilton's method assigns seats, increasing the size of the house can make a state lose a seat. For fixed, rationally independent population shares, the limiting fraction of house sizes where this happens to **any** state is at most
+When the number of seats increases by one, Hamilton’s largest-remainder method can take a seat away from a state. For fixed rationally independent population shares, the limiting frequency of house sizes at which **at least one** state loses exists and is at most $1-2/e$. This proves the conjecture of Janson and Linusson [1], whose examples approach the bound as the number of states increases.
+
+## The model
+
+Let $p_1,\ldots,p_m>0$ sum to one, with $\sum_j a_jp_j=0$ for integers $a_j$ only when all $a_j=0$. At house size $n$, give state $j$ its lower quota $\lfloor np_j\rfloor$, then distribute the remaining seats one per state in decreasing order of fractional remainder. Denote the allocation by $a(n)$. For $m=1$ a loss is impossible. Assume $m\ge2$. At positive house sizes no quota is integral and no two remainders tie, by rational independence and $\sum_j p_j=1$.
+
+We study
 
 $$
-1-\frac{2}{e}=0.264241\ldots.
+\lim_{N\to\infty}\frac1N
+\#\lbrace 1\le n<N:\ a_j(n+1)<a_j(n)\ \text{for some }j\rbrace.
 $$
 
-This proves a conjecture of Svante Janson and Svante Linusson. Their examples approach this constant as the number of states grows. Their previous upper bound was $1/e$. The probability here comes from varying the number of seats while keeping the population shares fixed. The conjecture appears after Corollary 2.3 of the journal article and after Corollary 2.4 of the preprint. [Journal article](https://doi.org/10.1239/jap/1346955333) · [Preprint, pp. 6–7 and Example 7.2](https://arxiv.org/pdf/1104.2137)
+Write $\langle x\rangle=x-\lfloor x\rfloor$. We use the fact that the fractional parts of $n v$ are uniformly distributed on the unit cube when no nonzero integer vector $b$ has $b\cdot v\in\mathbb Z$. Indeed, the averages of $\exp(2\pi i n b\cdot v)$ tend to zero by geometric summation. Approximation by trigonometric polynomials gives the assertion for continuous functions on the torus and then for sets with boundary of measure zero.
 
-## Freeze the last winning remainder
+Apply this to $(p_1,\ldots,p_{m-1})$. An integer relation with an integer constant would give a relation among all shares by replacing one by their sum. The last remainder is determined modulo one by the others, as their total is integral. Adding $p_j$ to each old remainder determines the floor increments and the new remainders. Away from finitely many hyperplanes of wraps and ties, these increments, the numbers of extra seats and the two rankings are locally constant. Thus the loss event has boundary of measure zero and its frequency has a limit.
 
-Write $p_j$ for state $j$'s population share. At house size $n$, Hamilton first assigns $\lfloor np_j\rfloor$ seats, then gives the remaining seats to the states with the largest fractional remainders. Let $i$ be the last winner and let $`c=\{np_i\}`$. The allocation to state $j$ is exactly
+## Keep the old cutoff
 
-$$
-a_j=\lfloor np_j+1-c\rfloor.
-$$
-
-Keep this cutoff fixed while increasing $n$ by one. No frozen allocation decreases. A state $j\ne i$ gains one frozen seat exactly when
-
-```math
-\{n(p_j-p_i)\}\ge 1-p_j.
-```
-
-The cutoff state itself cannot gain. If at most one state crosses, the frozen allocations use at most $n+1$ seats. Hamilton can then award all these seats and fill any vacant seat by lowering the cutoff. **A loss requires at least two crossings.**
-
-Janson and Linusson's flag lemma gives each state an equal chance to be the last winner. Conditional on that state, the relative remainders of all the other states are independent and uniform in the limit. Their crossing indicators are therefore independent Bernoulli trials with success probabilities $p_j$. Add one independent trial for the cutoff state, with probability $p_i$. This can only increase the chance of seeing at least two successes. The resulting trials have total mean one.
-
-## Why the constant is $2/e$
-
-For independent trials with $\sum p_j=1$, the probability of zero or one success is
+Let $i$ be the last state awarded an extra seat and put $c=\langle np_i\rangle$. Then
 
 $$
-\prod_j(1-p_j)\left(1+\sum_j\frac{p_j}{1-p_j}\right)\ge\frac{2}{e}.
+a_j(n)=\lfloor np_j+1-c\rfloor.
 $$
 
-This inequality also follows from Hoeffding's extremal theorem for sums of independent trials. Our proof applies concavity of $\log$ with weights $p_j$ to $(2-p_j)/(1-p_j)$. The scalar inequality needed is
+Keep $c$ fixed while replacing $n$ by $n+1$. These provisional allocations never decrease. State $j$ gains a seat exactly when
 
 $$
-\log(1-x)+x\log\frac{2-x}{1-x}\ge x(\log 2-1)\qquad (0\le x<1).
+\langle n(p_j-p_i)\rangle\ge 1-p_j.
 $$
 
-Subtract the right side. The difference vanishes at zero and has derivative $\log t-(1-1/t)\ge0$, with $t=(1-x/2)/(1-x)$. Summing and applying concavity gives the displayed probability bound. [Hoeffding, *On the distribution of the number of successes in independent trials*](https://repository.lib.ncsu.edu/bitstream/1840.4/2268/1/ISMS_1955_128.pdf)
+State $i$ itself cannot gain. With at most one gain the provisional total is at most $n+1$, so Hamilton’s rule retains every provisional seat and fills any vacancy by lowering the cutoff. A loss requires at least two gains.
 
-## Verification and attribution
+We justify the limiting independence behind this test, following the flag idea of [1]. Fix $i$ and set $y_j=p_j-p_i$ for $j\ne i$. The cutoff at $i$ is correct precisely when
 
-The Lean theorem proves both existence of the house-size limit and the upper bound. It starts with Hamilton's largest-remainder rule and the integer-relation definition of rational independence. The equidistribution argument is proved from Fourier approximation on the torus. The old and new allocations are locally constant away from cutoff and tie hyperplanes, which have measure zero.
+$$
+\sum_{j\ne i}\lfloor ny_j\rfloor\equiv n\pmod m.
+$$
 
-Janson and Linusson introduced the flag and gave the examples that establish sharpness. OpenAI Codex derived the frozen-cutoff argument, supplied the elementary probability proof, and formalized the result. Searches of subsequent work found no earlier general proof. McCune studies three states with population shares sampled at a fixed house size. [McCune's paper](https://arxiv.org/abs/2610.40682)
+Indeed, the provisional total at size $n$ is the sum on the left plus $m(\lfloor np_i\rfloor+1)$. It differs from $n$ by less than $m$, and equals $n$ exactly at the last winner.
 
-From the repository root, run
+Choose an integer vector $e$ with one coordinate one and the rest zero. The vector $(y-e)/m$ satisfies the uniform distribution criterion. Otherwise an integer combination of the $y_j$ would be integral. As a combination of the shares its coefficients sum to zero, whereas an integer constant represented using $\sum p_j=1$ has all coefficients equal. Independence forces them all to vanish.
 
-```sh
-# Run at the merge commit for PR #33.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+Divide each coordinate of the uniform cube for $n(y-e)/m$ modulo one into $m$ equal intervals. The interval indices are independent uniform residues. Within the intervals the rescaled positions are $\langle ny_j\rangle$, independent uniforms independent of the indices. The congruence requires just that the indices sum to zero modulo $m$. Hence the limiting weight of flag $i$ is $1/m$, and conditional on it the other gains are independent Bernoulli trials of probabilities $p_j$.
+
+## The probability of at most one gain
+
+Adding an independent trial of probability $p_i$ can only increase the chance of two or more successes. In the full set of trials the probability of at most one success is
+
+$$
+P=\prod_j(1-p_j)\left(1+\sum_j\frac{p_j}{1-p_j}\right).
+$$
+
+For $0\le x<1$,
+
+$$
+\log(1-x)+x\log\frac{2-x}{1-x}\ge x(\log2-1).
+$$
+
+Indeed, the difference vanishes at zero and has derivative $\log t-1+1/t\ge0$ for $t=(1-x/2)/(1-x)\ge1$. The parenthesis in $P$ is the weighted mean of $(2-p_j)/(1-p_j)$ with weights $p_j$. Concavity of the logarithm and the scalar inequality therefore give $\log P\ge\log2-1$. Each flag has limiting loss probability at most $1-P\le1-2/e$, proving the result.
+
+Lean verifies the allocation comparison, equidistribution and frequency limit, flag weights and probability inequality. OpenAI Codex assisted with the fixed-cutoff argument, probability estimate and formalization.
+
+## Reference
+
+1. S. Janson and S. Linusson. [The probability of the Alabama paradox](https://doi.org/10.1239/jap/1346955333). *Journal of Applied Probability* **49** (2012), 773–794, conjecture after Corollary 2.3. See also [preprint, Corollary 2.4 and Example 7.2](https://arxiv.org/pdf/1104.2137).
