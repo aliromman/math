@@ -82,7 +82,7 @@ $$
 \bigl(57600+960l+192(h-l)i,\ 480(120-h)+96(h-l)j\bigr)
 $$
 
-of weight $32(h-l)$. This gives 544 points of total weight $W=30720$. Normalize the weights by $W$.
+of weight $32(h-l)$. This gives 544 points of total weight $W=30720$. The 544 horizontal coordinates are distinct, as are the 544 vertical coordinates. Normalize the weights by $W$.
 
 For a reproducible count, sort by horizontal coordinate and fix the first and fourth points of a potential copy, with heights $y_1<y_4$. Scan the intervening points from left to right, accumulating the weight above $y_4$. Each time a point lies below $y_1$, multiply its weight by this accumulated weight. Sum these products and multiply by both endpoint weights. Summing over endpoints gives $S=3\thinspace 886\thinspace 611\thinspace 419\thinspace 267\thinspace 072$. Accounting for the 24 labelings gives the asserted lower bound $24S/W^4$. The exact optimal rate remains undetermined.
 

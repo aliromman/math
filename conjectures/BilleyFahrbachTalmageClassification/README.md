@@ -49,7 +49,7 @@ $$
 p_S(x)=p_B(m-1)\binom{x}{m-1}-2p_B(x)-p_{B\cup\lbrace m-1\rbrace}(x),
 $$
 
-where inadmissible sets give zero. Each peak position is a root. Indeed, the last one is a root by counting at length $m$, and earlier ones remain roots by the recurrence since the binomial vanishes there.
+where inadmissible sets give zero. Each peak position is a root. Indeed, the count extends to length $m$ by splitting off the first $m-1$ positions in the recurrence, and no permutation of length $m$ can peak at its last position. Earlier peaks remain roots by the recurrence since the binomial vanishes there.
 
 Suppose the current last peak is $c+a$, with $a=0$ initially. After division by $R_c(s)$, appending a gap $g$ replaces the integrand $F(s)$ by
 

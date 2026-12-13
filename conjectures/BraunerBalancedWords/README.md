@@ -1,4 +1,4 @@
-# Proof of an infinite four-letter family for Brauner et al.’s Conjecture 4.1
+# Four-letter counterexamples to Brauner et al.’s Conjecture 4.1 on balanced words
 
 **Abstract.** For every $k\ge2$ there is a balanced four-letter word of least period $4k$ that cannot be obtained by congruence substitutions from a balanced binary word. The periods are unbounded, so even up to translation there are infinitely many exceptions on a fixed alphabet.
 

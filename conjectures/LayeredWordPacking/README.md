@@ -22,7 +22,7 @@ $$
 
 ## The exact layered bound
 
-Every letter of a layered word occurs in a single block. Cut the ordered alphabet at any of its three gaps and reverse the order within each resulting part. Then replace letter $x$ by $m_x$ copies, where $m_x\ge0$ and $\sum_xm_x=9$. This generates all layered words, since unused letters can be assigned zero multiplicity.
+Every letter of a layered word occurs in a single block. Cut the ordered alphabet at any subset of its three gaps and reverse the order within each resulting part. Then replace letter $x$ by $m_x$ copies, where $m_x\ge0$ and $\sum_xm_x=9$. This generates all layered words, since unused letters can be assigned zero multiplicity.
 
 For reproducibility, let $x\prec y$ mean that the block of $x$ precedes the block of $y$. For each $x<y<z$ add the following contributions.
 
