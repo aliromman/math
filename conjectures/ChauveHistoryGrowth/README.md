@@ -1,62 +1,96 @@
 # Proof of Chauve, Ponty and Wallner’s Conjecture 4.5 on extremal duplication–loss histories
 
-For every terminal count $n\ge2$, the caterpillar has the most ordered duplication–loss histories among rooted binary trees with $k$ leaves. The balanced tree has the fewest. Both statements characterize the tree shape up to swaps of the two children. With four leaves and two terminals, these counts are 39 and 34. At $n=1$, every tree has exactly $k$ histories.
+Among rooted binary species trees with $k$ leaves, the caterpillar maximizes the number of ordered duplication–loss histories and the balanced tree minimizes it. Both characterizations hold for every terminal count $n\ge2$, strengthening the eventual comparison conjectured by Chauve, Ponty and Wallner [1]. For example, at $k=4,n=2$ the two counts are 39 and 34. The exponential growth factor in $n$ grows superlinearly with $k$ for caterpillars and asymptotically linearly for balanced trees.
 
-Write $E(T)=\lim_{n\to\infty} h_T(n)^{1/n}$ for the exponential growth factor of the counts. For a constant $c>0$, the balanced growth factor satisfies $E(\mathrm{balanced}_k)/k\to c$. The proof also gives
+## Histories and their generating functions
 
-$$
-E(\mathrm{caterpillar}_k)\ge \tfrac12 k^{3/2},
-\qquad k\le E(\mathrm{balanced}_k)\le64k.
-$$
+In the unranked model of [1], a lineage may duplicate into an ordered pair of histories on the same tree. Without a duplication it terminates at a leaf or splits at an internal vertex, continuing in both child trees or in just one if the other lineage is lost. Every continuing history has positive terminal count.
 
-This proves Conjecture 4.5 of Cédric Chauve, Yann Ponty and Michael Wallner. They proposed eventual extremality, superlinear growth for caterpillars, and linear growth for balanced trees. Their Theorem 3.4 gives an asymptotic formula for each fixed tree. Here the comparison holds as soon as two terminals are present. A balanced split divides the leaves as evenly as possible at every node. At each internal node of a caterpillar, at least one child is a leaf. [Source, §4.2 and Conjecture 4.5](https://doi.org/10.1007/s00285-019-01465-x)
-
-## Proof
-
-Let $H_T(z)=\sum_{n\ge1}h_T(n)z^n$, and put $P_T=1+H_T$. The source grammar distinguishes an ordered duplication from a split between the two child trees. At a split, either child can lose its lineage. The leaf and internal recurrences are
+Write $h_T(n)$ for the number of histories with $n$ terminals and $H_T=\sum_{n\ge1}h_T(n)z^n$. At a leaf and at a fork with children $A,B$ the disjoint alternatives give
 
 $$
-H_\bullet=z+H_\bullet^2,
-\qquad H_T=H_T^2+H_A+H_B+H_AH_B.
+H_\bullet=z+H_\bullet^2,\qquad
+H_T=H_T^2+H_A+H_B+H_AH_B.
 $$
 
-Thus $Q_T=P_T-H_T^2$ equals $1+z$ at a leaf and $P_A P_B$ at a split. Suppose a change of inputs multiplies $Q$ by $1+D$. If $a$ and $b$ are the old and new output series $H$, direct multiplication gives
+In particular $h_T(1)=k$ for every shape. Put $P_T=1+H_T$ and $Q_T=P_T-H_T^2$. The input $Q_T$ is $1+z$ at a leaf and $P_AP_B$ at a fork.
+
+## Comparing splits coefficient by coefficient
+
+All inequalities of series in this section are coefficientwise. If two inputs give outputs $a,b$ in place of $H_T$, then
 
 $$
-\frac{1+b}{1+a}=1+D\left(1+\frac{a+b+ab}{1-a^2-b-ab}\right).
+b-a=\frac{Q_b-Q_a}{1-a-b}.
 $$
 
-The multiplier has nonnegative coefficients and increases coefficient by coefficient in either argument. For a balanced tree with $2j$ leaves, the two child factors are $P_j,P_j$. The next two sizes have factors $P_j,P_{j+1}$ and $P_{j+1},P_{j+1}$. Both steps multiply the input by the same $P_{j+1}/P_j$. The displayed identity therefore shows inductively that adjacent output ratios increase with tree size. For caterpillars, each step keeps the same leaf child, which gives the same conclusion directly.
-
-Within either family, moving one leaf from a smaller child to a larger child increases the product of the two factors. Balanced splitting minimizes it and splitting off one leaf maximizes it. The increase is strict at degree two whenever the split has actually become less even. The duplication term propagates this strict inequality to every later coefficient. Induction through the tree gives both extremizers and their equality cases.
-
-Root duplication gives $h_T(i+j)\ge h_T(i)h_T(j)$. A finite exponential upper bound and Fekete's lemma give the stated limit, which is at least any single $`n`$th root. The size-two recurrence on a caterpillar gives $4h_T(2)\ge k^3$.
-
-For the balanced upper bound, let $U$ be the positive Catalan series satisfying $U=16kz+U^2$. For a subtree with $m$ leaves put $s=m/k$ and $w(s)=(s+s^2)/16$. At a balanced split of normalized sizes $x,z$, one has $x\le2z$ and $z\le2x$. Expansion gives
+In particular, increasing the input increases the output. If $Q_b=Q_a(1+D)$, then
 
 $$
-w(x+z)^2+w(x)+w(z)+w(x)w(z)\le w(x+z).
+\frac{1+b}{1+a}-1=D\,M(a,b),\qquad
+M(a,b)=1+\frac{a+b+ab}{1-a^2-b-ab}.
 $$
 
-Since $U^2\le U$ coefficient by coefficient, the grammar gives $H_T\le w(s)U$ by induction. The Catalan bound $C_n\le4^n$ gives $E(T)\le64k$. The lower bound $E(T)\ge k$ follows from $h_T(1)=k$.
+This follows by multiplying out. Geometric expansion shows that $M$ has nonnegative coefficients and increases in both arguments.
 
-The limiting constant comes from replacing every leaf of an outer tree of growth $r$ by the same $m$-leaf tree. The resulting growth factor is between $mr$ and $mr+C_m$, for a constant $C_m$ that depends only on the inner tree. In generating functions this operation substitutes $Q_{\mathrm{inner}}-1$ for $z$. Its first coefficient is $m$, and a finite exponential bound on the other coefficients gives
-$` m z \le Q_{\mathrm{inner}}-1 \le m z/(1-C_mz)`$.
-Substitution in the outer series gives the lower bound. Substitution in the upper geometric series $1/(1-rz)$ gives the upper bound.
+Consider either the balanced family, which divides leaf counts as evenly as possible at every fork, or the caterpillars, which split off one leaf each time. Subscripts now denote leaf counts in that family. Write $G_j=P_{j+1}/P_j-1$. We claim that the $G_j$ are nonnegative and nondecreasing, with strict increase in degree two.
 
-For the complete tree with $2^h$ leaves, the ratio $E/2^h$ increases with $h$ and is bounded by 64. For each fixed $m$, grafting a balanced $m$-leaf tree under every leaf of the complete tree gives the balanced tree with $m2^h$ leaves. Its ratio has the same limit. Monotonicity then bounds every other leaf count between consecutive multiples of $2^h$. As $m$ increases, the relative gap between adjacent multiples is at most $1/m$.
+First, $Q_2-Q_1=H_1+2H_1^2$ and
 
-## Verification
+$$
+G_1=\frac{Q_2-Q_1}{1-H_1^2-H_2-H_1H_2}\ge0.
+$$
 
-The statement defines each history as an element of the corresponding finite disjoint union and counts it by cardinality. The final theorem proves the source's extremal conditions, convergence of the roots of the actual counts, superlinear caterpillar growth and a common positive limit for normalized growth across all balanced shapes.
+For $j\ge2$ the input gains $Q_{j+1}/Q_j-1$ are $G_{j-1}$ for caterpillars and $G_{\lfloor j/2\rfloor}$ for balanced trees. Indeed, the balanced products at sizes $2i,2i+1,2i+2$ are $P_i^2,P_iP_{i+1},P_{i+1}^2$. In either family
 
-From the repository root, run
+$$
+G_j=G_{f(j)}M(H_j,H_{j+1})
+$$
 
-```sh
-# Run at the merge commit for PR #43.
-python3 scripts/verify.py --base HEAD^ --fetch-cache
-```
+with the indicated nondecreasing index $f(j)<j$. This first proves positivity of the gains and monotonicity of the $H_j$. Since $M\ge1$ it gives $G_2\ge G_1$, and induction comparing successive products gives monotonicity of the gains. Each $G_j$ begins with $z$, while the multiplier begins with $1+(2j+1)z$. Hence the second coefficient increases strictly, first at $j=2$ and then at each step by the same recurrence.
 
-The guarded axiom report permits only propositional extensionality, classical choice, and quotient soundness. Searches by conjecture number, exact growth terminology, author names, and citations found the source's analysis and computations. No earlier proof was located. OpenAI Codex developed the proof and Lean formalization.
+For $2\le i\le j$, moving one leaf from the smaller child to the larger changes the input by
 
-Cédric Chauve, Yann Ponty and Michael Wallner, Counting and sampling gene family evolutionary histories in the duplication-loss and duplication-loss-transfer models, §4.2, Conjecture 4.5. [Publication](https://link.springer.com/article/10.1007/s00285-019-01465-x)
+$$
+P_{i-1}P_{j+1}-P_iP_j=P_{i-1}P_j(G_j-G_{i-1}).
+$$
+
+This is nonnegative and strict in degree two. Thus, within each family, balanced splitting minimizes the product and splitting off one leaf maximizes it. Induct on the tree, first replacing the children by their respective minimizers or maximizers, then optimizing the split. Any strict improvement in a child at degree two persists in the product. The factor $1/(1-a-b)$ propagates a strict improvement at degree two to every later coefficient. Equality at any $n\ge2$ therefore characterizes the indicated shape up to exchanges of children.
+
+## Exponential growth
+
+Root duplication gives $h_T(i+j)\ge h_T(i)h_T(j)$ for $i,j\ge1$. Every fixed tree has an exponential upper bound. Recursively solve $H=H^2+Q-1$ by the branch $(1-\sqrt{1-4(Q-1)})/2$, analytic near zero since $Q(0)=1$. Fekete’s lemma applied to the logarithms gives
+
+$$
+E(T)=\lim_{n\to\infty}h_T(n)^{1/n}=\sup_{n\ge1}h_T(n)^{1/n}\ge k.
+$$
+
+For caterpillars the second coefficient increases by at least $k^2$ on passing from $k-1$ leaves to $k$. Thus $4h_T(2)\ge k^3$ and $E(T)\ge k^{3/2}/2$.
+
+For a balanced tree let $U=16kz+U^2$ with zero constant term and put $w(s)=(s+s^2)/16$. A subtree with $sk$ leaves satisfies $H\le w(s)U$. At a leaf this follows by comparison in the quadratic recurrence since $16kw(1/k)\ge1$ and $w\le1$. At a split into fractions $x,y$ of the original $k$ leaves, $x\le2y$, $y\le2x$ and
+
+$$
+w(x+y)^2+w(x)w(y)\le\frac{(x+y)^2+xy}{64}
+\le\frac{xy}{8}=w(x+y)-w(x)-w(y).
+$$
+
+The middle inequality follows from $(2x-y)(2y-x)\ge0$. Since $U^2\le U$, substitution into the recurrence gives the bound by induction on the coefficients. The Catalan coefficients of $U$ give $E(T)\le64k$.
+
+## One limiting slope
+
+Replace each leaf of a tree of growth $r$ by the same tree $B$ of $m$ leaves. This substitutes $Q_B-1$ for $z$ in the outer series. Its linear term is $mz$ and its coefficients are exponentially bounded, so for some $C_B\ge0$,
+
+$$
+mz\le Q_B-1\le\frac{mz}{1-C_B z}.
+$$
+
+The lower substitution gives growth at least $mr$. The outer series is bounded coefficientwise by $1/(1-rz)$, so the upper substitution gives growth at most $mr+C_B$.
+
+Write $b_k$ for balanced growth. Grafting a balanced tree of $m$ leaves beneath a complete tree of $2^h$ leaves gives a balanced tree. Taking $m=2$ shows that $b_{2^h}/2^h$ increases to some $c\in[1,64]$. For every fixed $m$ the two grafting bounds now give $b_{m2^h}/(m2^h)\to c$.
+
+Finally $b_k$ is nondecreasing by the coefficient comparison. Fix $M\ge1$ and choose $h$ so $M2^h\le k<2M2^h$. Bracket $k$ by $m2^h,(m+1)2^h$ with $M\le m<2M$. Only finitely many such $m$ occur, and the ratio of the endpoints is at most $1+1/M$. Taking $k\to\infty$ and then $M\to\infty$ gives $b_k/k\to c$.
+
+Lean counts the alternatives as finite disjoint unions and proves the extremal characterizations, the root limits and both growth assertions. OpenAI Codex assisted with the argument and formalization.
+
+## Reference
+
+1. C. Chauve, Y. Ponty and M. Wallner. [Counting and sampling gene family evolutionary histories in the duplication-loss and duplication-loss-transfer models](https://doi.org/10.1007/s00285-019-01465-x). *Journal of Mathematical Biology* **80** (2020), 1353–1388, §4.2, Conjecture 4.5.
