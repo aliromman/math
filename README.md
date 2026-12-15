@@ -172,6 +172,8 @@ The 105 merged results include 103 with Lean proofs and 2 partial investigations
 
 ## Verification
 
+Neither partial result has a Lean proof. For [Erdős Problem 107](conjectures/ErdosSzekeres/README.md), Lean defines the problem and the proposed bound. A geometric argument reduces the restricted cases to SAT, and CaDiCaL checks those cases. For [Stanley’s tree question](conjectures/StanleyTreeCSF/README.md), a written proof covers two attachment sites. A separate Python search tests a finite family with three sites.
+
 ### Full verification
 
 Run these commands from the root of a clean checkout with Elan installed. [Elan installation][elan]
