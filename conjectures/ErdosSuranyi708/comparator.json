@@ -1,0 +1,10 @@
+{
+  "challenge_module": "conjectures.ErdosSuranyi708.Challenge",
+  "solution_module": "conjectures.ErdosSuranyi708.Proof",
+  "theorem_names": [
+    "ErdosSuranyi708.pointwise_resolution",
+    "ErdosSuranyi708.resolution",
+    "ErdosSuranyi708.erdos_1992"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

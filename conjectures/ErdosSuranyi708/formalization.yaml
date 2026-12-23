@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: Proof of Erdős Problem 708
+  description: >-
+    Let A be a set of n distinct integers at least 2, with n ≥ 1 and maximum M.
+    From any M consecutive integers one can select at most 2n elements whose
+    product is divisible by the product of A. This proves g(n) ≤ 2n and gives
+    both the asymptotic bound and the strict inequality that Erdős asked for in 1992.
+  authors: [Ali Romman]
+  responsible_maintainers: [Ali Romman]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B75, 11A05]
+
+sources:
+  - title: "Proof of Erdős Problem 708 (aliromman/math PR #120)"
+    authors: [Ali Romman]
+    id: https://github.com/aliromman/math/pull/120
+    location: https://github.com/aliromman/math/tree/6316731b7a3707f5a207e0c983188d60c34a20df/conjectures/ErdosSuranyi708
+    type: original-proof
+    relationship: other
+    note: >-
+      This repository contains the original argument and Lean proof.
+      PR #120 merged on November 29, 2026 at commit 6316731b7a3707f5a207e0c983188d60c34a20df.
+  - title: Proof of Erdős Problem 708
+    authors: [Ali Romman]
+    id: https://doi.org/10.5281/zenodo.25175210
+    type: paper
+    relationship: other
+    note: The companion preprint explains the proof and the weighted interval estimate.
+  - title: Proof of Erdős Problem 708
+    authors: [Ali Romman]
+    id: https://aliromman.com/math/erdos-suranyi-708
+    type: other
+    relationship: other
+    note: Web version of the argument.
+  - title: Erdős Problem 708
+    authors: [Thomas F. Bloom]
+    id: https://www.erdosproblems.com/708
+    type: other
+    relationship: background
+    note: The problem page gives the pointwise and asymptotic questions.
+  - title: Some of my forgotten problems in number theory
+    authors: [Paul Erdős]
+    id: https://hrj.episciences.org/125/pdf
+    location: Hardy-Ramanujan Journal 15 (1992), pp. 34–35
+    type: paper
+    relationship: background
+    note: Source of the strict inequality for nonnegative shifts.
+
+related_formalizations:
+  - id: https://github.com/chy4pro/erdos-708-explicit-upper-bounds/tree/dc150fd723184cc4e6f367aac6e7a8c9c7890f34
+    relationship: adapts
+    note: FiniteLP.lean adapts H. Chen's finite separation and rounding proofs.
+  - id: https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/blob/4d3cbb35f8f42a0c0bc2720d5f7fafd251a838aa/Erdos708/Unrestricted708.lean
+    relationship: independent
+    note: John Tripodo's separate Lean proof of the upper bound.
+  - id: https://github.com/google-deepmind/formal-conjectures/pull/8104
+    relationship: other
+    note: The independent check cited below derives this formulation from pointwise_resolution.
+
+status:
+  scope: >-
+    The three targets in Proof.lean use inputs at least 2. The comparison excludes
+    the extension to inputs that include 1, the lower bound and the limit theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    We read g(n) as the least uniform upper bound on the size of a selection.
+    The condition is |B| <= 2n. A selection can be smaller. For example,
+    A = {2, ..., n+1} gives only n+1 positions, fewer than 2n for n > 1.
+    The statements do not require exactly g(n) choices or determine g(n) for each n.
+    The integer intervals can contain zero, in which case B = {0} suffices.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.2 Astra]
+      tool_setup: Lean 4 and Mathlib
+  notes: >-
+    Under the direction of Ali Romman (GitHub aliromman), GPT-6.2 Astra
+    developed the mathematical proof and the Lean 4 formalization with OpenAI Codex.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5 (Erdős Problem a Day)"]
+  notes: >-
+    The Lean kernel verified the proofs. Erdős Problem a Day reports an
+    independent rebuild and a bridge from pointwise_resolution to the
+    Formal Conjectures statements at https://erdosproblemaday.com/submission/fahacw.
+    No human peer review has taken place.
+
+acknowledgements: >-
+  The argument builds on the linear programming approach of H. Chen,
+  Z. Wang and C. Bergström. See references 4–6 in the accompanying README.

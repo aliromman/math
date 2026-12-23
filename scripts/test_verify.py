@@ -95,6 +95,28 @@ def main():
         check("statement presented as proof", "def openQuestion : Prop := False\n",
               "openQuestion\n", "incorrect declaration kind")
 
+        # The Challenge and the proof declare the same name in separate environments.
+        palomar = root / "conjectures" / "ErdosSuranyi708"
+        palomar.mkdir()
+        (palomar / "axioms").write_text("target\n")
+        (palomar / "comparator.json").write_text('{"theorem_names":["target"]}')
+        challenge = palomar / "Challenge.lean"
+        proof = palomar / "Proof.lean"
+        target = "module\nset_option warn.sorry false\npublic theorem target : True := by sorry\n"
+        challenge.write_text(target)
+        proof.write_text("module\npublic theorem target : True := True.intro\n")
+        check("separate Challenge and proof", valid, "controlResult\n")
+        check("Challenge import in a proof", "module\nimport conjectures.ErdosSuranyi708.Challenge\n"
+              + valid, "controlResult\n", "Proofs must not import the Comparator Challenge")
+        challenge.write_text("module\n")
+        check("missing Challenge theorem", valid, "controlResult\n", "missing Challenge theorem")
+        challenge.write_text(target + "private theorem extra : False := by sorry\n")
+        check("unlisted Challenge hole", valid, "controlResult\n", "forbidden axiom")
+        challenge.write_text(target)
+        proof.write_text(target)
+        check("Challenge hole in proof", valid, "controlResult\n", "Replace the proof placeholder")
+        shutil.rmtree(palomar)
+
         # Put an additional source outside the configured Lake glob.
         (root / "lakefile.toml").write_text(
             (root / "lakefile.toml").read_text().replace(
