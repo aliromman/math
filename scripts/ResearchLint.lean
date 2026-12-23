@@ -27,6 +27,8 @@ initialize addModuleLinter {
       if let some stx := command.find? (fun s =>
           s.isOfKind ``Parser.Command.«unsafe» || s.isOfKind ``Parser.Command.«partial») then
         logErrorAt stx "The kernel replay skips unsafe and partial declarations."
+      -- Audit.lean checks the declared Comparator targets in a separate environment.
+      if (← getMainModule) == `conjectures.ErdosSuranyi708.Challenge then continue
       if let some stx := command.find? (fun s =>
           [``Parser.Term.«sorry», ``Parser.Tactic.tacticSorry, ``Parser.Tactic.tacticAdmit,
            ``Parser.Tactic.Grind.«sorry», ``Parser.Tactic.Grind.grindAdmit].contains s.getKind) then
