@@ -2,6 +2,8 @@
 
 **Abstract.** Let $A$ consist of $n$ distinct positive integers, the largest of which is $M$. From any $M$ consecutive integers one can select at most $2n$ whose product is divisible by the product of the elements of $A$. The constant $2$ is best possible in the limit. The main difficulty is that several inputs may need the same multiple. We use a matching to separate some of these demands, then show that a weighted count of prime powers pays for rounding the remaining fractional selection.
 
+Palomar registered the proof as [PALOMAR-2026-12-24-000090](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000090&version=1). [Terence Tao’s Erdős problems database](https://github.com/teorth/erdosproblems/pull/778) records the Lean proof and lists the problem as `open (Lean)`.
+
 ## The interval product problem
 
 The product of any $M$ consecutive integers is divisible by $M!$. How few of them do we need if we ask only for divisibility by a prescribed product of distinct factors from $1$ to $M$?
