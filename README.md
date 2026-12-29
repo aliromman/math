@@ -2,9 +2,17 @@
 
 This collection records proofs, counterexamples, and partial investigations of questions from the mathematical literature. Ali Romman created and maintains it.
 
+[All results with PDFs](https://aliromman.com/math) · [@aliromman on X](https://x.com/aliromman)
+
 Ali Romman (2026). *Mathematical conjectures* (v1.1.0). Zenodo. [DOI 10.5281/zenodo.25134469](https://doi.org/10.5281/zenodo.25134469)
 
 The 105 merged results include 103 with Lean proofs and 2 partial investigations. [Source audit](research/audit.md) · [Research ledger](research/ledger.md) · [Publication notes](research/publication.md) · [Verification](#verification)
+
+## Highlights
+
+**[Erdős Problem 708](conjectures/ErdosSuranyi708/README.md).** Ali Romman’s Lean proof establishes $g(n) \le 2n$ for every $n \ge 1$. [PR #120](https://github.com/aliromman/math/pull/120) merged on November 29, 2026. Palomar registered the proof as [PALOMAR-2026-12-24-000090](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000090&version=1). [Terence Tao’s Erdős problems database](https://github.com/teorth/erdosproblems/pull/778) records the Lean proof and lists the problem as `open (Lean)`.
+
+[Paper](https://doi.org/10.5281/zenodo.25175210) · [Write-up](https://aliromman.com/math/erdos-suranyi-708)
 
 ## Results
 
